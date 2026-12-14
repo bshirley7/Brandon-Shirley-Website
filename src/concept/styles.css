@@ -155,6 +155,7 @@ nav :is(a, button):hover {
   position: relative;
 }
 .pitch {
+  container-type: inline-size;
   position: relative;
   z-index: 1;
   padding-top: calc(0.87 * var(--unit));
@@ -168,19 +169,28 @@ nav :is(a, button):hover {
   line-height: 1.21;
   letter-spacing: -0.03em;
 }
-.profile img {
+.profile > img {
   width: calc(6.13 * var(--unit));
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid #ffffffa3;
   object-fit: cover;
 }
+.principal {
+  display: inline-block;
+  font-weight: 620;
+}
+.principal:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
 h1 {
-  font-size: calc(var(--unit) * 5.55);
-  line-height: 0.965;
+  font-size: 4.55vw;
+  font-size: 10.45cqw;
+  line-height: 1;
   font-weight: 680;
   letter-spacing: -0.046em;
-  margin: calc(1.35 * var(--unit)) 0 calc(0.76 * var(--unit));
+  margin: calc(2.2 * var(--unit)) 0 calc(1.12 * var(--unit));
 }
 em {
   font-family: var(--serif);
@@ -189,7 +199,7 @@ em {
   letter-spacing: -0.04em;
 }
 h1 em {
-  font-size: 1.195em;
+  font-size: 1.16em;
   font-variation-settings: 'opsz' 28;
   line-height: 0.935;
   position: relative;
@@ -375,6 +385,32 @@ h1 em {
   font-weight: 680;
   letter-spacing: -0.05em;
   line-height: 1.04;
+}
+.caseCredit {
+  display: block;
+  margin-top: 0.42em;
+  color: #5c5955;
+  font-size: clamp(0.88rem, 1.1vw, 1.25rem);
+  font-weight: 475;
+  line-height: 1.23;
+  letter-spacing: -0.015em;
+}
+.inlineLink {
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  font-weight: 550;
+}
+.inlineLink:hover {
+  text-decoration-thickness: 2px;
+}
+.relationship {
+  max-width: 60em;
+  margin: 0.3rem 0 1.5rem;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.45;
+  color: #48474b;
+  letter-spacing: -0.018em;
 }
 .summary {
   font-size: max(1.01rem, calc(var(--unit) * 1.59));
@@ -767,16 +803,11 @@ dialog .hint a {
     font-size: clamp(0.97rem, 3.95vw, 1.29rem);
     line-height: 1.25;
   }
-  .profile img {
-    width: clamp(46px, 12vw, 70px);
-  }
   h1 {
-    font-size: min(10.95vw, 5.12rem);
+    font-size: 9vw;
+    font-size: 10.45cqw;
     line-height: 1.01;
     margin: 1.25rem 0 0.96rem;
-  }
-  h1 em {
-    font-size: 1.16em;
   }
   .pitch > p {
     font-size: clamp(1.1rem, 4.45vw, 1.45rem);
@@ -851,6 +882,10 @@ dialog .hint a {
     align-self: end;
     letter-spacing: -0.038em;
     line-height: 1.1;
+  }
+  .caseCredit {
+    margin-top: 0.25em;
+    font-size: 0.81rem;
   }
   .expand {
     grid-column: 3;
@@ -1133,15 +1168,6 @@ dialog .hint a {
   line-height: 1.19;
 }
 @media (min-width: 801px) {
-  h1 {
-    font-size: calc(var(--unit) * 5.69);
-    letter-spacing: -0.044em;
-    line-height: 0.945;
-  }
-  h1 em {
-    font-size: 1.215em;
-    letter-spacing: -0.032em;
-  }
   .profile {
     letter-spacing: -0.017em;
   }
@@ -1200,9 +1226,11 @@ dialog .hint a {
 .recognition {
   display: flex;
   align-items: center;
-  gap: 1.05em;
-  margin-top: 1.13em;
-  font-size: clamp(0.92rem, 1.2vw, 1.23rem);
+  gap: 0.74em;
+  margin-top: 0.1em;
+  flex-wrap: wrap;
+  row-gap: 0;
+  font-size: clamp(0.81rem, 1.05vw, 1.1rem);
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: #dad7d6;
@@ -1256,52 +1284,42 @@ dialog .hint a {
   .pitch .actions {
     margin-top: calc(1.85 * var(--unit));
   }
-  .recognition {
-    margin-top: 0.94em;
-  }
   .deckNav {
     width: 83%;
   }
 }
 @media (max-width: 800px) {
   .recognition {
-    gap: 0.72em;
-    margin-top: 0.85rem;
-    font-size: clamp(0.8rem, 3.45vw, 1.01rem);
-  }
-  .recognition a {
-    padding: 0.38em 0;
+    gap: 0 0.55em;
+    font-size: clamp(0.71rem, 3.15vw, 0.92rem);
   }
   .pitch .actions {
     margin-top: 1.25rem;
   }
-}
-@media (max-width: 365px) {
-  .recognition {
-    gap: 0.58em;
-    font-size: 0.75rem;
+  .profile > img {
+    width: clamp(52px, 14.7vw, 68px);
   }
 }
-
-.summary {
-  text-wrap: balance;
-}
-@media (max-width: 459px) {
+@media (max-width: 480px), (min-width: 801px) and (max-width: 985px) {
   .recognition .regional {
     display: none;
   }
+}
+@media (max-width: 360px) {
+  .recognition .icon {
+    display: none;
+  }
   .recognition {
-    gap: 0.67em;
-    letter-spacing: -0.02em;
-    font-size: clamp(0.75rem, 3.44vw, 0.96rem);
+    gap: 0 0.34em;
+    font-size: 0.69rem;
+  }
+  .profile {
+    gap: 0.72rem;
   }
 }
-@media (min-width: 460px) and (max-width: 800px) {
-  .recognition {
-    font-size: clamp(0.87rem, 3vw, 1.03rem);
-  }
+.summary {
+  text-wrap: balance;
 }
-
 #dsi .caseName {
   font-size: clamp(1.18rem, 2.13vw, 2.4rem);
   line-height: 1.08;

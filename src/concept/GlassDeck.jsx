@@ -265,7 +265,7 @@ export function GlassDeck({ index, step, choose }) {
     <div
       className="stage"
       role="region"
-      aria-label="Selected project previews"
+      aria-label="LaBelle XL project previews"
       aria-roledescription="carousel"
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -307,7 +307,7 @@ export function GlassDeck({ index, step, choose }) {
           <button className="projectTitle" onClick={choose}>
             <strong>{item.name}</strong>
             <i>/</i>
-            {item.client}
+            {item.credit}
             <span className="sr">
               {'. ' +
                 item.title +

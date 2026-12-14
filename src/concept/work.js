@@ -3,8 +3,7 @@ import phoenix from './media/phoenix.webp';
 import earth from './media/labyrinthos-earth.webp';
 import port from './media/labyrinthos-port.webp';
 import medical from './media/medical.webp';
-import { order } from './collection.js';
-export { groups } from './collection.js';
+import { order, organizations, organizationFor } from './collection.js';
 import streaming from './media/library.webp';
 import player from './media/player.webp';
 
@@ -12,10 +11,8 @@ const original = [
   {
     id: 'cronkite',
     name: 'Cronkite+',
-    client: 'Arizona State University',
     status: 'Live platform',
     title: 'Launch and ongoing support for ASU’s streaming service',
-    cronkiteSchool: true,
     callout: ['ASU', 'OTT platform'],
     icon: 'broadcast',
     photo: phoenix,
@@ -24,7 +21,7 @@ const original = [
     overview:
       'Cronkite+ is Arizona State University’s streaming home for student journalism. Viewers can watch news, sports and investigative reporting on the web, mobile devices and connected TVs.',
     decision:
-      'I supported the launch of Cronkite+ and continue to help the Cronkite School maintain the platform. I work with the team on publishing and distribution through Lightcast and document how to resolve common issues.',
+      'As an ASU vendor, we supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its OTT platform. Brandon Shirley, a technical advisor to the school, helps producers publish and distribute programming through Lightcast.',
     result:
       'Producers have a repeatable process for preparing video, checking captions, scheduling releases and troubleshooting playback across devices.',
     links: [['Visit Cronkite+', 'https://cronkiteplus.com/']],
@@ -32,7 +29,6 @@ const original = [
   {
     id: 'labyrinth',
     name: 'LabyrinthOS',
-    client: 'Operations software',
     status: 'In development',
     title: 'A live map of weather, transport and infrastructure risks',
     callout: ['Geospatial', 'Intelligence'],
@@ -42,16 +38,16 @@ const original = [
     position: '50% 46%',
     role: 'Data engineering and product architecture',
     overview:
-      'LabyrinthOS helps operations teams see how events overlap. A port operator, for example, can compare a weather warning with vessel activity and nearby infrastructure in the same view.',
+      'Heraklion’s LabyrinthOS helps operations teams see how events overlap. A port operator, for example, can compare a weather warning with vessel activity and nearby infrastructure in the same view.',
     decision:
-      'I’m building the data layer around location and time. Each observation retains its source and timestamp so an analyst can check what a map layer represents and when it last changed.',
+      'As a partner in the venture, Brandon Shirley is building the data layer that links observations by location and time. Each record keeps its source and timestamp so analysts can check how current the information is.',
     result:
       'Analysts can inspect several feeds together and trace an observation back to its source before deciding how to respond.',
   },
   {
     id: 'radar',
     name: 'Cardiology Radar',
-    client: 'Healthcare software',
+    category: 'Healthcare software',
     status: 'Internal product',
     title: 'Market research on new and expanding cardiology practices',
     callout: ['Market', 'Intelligence'],
@@ -62,14 +58,14 @@ const original = [
     overview:
       'Cardiology Radar helps healthcare sales teams spot potential practice openings in public filings. Researchers need to know whether a filing represents a proposal, an operating facility or an administrative change.',
     decision:
-      'I built a system that groups filings by business, preserves the source links and distinguishes filing representatives from potential buyers. It flags details that still need review.',
+      'We built a system that groups filings by business, preserves the source links and distinguishes filing representatives from potential buyers. It flags details that still need review.',
     result:
       'Each week the team gets a set of research packets and Salesforce-ready files. A reviewer checks the evidence and decides which leads to pursue.',
   },
   {
     id: 'tempest',
     name: 'Tempest',
-    client: 'Interactive video',
+    category: 'Interactive video',
     status: 'Hackathon prototype',
     title: 'An interactive video platform built in 30 days for a hackathon',
     callout: ['30 days', 'Hackathon build'],
@@ -81,28 +77,36 @@ const original = [
     overview:
       'Tempest brings live-style audience participation to on-demand video. A producer can place a poll or quiz at a specific moment and every viewer sees it at that point in playback.',
     decision:
-      'For a 30-day hackathon, designer Nicholas Alexander and I focused on interactions inside the player. I connected Video.js playback markers to real-time responses in Convex.',
+      'We worked with designer Nicholas Alexander on the in-player experience for a 30-day hackathon. We connected playback markers in Video.js to real-time audience responses in Convex.',
     result:
-      'In 30 days we built a working prototype that lets viewers answer a question without leaving the video, even when everyone starts watching at a different time.',
+      'The working prototype lets viewers answer a question without leaving the video, even when everyone starts watching at a different time.',
     links: [['Watch the demo', 'https://www.youtube.com/watch?v=DU5wovu2nJM']],
   },
 ];
 const records = [...original, ...more];
-export const work = order.map((id) => records.find((p) => p.id === id));
+export const work = order.map((id) => {
+  const project = records.find((p) => p.id === id);
+  const organization = organizationFor(id);
+  return {
+    ...project,
+    organization,
+    credit: organizations[organization]?.label ?? project.category,
+  };
+});
 export const approach = [
   [
     'Decide what needs to change.',
-    'I sit with the people who do the work and trace one real case across teams, software and vendors. We agree on a measurable outcome, the constraints and who owns each decision.',
-    'A scoped first release and a measure of success.',
+    'We follow one real case through your systems with the people who handle it. Together we identify where work stalls, what the delay costs and how to measure improvement.',
+    'A plan for the first release and a measure of success.',
   ],
   [
     'Test the hardest assumption.',
-    'I build the riskiest part first, whether that’s connecting a legacy system, evaluating AI against real examples or testing a handoff between teams. Your engineers review the working version with me.',
-    'A working integration and a decision about what to fund next.',
+    'We build the riskiest part first. That might mean connecting a legacy system or testing AI against examples your team has already reviewed. Your engineers evaluate the working prototype with us.',
+    'A working prototype and a decision about what to fund next.',
   ],
   [
     'Put the system into use.',
-    'We roll out in stages with the people who will operate it. I work with your team on monitoring, rollback and support, then check the result against the starting point.',
+    'We roll out the software in stages with the people who will operate it. We agree on monitoring, rollback and support, then compare the results with the starting point.',
     'A production system with a named owner and a support plan.',
   ],
 ];

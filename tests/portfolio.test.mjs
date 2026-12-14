@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { order, groups } from '../src/concept/collection.js';
+import { order, fields, groups, organizations, organizationFor } from '../src/concept/collection.js';
 
 // Reviewed with the owner's repository list on 2026-12-14.
 // Keep private repository URLs and source files out of the portfolio.
@@ -28,7 +28,7 @@ test('the deck and case studies include only owner-reviewed project IDs', () => 
   assert.deepEqual([...order].sort(), [...verified].sort());
 });
 test('each project has one field and featured work is a subset', () => {
-  assert.deepEqual(Object.values(groups).slice(2).flat().sort(), [...order].sort());
+  assert.deepEqual(Object.values(fields).flat().sort(), [...order].sort());
   assert.ok(groups.Featured.every((id) => order.includes(id)));
 });
 test('the event is linked and Cronkite+ has no fixed platform count', () => {
@@ -65,4 +65,47 @@ test('the Albatross35 film is a single streamable MP4 with a web poster', () => 
   assert.equal(video.toString('ascii', 4, 8), 'ftyp');
   assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
   assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
+});
+
+test('LaBelle XL receives project credit and Brandon keeps his personal credentials', () => {
+  const read = (file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
+  const app = read('App.jsx');
+  assert.match(app, /LaBelle XL’s role/);
+  assert.match(app, /Brandon Shirley, Principal/);
+  assert.match(app, /Brandon Shirley, Regional Emmy winner/);
+  assert.match(app, /Brandon Shirley, Ignite speaker/);
+  assert.match(app, /Hello LaBelle XL,/);
+  const stories = [read('work.js'), read('more.js')].join('\n');
+  const roles = [...stories.matchAll(/\bid:\s*'([^']+)'[^}]*?decision:\s*'([^']+)'/g)];
+  assert.equal(roles.length, order.length);
+  for (const [, id, role] of roles) {
+    if (organizationFor(id) === 'Heraklion') {
+      assert.match(role, /Brandon Shirley/);
+      assert.match(role, /partner/i);
+    } else {
+      assert.match(role, /\b(?:we|our|LaBelle XL)\b/i);
+    }
+    if (organizationFor(id) === 'ASU') {
+      assert.match(role, /ASU vendor/);
+      assert.match(role, /technical advisor/);
+    }
+    assert.doesNotMatch(role, /\b(?:I|me|my)\b/);
+  }
+  assert.match(stories, /supported the Cronkite School’s launch/);
+  assert.match(stories, /continue to help maintain its OTT platform/);
+});
+
+test('ASU vendor work and the Heraklion venture remain separate', () => {
+  assert.deepEqual(groups.ASU, ['cronkite', 'ai', 'newsletter']);
+  assert.deepEqual(groups.Heraklion, ['kestrel', 'ariadne', 'labyrinth']);
+  assert.match(organizations.Heraklion.relationship, /LaBelle XL funds and incubates Heraklion/);
+  assert.match(organizations.ASU.relationship, /vendor for Arizona State University/);
+  assert.match(organizations.ASU.contribution, /Walter Cronkite School/);
+  assert.match(organizations.Heraklion.contribution, /Kestrel.*Ariadne.*LabyrinthOS/);
+  for (const [name, org] of Object.entries(organizations)) {
+    for (const id of org.projects) {
+      assert.ok(order.includes(id));
+      assert.equal(organizationFor(id), name);
+    }
+  }
 });

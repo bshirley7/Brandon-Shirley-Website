@@ -349,7 +349,7 @@ export function makeTexture(item, { play, wave, icon, schoolMark, cover }, face)
       setSize(actual);
       return actual;
     }
-    if (item.cronkiteSchool && schoolMark.naturalWidth) {
+    if (item.organization === 'ASU' && schoolMark.naturalWidth) {
       const height = (canvas.width * schoolMark.naturalHeight) / schoolMark.naturalWidth;
       c.drawImage(schoolMark, 0, 118, canvas.width, height);
       fitLine(description, 630, 136, 846, -0.029);
