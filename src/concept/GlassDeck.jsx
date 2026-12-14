@@ -1,0 +1,257 @@
+import React, { useEffect, useRef } from 'react';
+import { W, H, makeTexture, paint } from './optics';
+import { work } from './work';
+import { Icon, iconUrl } from './Icon';
+
+function load(src) {
+  const img = new Image();
+  img.src = src;
+  return img;
+}
+function create(canvas) {
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const frost = document.createElement('canvas');
+  frost.width = 285;
+  frost.height = 214;
+  canvas.frost = frost.getContext('2d');
+  const pref = matchMedia('(prefers-reduced-motion: reduce)');
+  const play = load(iconUrl('play-fill')),
+    wave = load(iconUrl('waveform'));
+  const assets = work.map((p, i) => ({ index: i, labels: [] }));
+  // Keep the current and adjacent photo preloaded. Lazily bake lettering on demand.
+  function prepare(n) {
+    const item = assets[n];
+    if (!item.image) {
+      item.image = load(work[n].photo);
+      item.image.onload = schedule;
+      item.icon = load(iconUrl(work[n].icon));
+      item.icon.onload = () => {
+        item.labels = [];
+        schedule();
+      };
+    }
+    return item;
+  }
+  function getTextured(n) {
+    const s = prepare(n);
+    if (!s.labels.length) {
+      const imgs = [play, wave, s.icon];
+      s.labels = [null, makeTexture(work[n], imgs, 1), makeTexture(work[n], imgs, 2)];
+    }
+    return s;
+  }
+  const zero = [0, 0, 0];
+  let target = 0,
+    shown = 0,
+    old = 0,
+    dir = 1,
+    start = 0,
+    draw = 0,
+    last = 0,
+    inside = true,
+    alive = true;
+  let x = 0,
+    y = 0,
+    xTo = 0,
+    yTo = 0,
+    k = 0,
+    kTo = 0,
+    glint = 0;
+  function schedule() {
+    if (!draw && alive && inside && !document.hidden) draw = requestAnimationFrame(update);
+  }
+  function update(t) {
+    draw = 0;
+    if (!alive || !inside) return;
+    let dt = Math.min(t - last || 16, 48);
+    last = t;
+    const amt = pref.matches ? 1 : 1 - Math.exp(-dt / 94);
+    x += (xTo - x) * amt;
+    y += (yTo - y) * amt;
+    k += (kTo - k) * amt;
+    const pos = pref.matches || !start ? 1 : Math.min((t - start) / 760, 1);
+    const phase = Math.sin(pos * Math.PI);
+    shown = pos >= 0.46 ? target : old;
+    glint += (x - glint) * amt;
+    const m =
+      pos === 1
+        ? zero
+        : zero.map(
+            (_, i) =>
+              Math.sin(pos * Math.PI) *
+              Math.cos((pos - 0.45) * 1.25 + (i - 1) * 0.28) *
+              (i - 1) *
+              0.94 *
+              dir,
+          );
+    paint(ctx, getTextured(shown), x, y, k + phase, m, glint + phase * dir * 0.72);
+    if (
+      pos < 1 ||
+      Math.abs(xTo - x) + Math.abs(yTo - y) + Math.abs(kTo - k) + Math.abs(glint - x) > 0.002
+    )
+      schedule();
+  }
+  function resize() {
+    const scale = Math.max(
+      1.16,
+      Math.min(2.3, ((devicePixelRatio || 1) * canvas.getBoundingClientRect().width) / W),
+    );
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(H * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    schedule();
+  }
+  function visible() {
+    if (!document.hidden) schedule();
+  }
+  const area = new IntersectionObserver(([e]) => {
+    inside = e.isIntersecting;
+    schedule();
+  });
+  area.observe(canvas);
+  const size = new ResizeObserver(resize);
+  size.observe(canvas);
+  document.addEventListener('visibilitychange', visible);
+  function redrawLetters() {
+    if (!alive) return;
+    assets.forEach((s) => {
+      s.labels = [];
+    });
+    schedule();
+  }
+  prepare(0);
+  prepare(1);
+  play.onload = redrawLetters;
+  wave.onload = redrawLetters;
+  document.fonts.load('700 30px Inter').then(redrawLetters, redrawLetters);
+  resize();
+  return {
+    select(n) {
+      if (n === target) return;
+      old = shown;
+      dir = (n - target + work.length) % work.length <= work.length / 2 ? 1 : -1;
+      target = n;
+      prepare(n);
+      prepare((n + dir + work.length) % work.length);
+      for (let i = 0; i < assets.length; i++) if (i !== n && i !== old) assets[i].labels = [];
+      start = performance.now();
+      schedule();
+    },
+    point(nx, ny, raised) {
+      if (pref.matches) return;
+      xTo = Math.max(-1, Math.min(1, nx));
+      yTo = Math.max(-1, Math.min(1, ny));
+      kTo = raised;
+      schedule();
+    },
+    remove() {
+      alive = false;
+      cancelAnimationFrame(draw);
+      area.disconnect();
+      size.disconnect();
+      document.removeEventListener('visibilitychange', visible);
+    },
+  };
+}
+
+export function GlassDeck({ index, step, choose }) {
+  const canvas = useRef(null),
+    scene = useRef(null),
+    down = useRef(null),
+    swiped = useRef(false);
+  const item = work[index];
+  useEffect(() => {
+    scene.current = create(canvas.current);
+    return () => scene.current.remove();
+  }, []);
+  useEffect(() => {
+    scene.current.select(index);
+  }, [index]);
+  function move(e) {
+    if (e.pointerType === 'touch' && !down.current) return;
+    const r = canvas.current.getBoundingClientRect();
+    scene.current.point(
+      ((e.clientX - r.left) / r.width - 0.5) * 2,
+      ((e.clientY - r.top) / r.height - 0.5) * 2,
+      down.current ? 1.27 : 0.63,
+    );
+  }
+  function release(e) {
+    if (!down.current) return;
+    const dx = e.clientX - down.current.x,
+      dy = e.clientY - down.current.y;
+    if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      step(dx < 0 ? 1 : -1);
+    }
+    reset();
+  }
+  function reset() {
+    down.current = null;
+    scene.current.point(0, 0, 0);
+  }
+  return (
+    <div
+      className="stage"
+      role="region"
+      aria-label="Selected project previews"
+      aria-roledescription="carousel"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      }}
+    >
+      <button
+        id="model"
+        className="art"
+        onPointerMove={move}
+        onPointerLeave={() => {
+          if (!down.current) reset();
+        }}
+        onPointerCancel={reset}
+        onPointerDown={(e) => {
+          if (!e.isPrimary) return;
+          down.current = { x: e.clientX, y: e.clientY };
+          swiped.current = false;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          move(e);
+        }}
+        onPointerUp={release}
+        onClick={(e) => {
+          if (!swiped.current || e.detail === 0) choose();
+          swiped.current = false;
+        }}
+        aria-label={'Open ' + item.name + ' case study. ' + item.title}
+      >
+        <canvas aria-hidden="true" ref={canvas} width={W} height={H} />
+      </button>
+      <div className="deckNav">
+        <button className="cycle" aria-label="Previous project" onClick={() => step(-1)}>
+          <Icon name="caret-left" />
+        </button>
+        <span className="caption" aria-live="polite" aria-atomic="true">
+          <button className="projectTitle" onClick={choose}>
+            <strong>{item.name}</strong>
+            <i>/</i>
+            {item.client}
+            <span className="sr">
+              {'. ' +
+                item.title +
+                '. ' +
+                item.status +
+                '. Project ' +
+                (index + 1) +
+                ' of ' +
+                work.length}
+            </span>
+          </button>
+        </span>
+        <button className="cycle" aria-label="Next project" onClick={() => step(1)}>
+          <Icon name="caret-right" />
+        </button>
+      </div>
+    </div>
+  );
+}
