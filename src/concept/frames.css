@@ -130,8 +130,9 @@
   border-radius: 5px;
 }
 .orthographic {
-  height: 99%;
-  filter: drop-shadow(0 12px 11px #14283c1a);
+  width: 94vw;
+  height: 96%;
+  filter: drop-shadow(0 1px 1px #172c4529) drop-shadow(0 12px 11px #14283c20);
 }
 .cutaway {
   position: absolute;
@@ -984,7 +985,7 @@
     padding-block: var(--head) calc(var(--foot) + 1rem);
   }
   .cutaway img {
-    width: max(100%, min(97svh, 212vw));
+    width: max(100%, min(97svh, 173%));
   }
   .air-lockup {
     display: flex;
@@ -1219,7 +1220,7 @@
     padding-bottom: calc(var(--foot) + 0.4rem);
   }
   .cutaway img {
-    width: min(89svh, 198vw);
+    width: max(100%, min(89svh, 173%));
   }
   .broadcast :is(h1, h2) {
     font-size: min(11.8vw, 3.7rem);
@@ -1576,7 +1577,7 @@ body:has(.chapters[data-surface='light']) .mast:not(:has(.opened)) {
 
 @media (max-width: 760px) {
   .chapters {
-    --lens-x: 29%;
+    --lens-x: 33%;
     --lens-y: 28%;
   }
   .hero[data-phase='current'] .on-air h2 span {

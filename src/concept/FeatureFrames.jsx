@@ -17,7 +17,7 @@ import { Globe } from './Globe';
 import detail from './media/albatross35-detail.webp';
 import film from './media/albatross35.mp4';
 import poster from './media/albatross35.webp';
-import aircraft from '../../studies/albatross-top.webp';
+import aircraft from './media/albatross35-r28-top.jpg';
 import forest from './media/forest.webp';
 import walnut from './media/walnut.webp';
 import sky from './media/phoenix.webp';
@@ -106,6 +106,29 @@ function ReadMore({ project, showWork }) {
   );
 }
 
+// Original plan rendering from page 6 of the r28 manual. Clip its gray surround
+// in the rendering's native coordinate system so the aircraft sits on the page.
+function AlbatrossPlan() {
+  return (
+    <svg
+      className="orthographic"
+      viewBox="100 40 1300 640"
+      role="img"
+      aria-label="Albatross35, revision 28. Top view with double rows of solar cells inboard and four cells at each square wingtip."
+    >
+      <defs>
+        <clipPath id="albatross-plan">
+          <path d="M120 296H1380V399H120Z M729 296V77H732C733 54 767 54 768 77H771V296Z" />
+          <path d="M594 295V251H598V295Z M902 295V251H906V295Z M590 399H595V590H590Z M905 399H910V590H905Z" />
+          <path d="M581 605L590 582H596V589H904V582H910L918 605V648H914V661H586V648H581Z" />
+          <path d="M738 399H762L757 413V424L809 426L760 429L750 426L740 429L691 426L743 424V413Z" />
+        </clipPath>
+      </defs>
+      <image href={aircraft} width="1500" height="720" clipPath="url(#albatross-plan)" />
+    </svg>
+  );
+}
+
 function Aircraft({ project, showWork, pause, suspended }) {
   const [angle, setAngle] = useState('Detail');
   const video = useRef(null);
@@ -119,18 +142,13 @@ function Aircraft({ project, showWork, pause, suspended }) {
           <div
             className="cutaway"
             role="img"
-            aria-label="Albatross35 concept illustration. Camera nose and solar wingtip."
+            aria-label="Albatross35 concept illustration. Clear nose cone and square wingtip with four navy solar cells."
           >
             <img src={detail} alt="" draggable="false" />
             <img src={detail} alt="" draggable="false" />
           </div>
         ) : angle === 'Top view' ? (
-          <img
-            className="orthographic"
-            draggable="false"
-            src={aircraft}
-            alt="Albatross35 aircraft concept, viewed from above"
-          />
+          <AlbatrossPlan />
         ) : (
           <video
             ref={video}
