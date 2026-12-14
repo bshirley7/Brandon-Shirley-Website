@@ -1,3 +1,4 @@
+import { features, perspectives, process as phases } from '../src/concept/focus.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -97,7 +98,7 @@ test('the Albatross35 film is a single streamable MP4 with a web poster', () => 
 
 test('LaBelle XL receives project credit and Brandon keeps his personal credentials', () => {
   const read = (file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
-  const app = read('App.jsx');
+  const app = [read('App.jsx'), read('Cases.jsx')].join('\n');
   assert.match(app, /LaBelle XL’s role/);
   assert.match(app, /My role at Heraklion/);
   assert.match(app, /organizations\.Heraklion\.relationship/);
@@ -155,10 +156,12 @@ test('the carousel respects organization and field filters in portfolio order', 
 test('the masthead and introduction identify Brandon and the firm he leads', () => {
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const app = readFileSync(new URL('../src/concept/App.jsx', import.meta.url), 'utf8');
+  const hero = features[0].title.join(' ');
   assert.match(page, /<title>Brandon Shirley/);
   assert.match(app, /className="signature"[^\n]*?\n\s*Brandon Shirley/);
+  assert.match(hero, /I build businesses and the software\s+that runs them/);
   assert.match(app, /Creative director[\s\S]*turned engineer\./);
-  assert.match(app, /CEOs, COOs and CTOs/);
+  assert.match(app.replace(/\s+/g, ' '), /CEOs, COOs and CTOs/);
   assert.match(app.replace(/\s+/g, ' '), /I lead the team at LaBelle XL/);
   assert.match(app, /Forward Deployed Engineer/);
   assert.match(app, /Work with LaBelle XL/);
@@ -178,4 +181,42 @@ test('the creative background and production management credit stay in the bio',
   assert.match(bio, /360° campaigns\s+from pre-production/);
   assert.match(bio, /Verizon’s launch of the Samsung Galaxy 2.*production manager/);
   assert.match(bio, /multinational team of 3D artists/);
+});
+
+test('each opening scene has one approved project, distinct headline, example and action', () => {
+  assert.equal(features.length, 5);
+  for (const key of ['id', 'title', 'body', 'caption', 'action']) {
+    const values = features.map((f) => String(f[key] || ''));
+    assert.equal(new Set(values).size, features.length);
+    assert.ok(values.every(Boolean));
+  }
+  assert.ok(features.every((f) => verified.includes(f.id) && f.title.length === 2));
+});
+test('each field of experience answers a question with a link to the work', () => {
+  assert.deepEqual(
+    perspectives.map(([label]) => label),
+    [
+      'Green energy',
+      'Private equity',
+      'Marketing',
+      'News',
+      'Broadcast television',
+      'Advertising',
+      'Computer animation',
+      'Video games',
+      'Interactive media',
+    ],
+  );
+  for (const [, question, insight, project] of perspectives) {
+    assert.ok(question.endsWith('?') && insight.length > 0 && verified.includes(project));
+  }
+});
+test('the process takes the same sales decision through human review and rollout', () => {
+  assert.deepEqual(
+    phases.map(([phase]) => phase),
+    ['Brief', 'Storyboard', 'Prototype', 'Review', 'Rollout'],
+  );
+  assert.ok(phases.every(([, title, description, deliverable]) => title && description && deliverable));
+  assert.match(phases[3][2], /reviewer/);
+  assert.match(phases[4][2], /Salesforce/);
 });
