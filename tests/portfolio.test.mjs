@@ -78,16 +78,18 @@ test('LaBelle XL receives project credit and Brandon keeps his personal credenti
   const read = (file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
   const app = read('App.jsx');
   assert.match(app, /LaBelle XL’s role/);
-  assert.match(app, /Brandon Shirley, Principal/);
+  assert.match(app, /My role at Heraklion/);
+  assert.match(app, /organizations\.Heraklion\.relationship/);
+  assert.match(app, /Principal, LaBelle XL/);
   assert.match(app, /Brandon Shirley, Regional Emmy winner/);
   assert.match(app, /Brandon Shirley, Ignite speaker/);
-  assert.match(app, /Hello LaBelle XL,/);
+  assert.match(app, /Hi Brandon,/);
+  assert.match(app, /Project discussion with LaBelle XL/);
   const stories = [read('work.js'), read('more.js')].join('\n');
   const roles = [...stories.matchAll(/\bid:\s*'([^']+)'[^}]*?decision:\s*'([^']+)'/g)];
   assert.equal(roles.length, order.length);
   for (const [, id, role] of roles) {
     if (organizationFor(id) === 'Heraklion') {
-      assert.match(role, /Brandon Shirley/);
       assert.match(role, /partner/i);
     } else {
       assert.match(role, /\b(?:we|our|LaBelle XL)\b/i);
@@ -96,7 +98,7 @@ test('LaBelle XL receives project credit and Brandon keeps his personal credenti
       assert.match(role, /ASU vendor/);
       assert.match(role, /technical advisor/);
     }
-    assert.doesNotMatch(role, /\b(?:I|me|my)\b/);
+    assert.match(role, /\bI\b/);
   }
   assert.match(stories, /supported the Cronkite School’s launch/);
   assert.match(stories, /continue to help maintain its OTT platform/);
@@ -124,4 +126,15 @@ test('the carousel respects organization and field filters in portfolio order', 
   }
   assert.deepEqual(deckFor('Featured'), order);
   assert.deepEqual(deckFor('All projects'), order);
+});
+
+test('the masthead and introduction identify Brandon and the firm he leads', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/concept/App.jsx', import.meta.url), 'utf8');
+  assert.match(page, /<title>Brandon Shirley/);
+  assert.match(app, /className="signature"[^\n]*?\n\s*Brandon Shirley/);
+  assert.match(app, /Creative director[\s\S]*turned engineer\./);
+  assert.match(app, /I lead LaBelle XL, where we build/);
+  assert.match(app, /Forward Deployed Engineer/);
+  assert.match(app, /Work with LaBelle XL/);
 });

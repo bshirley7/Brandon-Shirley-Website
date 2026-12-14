@@ -185,8 +185,8 @@ nav :is(a, button):hover {
   text-underline-offset: 0.16em;
 }
 h1 {
-  font-size: 4.55vw;
-  font-size: 10.45cqw;
+  font-size: 5.1vw;
+  font-size: 11.75cqw;
   line-height: 1;
   font-weight: 680;
   letter-spacing: -0.046em;
@@ -199,7 +199,7 @@ em {
   letter-spacing: -0.04em;
 }
 h1 em {
-  font-size: 1.16em;
+  font-size: 1.21em;
   font-variation-settings: 'opsz' 28;
   line-height: 0.935;
   position: relative;
@@ -804,8 +804,8 @@ dialog .hint a {
     line-height: 1.25;
   }
   h1 {
-    font-size: 9vw;
-    font-size: 10.45cqw;
+    font-size: 10vw;
+    font-size: 11.75cqw;
     line-height: 1.01;
     margin: 1.25rem 0 0.96rem;
   }

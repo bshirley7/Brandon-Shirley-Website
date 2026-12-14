@@ -265,7 +265,7 @@ export function GlassDeck({ index, deck, step, choose }) {
     <div
       className="stage"
       role="region"
-      aria-label="LaBelle XL project previews"
+      aria-label="Brandon Shirley’s selected work"
       aria-roledescription="carousel"
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {

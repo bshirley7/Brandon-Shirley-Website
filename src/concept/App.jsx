@@ -13,7 +13,7 @@ const inbox = 'engage@labellexl.co';
 const segments = [
   ['work', 'Work'],
   ['approach', 'Approach'],
-  ['background', 'Leadership'],
+  ['background', 'About Brandon'],
 ];
 
 function Header({ contact }) {
@@ -39,7 +39,7 @@ function Header({ contact }) {
   return (
     <header className="frame">
       <a className="signature" href="#top" onClick={() => setOpen(false)}>
-        LaBelle XL
+        Brandon Shirley
       </a>
       <button
         ref={button}
@@ -142,7 +142,7 @@ function WorkFilters({ filter, setFilter }) {
   return (
     <div className="workHead">
       <h2 className="eyebrow" id="worktitle" tabIndex={-1}>
-        LaBelle XL portfolio
+        Selected work
       </h2>
       <div className="filters" role="group" aria-label="Show projects">
         <button aria-pressed={filter === 'Featured'} onClick={() => setFilter('Featured')}>
@@ -228,7 +228,7 @@ function Project({ p, open, toggle, showCard }) {
           <div className="story">
             <h4>What it does</h4>
             <p>{p.overview}</p>
-            <h4>{p.organization === 'Heraklion' ? 'LaBelle XL and Heraklion' : 'LaBelle XL’s role'}</h4>
+            <h4>{p.organization === 'Heraklion' ? 'My role at Heraklion' : 'LaBelle XL’s role'}</h4>
             <p>
               {p.organization === 'Heraklion' && organizations.Heraklion.relationship + ' '}
               {p.decision}
@@ -263,8 +263,8 @@ function Contact({ dialog }) {
   const [fallback, setFallback] = useState(false);
   const text = prompt.trim();
   const message =
-    'Hello LaBelle XL,\n\n' +
-    (text || 'We’d like to discuss a technical project with your team.') +
+    'Hi Brandon,\n\n' +
+    (text || 'We’d like to discuss a project with LaBelle XL.') +
     '\n\nCould we set up a time to talk?\n\n';
   const email =
     'mailto:' +
@@ -302,7 +302,7 @@ function Contact({ dialog }) {
         >
           <Icon name="x" />
         </button>
-        <p className="eyebrow">Work with LaBelle XL</p>
+        <p className="eyebrow">Brandon Shirley at LaBelle XL</p>
         <h2 id="contact-title">Discuss a project</h2>
         <label htmlFor="goal">What needs to work better?</label>
         <p id="hint">
@@ -386,7 +386,7 @@ export function App() {
   return (
     <>
       <a className="skip" href="#work">
-        Skip to the LaBelle XL portfolio
+        Skip to selected work
       </a>
       <main id="top">
         <div className="hero">
@@ -394,12 +394,12 @@ export function App() {
           <section className="intro frame" aria-labelledby="intro-title">
             <div className="pitch">
               <div className="profile">
-                <img src={photo} alt="" />
+                <img src={photo} alt="Brandon Shirley" />
                 <div>
                   <a className="principal" href="#background">
-                    Brandon Shirley, Principal
+                    Forward Deployed Engineer
                   </a>
-                  <div>Forward Deployed Engineer</div>
+                  <div>Principal, LaBelle XL</div>
                   <div className="recognition">
                     <a
                       href={emmy}
@@ -422,20 +422,20 @@ export function App() {
                 </div>
               </div>
               <h1 id="intro-title">
-                Enterprise software,
+                Creative director
                 <br />
-                <em>built with your team.</em>
+                <em>turned engineer.</em>
               </h1>
               <p>
-                LaBelle XL connects existing systems, builds custom applications and puts AI into
-                production.
+                I lead LaBelle XL, where we build enterprise software, connect existing systems and put
+                AI into production.
               </p>
               <div className="actions">
                 <button className="primary" onClick={contact}>
                   Discuss a project
                 </button>
                 <a className="textLink" href="#work">
-                  Explore our work
+                  Explore the work
                 </a>
               </div>
             </div>
@@ -489,15 +489,15 @@ export function App() {
         </section>
         <section id="approach" className="approach">
           <div className="frame">
-            <h2 className="eyebrow">Working with LaBelle XL</h2>
+            <h2 className="eyebrow">My approach at LaBelle XL</h2>
             <div className="split">
               <h3>
-                One partner from prototype <em>to production.</em>
+                From prototype <em>to production.</em>
               </h3>
               <p>
-                When a project crosses departments, we bring your engineers, operators and vendors
-                together to decide what needs to change. Our principal, Brandon Shirley, leads the
-                technical work and stays involved through rollout and support.
+                When you work with LaBelle XL, I lead the technical work. I sit down with your engineers
+                and operators, help decide what to build and write code alongside your team. We stay
+                involved through rollout and support.
               </p>
             </div>
             <div className="steps">
@@ -516,26 +516,27 @@ export function App() {
             <img src={photo} alt="Brandon Shirley, Principal at LaBelle XL" loading="lazy" />
           </div>
           <div className="bio">
-            <h2 className="eyebrow">Brandon Shirley, Principal</h2>
+            <h2 className="eyebrow">About Brandon Shirley</h2>
             <h3>
-              From creative direction <em>to engineering.</em>
+              What television <em>taught me.</em>
             </h3>
             <p>
-              Brandon led creative teams in television and earned a Suncoast Regional Emmy in 2019. His
-              work as a creative director on virtual sets drew him into engineering. Live broadcasts
-              depended on the cameras, software and crew working together, down to the frame.
+              I led creative teams in television and earned a Suncoast Regional Emmy in 2019. Working on
+              virtual sets drew me into engineering. For a shot to work on air, the cameras, software
+              and crew had to move together, down to the frame.
             </p>
             <p>
-              Today Brandon leads product development at LaBelle XL. As a forward deployed engineer, he
-              works directly with the people who use the software and writes code alongside their
-              engineers.
+              Today I lead product development and engineering at LaBelle XL. I still start by watching
+              people work. Take a newsroom correction. If a single line changes just before air, a
+              producer needs to replace that line without rebuilding the whole show. That’s how we
+              designed AI Studio.
             </p>
             <p>
-              As a vendor to Arizona State University, LaBelle XL supports the{' '}
+              LaBelle XL is a vendor to Arizona State University. I serve as a technical advisor to its{' '}
               <button className="inlineLink" onClick={() => showOrganization('ASU')}>
                 Walter Cronkite School
               </button>
-              , where Brandon serves as a technical advisor. He is also a partner at{' '}
+              . I’m also a partner at{' '}
               <button className="inlineLink" onClick={() => showOrganization('Heraklion')}>
                 Heraklion
               </button>
@@ -574,7 +575,7 @@ export function App() {
               </button>
             </div>
             <div className="colophon">
-              <span>LaBelle XL &nbsp; / &nbsp; Brandon Shirley, Principal</span>
+              <span>Brandon Shirley &nbsp; / &nbsp; Principal, LaBelle XL</span>
               <a href={'mailto:' + inbox}>{inbox}</a>
               <a href="#top">Back to top</a>
             </div>

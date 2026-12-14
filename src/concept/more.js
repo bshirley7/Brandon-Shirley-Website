@@ -26,7 +26,7 @@ export const more = [
     overview:
       'Kestrel is Heraklion’s desktop tool for comparing aircraft concepts. A designer describes a mission in plain language, then edits the resulting 3D model and reviews the assumptions behind the estimates.',
     decision:
-      'As a partner in the business, Brandon Shirley built the prototype that links a design brief to the 3D model and engineering estimates. Designers can trace each revision back to the settings that changed.',
+      'As a partner, I built the desktop prototype that connects a design brief to the 3D model and engineering estimates. Designers can trace each revision back to the settings that changed.',
     result:
       'A team can compare revisions and revisit earlier decisions. Estimates support concept review and still require independent validation.',
   },
@@ -44,7 +44,7 @@ export const more = [
     overview:
       'AI Studio lets producers build a newscast scene by scene. If a fact changes after recording, they can replace the affected segment while keeping the rest of the show intact.',
     decision:
-      'We built the prototype for the Cronkite School as an ASU vendor. Brandon Shirley, a technical advisor to the school, linked each scene in the storyboard to a digital anchor’s voice and video takes. Producers choose the takes and the software assembles the newscast.',
+      'We built the prototype for the Cronkite School as an ASU vendor. I serve as a technical advisor to the school and designed the storyboard so producers can review a digital anchor’s voice and video takes for each scene.',
     result:
       'A producer can correct one line, review a new take and export the revised program without regenerating every scene.',
   },
@@ -62,7 +62,7 @@ export const more = [
     overview:
       'HOM lets homebuyers try finishes inside a virtual walkthrough. A sales consultant can show how a countertop, cabinet or paint color changes the look of the room before a buyer commits.',
     decision:
-      'We turned a two-story home modeled in Blender into an interactive browser walkthrough. We linked individual surfaces to the finishes a buyer can select.',
+      'We built a browser walkthrough from a two-story home modeled in Blender. I linked each surface to a set of finishes so buyers can make changes as they move through the house.',
     result:
       'Buyers can compare the original home, their current selections and a proposed change from exactly the same viewpoint.',
     note: 'The architectural model shown here is illustrative.',
@@ -83,7 +83,7 @@ export const more = [
     overview:
       'Mosaic combines 3D environments, cameras, live video and graphics in one production workspace. A director can prepare the next shot while the audience sees the current one.',
     decision:
-      'We designed the software around the crew’s handoffs. Artists prepare a 3D environment, designers position cameras and graphics, and operators cue the finished composition.',
+      'We’re developing Mosaic around the way a live crew works. I designed the handoff between the artists who prepare a 3D scene and the operators who cue it for broadcast.',
     result:
       'The preview and program monitors keep the proposed shot separate from the active output, giving the operator a chance to catch mistakes before switching.',
   },
@@ -100,7 +100,7 @@ export const more = [
     overview:
       'Heraklion’s Ariadne helps investigators and journalists reconstruct an event from multiple recordings. A viewer can explore the scene, see where cameras were positioned and follow the sequence of events.',
     decision:
-      'Brandon Shirley, a partner in the venture, connected the 3D reconstruction to a timeline editor. Authors can place cameras, trace movement and annotate key moments while keeping each viewpoint tied to its source recording.',
+      'As a partner, I connected the 3D reconstruction to a timeline editor. Authors can place cameras, trace movement and annotate key moments while keeping each viewpoint tied to its source recording.',
     result:
       'The demonstration lets viewers compare the reconstructed scene with the original camera views, making it easier to see what each recording establishes.',
   },
@@ -119,7 +119,7 @@ export const more = [
     overview:
       'Newsletter Studio gives editorial teams one place to review sources, write with AI assistance and publish to email and the web. Each publication has its own audience, editorial rules and visual identity.',
     decision:
-      'We’re developing Newsletter Studio for the Cronkite School as an ASU vendor. With Brandon Shirley as technical advisor to the school, we connected source review, writing, approval and delivery in one document with a revision history.',
+      'We’re developing Newsletter Studio for the Cronkite School as an ASU vendor. As a technical advisor to the school, I connected source review, writing, approval and delivery in one document with a revision history.',
     result:
       'Editors can preview both formats from the same revision, correct a story once and recover an earlier draft with its source history intact.',
   },
@@ -137,7 +137,7 @@ export const more = [
     overview:
       'Decision Super Intelligence helps business teams define what makes an AI recommendation useful. A reviewer can explain why one example meets the team’s standards and another falls short.',
     decision:
-      'We designed a review process that connects scoring criteria, human feedback and approved examples. A team can use that record to define how it would compare a specialized model with its current approach.',
+      'We built an interactive framework for comparing AI recommendations against business rules. I designed the review process to connect scoring criteria, human feedback and approved examples.',
     result:
       'We built 31 interactive business scenarios to demonstrate the review process. Custom model training and production deployment remain planned.',
   },

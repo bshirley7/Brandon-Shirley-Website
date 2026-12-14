@@ -25,14 +25,14 @@ export const organizations = {
     projects: ['cronkite', 'ai', 'newsletter'],
     relationship: 'LaBelle XL is a technology vendor for Arizona State University.',
     contribution:
-      'Brandon Shirley serves as a technical advisor to ASU’s Walter Cronkite School of Journalism and Mass Communication.',
+      'I serve as a technical advisor to ASU’s Walter Cronkite School of Journalism and Mass Communication.',
   },
   Heraklion: {
     label: 'Heraklion',
     projects: ['kestrel', 'ariadne', 'labyrinth'],
     relationship: 'LaBelle XL funds and incubates Heraklion.',
     contribution:
-      'As a partner, Brandon Shirley works on Kestrel’s 3D modeling tools, Ariadne’s timeline editor and the data layer behind LabyrinthOS.',
+      'As a partner, I work on Kestrel’s 3D modeling tools, Ariadne’s timeline editor and the data layer behind LabyrinthOS.',
   },
 };
 

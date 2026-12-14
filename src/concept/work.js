@@ -21,7 +21,7 @@ const original = [
     overview:
       'Cronkite+ is Arizona State University’s streaming home for student journalism. Viewers can watch news, sports and investigative reporting on the web, mobile devices and connected TVs.',
     decision:
-      'As an ASU vendor, we supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its OTT platform. Brandon Shirley, a technical advisor to the school, helps producers publish and distribute programming through Lightcast.',
+      'As an ASU vendor, we supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its OTT platform. I serve as a technical advisor to the school, helping producers publish and distribute programming through Lightcast.',
     result:
       'Producers have a repeatable process for preparing video, checking captions, scheduling releases and troubleshooting playback across devices.',
     links: [['Visit Cronkite+', 'https://cronkiteplus.com/']],
@@ -40,7 +40,7 @@ const original = [
     overview:
       'Heraklion’s LabyrinthOS helps operations teams see how events overlap. A port operator, for example, can compare a weather warning with vessel activity and nearby infrastructure in the same view.',
     decision:
-      'As a partner in the venture, Brandon Shirley is building the data layer that links observations by location and time. Each record keeps its source and timestamp so analysts can check how current the information is.',
+      'As a partner, I’m building the data layer that connects observations by location and time. Each record retains its source and timestamp so analysts can check how current the information is.',
     result:
       'Analysts can inspect several feeds together and trace an observation back to its source before deciding how to respond.',
   },
@@ -58,7 +58,7 @@ const original = [
     overview:
       'Cardiology Radar helps healthcare sales teams spot potential practice openings in public filings. Researchers need to know whether a filing represents a proposal, an operating facility or an administrative change.',
     decision:
-      'We built a system that groups filings by business, preserves the source links and distinguishes filing representatives from potential buyers. It flags details that still need review.',
+      'We built a system that groups public filings by business and preserves the source links. I designed the checks that distinguish filing representatives from potential buyers and flag uncertain matches for review.',
     result:
       'Each week the team gets a set of research packets and Salesforce-ready files. A reviewer checks the evidence and decides which leads to pursue.',
   },
@@ -77,7 +77,7 @@ const original = [
     overview:
       'Tempest brings live-style audience participation to on-demand video. A producer can place a poll or quiz at a specific moment and every viewer sees it at that point in playback.',
     decision:
-      'We worked with designer Nicholas Alexander on the in-player experience for a 30-day hackathon. We connected playback markers in Video.js to real-time audience responses in Convex.',
+      'We worked with designer Nicholas Alexander on the in-player experience for a 30-day hackathon. I connected playback markers in Video.js to real-time audience responses in Convex.',
     result:
       'The working prototype lets viewers answer a question without leaving the video, even when everyone starts watching at a different time.',
     links: [['Watch the demo', 'https://www.youtube.com/watch?v=DU5wovu2nJM']],
