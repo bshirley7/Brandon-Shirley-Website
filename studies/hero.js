@@ -9,6 +9,7 @@ let c = screen.getContext('2d');
 const createCanvas = (width, height) =>
   Object.assign(document.createElement('canvas'), { width, height });
 const images = {
+  overhead: new URL('./albatross-top.webp', import.meta.url).href,
   huvi: '/images/huvi/hero.jpg',
   set: '/images/scripps-howard/gallery-01.jpg',
   set2: '/images/scripps-howard/gallery-02.jpg',
@@ -55,6 +56,7 @@ async function init() {
 }
 // The original reel opens on traffic and ends over the city. Join these two shots.
 function footage(f) {
+  if (drawingPoster) return pics.albatross35;
   const pos = (10 + (f - 96) / 24) % 15;
   if (film.error) return pics.albatross35;
   if (film.readyState >= 1 && !film.seeking) {
@@ -966,8 +968,121 @@ function movie(t) {
   type('Explore the work', 1481, 853, 22, 1, white, -0.025, 'right');
   arrow(1516, 845, 11, white, 90);
 }
-const studies = [glassStory, editorial, orbit, movie];
-const durations = [18, 18, 30, 9];
+// Keep the camera square to the wing. Pull back to reveal the complete silhouette.
+const focusStories = [
+  [
+    'Creative director',
+    'turned engineer.',
+    'Principal, LaBelle XL',
+    [
+      'I used storyboards to test ideas before a',
+      'shoot. Now I lead LaBelle XL, where we',
+      'build software your team can try before',
+      'you commit to a rollout.',
+    ],
+  ],
+  [
+    'A brief becomes',
+    'a 3D model.',
+    'Heraklion  /  Kestrel',
+    [
+      'At Heraklion, I built the Kestrel prototype',
+      'to turn a written brief into an editable',
+      'aircraft model. Designers can compare',
+      'revisions before a physical build.',
+    ],
+  ],
+  [
+    'What’s worth',
+    'building?',
+    'Forward Deployed Engineer',
+    [
+      'I work alongside your team to find the',
+      'part of the process that costs you time.',
+      'We test a fix in your workflow, then use',
+      'what we learn to plan the investment.',
+    ],
+  ],
+];
+function focusStudy(t) {
+  const ink = '#1b1c1f',
+    quiet = '#747577',
+    bright = '#fdfdfd';
+  const o = seq(t, 5, 1.63);
+  const turn = (t * TAU) / 15;
+  rect(0, 0, 1600, 900, bright);
+  const size = [2040, 1072, 2330],
+    height = [274, 396, 240];
+  const transition = o.p;
+  const w = mix(size[o.cur], size[o.next], transition) + 25 * cos(turn);
+  const y = mix(height[o.cur], height[o.next], transition) + 4.5 * sin(turn);
+  const h = w / 2,
+    x = 800 - w / 2,
+    top = y - h * 0.544;
+  // Penumbra shifts with the optical scale, keeping the product above the page.
+  c.save();
+  const soft = sin(o.p * PI);
+  if (soft > 0.025) c.filter = 'blur(' + (soft * 7).toFixed(2) + 'px)';
+  c.shadowColor = '#25354a20';
+  c.shadowOffsetY = 16;
+  c.shadowBlur = 29;
+  c.drawImage(pics.overhead, x, top, w, h);
+  c.restore();
+  layer(soft, () =>
+    rect(
+      0,
+      0,
+      1600,
+      145,
+      grad(0, 0, 0, 145, [
+        [0, '#fdfdfdd0'],
+        [0.55, '#fdfdfda3'],
+        [1, '#fdfdfd00'],
+      ]),
+    ),
+  );
+  type('Brandon Shirley', 66, 76, 33, 1, ink, -0.056);
+  round(631, 32, 338, 56, 14, '#f0f0f0');
+  type('Work', 689, 67, 18.5, 0, ink, -0.035, 'center');
+  type('Approach', 799, 67, 18.5, 0, ink, -0.035, 'center');
+  type('About', 910, 67, 18.5, 0, ink, -0.035, 'center');
+  type('Discuss a project', 1496, 71, 21, 1, ink, -0.038, 'right');
+  arrow(1522, 64, 11, ink, -45, 1.85);
+  opacityText(o, (i) => {
+    let [s, b, l, lines] = focusStories[i];
+    const rise = 6 * (i === o.cur ? -o.p : 1 - o.p);
+    type(s, 60, 611 + rise, 80, 1, ink, -0.065);
+    type(b, 60, 692 + rise, 80, 1, '#6f7073', -0.065);
+    textLines(lines, 1060, 573 + rise, 25.6, 34.5, 0, '#353538', -0.033);
+  });
+  const mutedInk = '#6b6b70';
+  type('Regional Emmy winner', 68, 838, 18, 0, mutedInk, -0.03);
+  circle(270, 832, 1.9, mutedInk);
+  type('Forward Deployed Engineer', 286, 838, 18, 0, mutedInk, -0.03);
+  type('Albatross35', 1240, 838, 18, 1, ink, -0.025, 'right');
+  type('/   Kestrel concept render', 1251, 838, 18, 0, mutedInk, -0.025);
+  circle(1507, 831, 25, null, '#c3c4c9', 1.2);
+  if (typeof paused !== 'undefined' && paused) {
+    c.beginPath();
+    c.moveTo(1502, 824);
+    c.lineTo(1514, 831);
+    c.lineTo(1502, 838);
+    c.closePath();
+    c.fillStyle = ink;
+    c.fill();
+  } else {
+    rect(1502, 824, 3, 14, ink);
+    rect(1509, 824, 3, 14, ink);
+  }
+  c.beginPath();
+  c.arc(1507, 831, 25, -PI / 2, (TAU * t) / 15 - PI / 2);
+  c.lineWidth = 1.8;
+  c.strokeStyle = ink;
+  c.stroke();
+}
+
+const studies = [glassStory, editorial, orbit, movie, focusStudy];
+const durations = [18, 18, 30, 9, 18];
 const buttons = Array.from(document.querySelectorAll('nav button'));
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const scrub = get('input'),
@@ -983,14 +1098,81 @@ const chapters = [
       'I’m an Emmy-winning creative director turned engineer. I lead LaBelle XL, where we build prototypes your team can test before you fund a rollout. The film shows the Albatross35 concept.',
     ],
   ],
+  focusStories.map(([one, two, theme, body]) => [theme, one + ' ' + two, body.join(' ')]),
 ];
-let mode = 0,
+let mode = 4,
   elapsed = 0,
   paused = motion.matches,
   dirty = true,
   previous = 0,
   lastChapter = '',
   failedPlayback = false;
+const compare = get('#compare');
+const sheet = get('#sheet');
+const heroNav = get('nav');
+const panel = get('main');
+const samples = [1, 1, 10.6, 12.3, 1];
+const names = ['Floating Glass', 'Director’s Cut', 'Project Orbit', 'Worth Building', 'In Focus'];
+let comparing = false,
+  drawingPoster = false,
+  ready = false;
+function drawPosters() {
+  // Render one representative frame with each scene's own layout and fonts.
+  const previousContext = c;
+  const wasPaused = paused;
+  drawingPoster = true;
+  paused = true;
+  try {
+    for (const [index, renderer] of studies.entries()) {
+      const thumb = createCanvas(1120, 630);
+      c = thumb.getContext('2d');
+      c.scale(0.7, 0.7);
+      renderer(samples[index]);
+      const item = document.createElement('button');
+      item.setAttribute('aria-label', 'View ' + names[index] + ' in motion');
+      const name = document.createElement('span');
+      name.textContent = '0' + (index + 1) + '    ' + names[index];
+      const go = document.createElement('span');
+      go.textContent = 'View →';
+      name.append(go);
+      item.append(name, thumb);
+      item.addEventListener('click', () => {
+        change(index);
+        stop(motion.matches);
+        showStills(false);
+        toggle.focus({ preventScroll: true });
+      });
+      sheet.appendChild(item);
+    }
+  } finally {
+    c = previousContext;
+    paused = wasPaused;
+    drawingPoster = false;
+  }
+}
+function showStills(value) {
+  comparing = value;
+  if (value) {
+    film.pause();
+    if (!sheet.childElementCount) drawPosters();
+  }
+  heroNav.hidden = panel.hidden = value;
+  sheet.hidden = !value;
+  compare.setAttribute('aria-expanded', String(value));
+  get('#compareText').textContent = value ? 'Back to motion' : 'Compare stills';
+  previous = 0;
+  dirty = true;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+compare.addEventListener('click', () => {
+  if (ready) showStills(!comparing);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && comparing) {
+    showStills(false);
+    compare.focus();
+  }
+});
 function change(i) {
   mode = i;
   elapsed = 0;
@@ -1013,7 +1195,7 @@ function stop(value) {
 function chapterAt(progress) {
   if (mode === 3) return 0;
   const n = chapters[mode].length;
-  const transition = [1.58, 1.1, 0.84][mode];
+  const transition = [1.58, 1.1, 0.84, 0, 1.63][mode];
   const state = seq(progress * 15, 15 / n, transition, n);
   return state.u < 0.5 ? state.cur : state.next;
 }
@@ -1031,7 +1213,7 @@ function tick(now) {
   const length = durations[mode];
   const delta = previous ? now - previous : 0;
   if (!paused && delta > 32) dirty = true;
-  if (dirty && !document.hidden) {
+  if (dirty && !document.hidden && !comparing) {
     if (!paused) elapsed = (elapsed + Math.min(delta, 130) / 1000) % length;
     previous = now;
     dirty = false;
@@ -1050,7 +1232,7 @@ function tick(now) {
     c.save();
     studies[mode](Math.min(progress * 15, 14.999));
     c.restore();
-    if (mode < 2 || (mode === 2 && progress < 0.78)) film.pause();
+    if (mode < 2 || mode === 4 || (mode === 2 && progress < 0.78)) film.pause();
   }
   requestAnimationFrame(tick);
 }
@@ -1094,8 +1276,10 @@ film.addEventListener('loadeddata', () => {
 init()
   .then(() => {
     get('#loading').remove();
+    ready = true;
+    compare.disabled = false;
     stop(paused);
-    change(0);
+    change(mode);
     requestAnimationFrame(tick);
   })
   .catch((e) => {
