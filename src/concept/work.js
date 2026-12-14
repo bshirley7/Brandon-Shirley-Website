@@ -100,19 +100,46 @@ export const work = order.map((id) => {
   };
 });
 export const approach = [
-  [
-    'Decide what needs to change.',
-    'We follow one real case through your systems with the people who handle it. Together we identify where work stalls, what the delay costs and how to measure improvement.',
-    'A plan for the first release and a measure of success.',
-  ],
-  [
-    'Test the hardest assumption.',
-    'We build the riskiest part first. That might mean connecting a legacy system or testing AI against examples your team has already reviewed. Your engineers evaluate the working prototype with us.',
-    'A working prototype and a decision about what to fund next.',
-  ],
-  [
-    'Put the system into use.',
-    'We roll out the software in stages with the people who will operate it. We agree on monitoring, rollback and support, then compare the results with the starting point.',
-    'A production system with a named owner and a support plan.',
-  ],
+  {
+    question: 'Will customers use it?',
+    example:
+      'A homebuilder can test a new sales experience before investing in a full rollout. Our HOM prototype lets buyers compare cabinets, counters and paint in the same virtual room.',
+    project: 'hom',
+  },
+  {
+    question: 'Where do we lose time?',
+    example:
+      'A single clinic can appear in multiple public filings. Cardiology Radar groups those records into one lead for review and links the evidence to a Salesforce-ready file.',
+    project: 'radar',
+  },
+  {
+    question: 'Can we trust the AI?',
+    example:
+      'Before investing in model training, a team needs to agree on what a good answer looks like. At Heraklion, I designed a way for reviewers to score AI recommendations against business rules.',
+    project: 'dsi',
+  },
+];
+
+// These are original portfolio stills, separate from the software directory.
+export const creativeWork = [
+  {
+    name: 'HUVI',
+    photo: '/images/huvi/hero.jpg',
+    alt: 'Product rendering of the HUVI robotic vacuum',
+    caption:
+      'I led creative direction for the HUVI robotic vacuum launch, from brand strategy through post-production.',
+  },
+  {
+    name: 'Triton Digital',
+    photo: '/images/triton/_0023_TRITON-KEYART.png',
+    alt: 'Triton Digital artwork with a pattern of white headphones on yellow',
+    caption:
+      'I designed a bilingual culture presentation and graphics for Triton Digital’s Montréal office.',
+  },
+  {
+    name: 'Scripps Howard Awards',
+    photo: '/images/scripps-howard/gallery-01.jpg',
+    alt: 'The virtual stage for the Scripps Howard Awards',
+    caption: 'I led creative direction for the virtual production of the 68th Scripps Howard Awards.',
+  },
 ];

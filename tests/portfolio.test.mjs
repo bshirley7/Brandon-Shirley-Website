@@ -127,7 +127,7 @@ test('LaBelle XL receives project credit and Brandon keeps his personal credenti
 
 test('ASU vendor work and the Heraklion venture remain separate', () => {
   assert.deepEqual(groups.ASU, ['cronkite', 'ai', 'newsletter']);
-  assert.deepEqual(groups.Heraklion, ['kestrel', 'ariadne', 'dsi', 'labyrinth']);
+  assert.deepEqual(groups.Heraklion, ['kestrel', 'dsi', 'ariadne', 'labyrinth']);
   assert.ok(deckFor('AI & data').includes('dsi'));
   assert.match(organizations.Heraklion.relationship, /LaBelle XL funds and incubates Heraklion/);
   assert.match(organizations.ASU.relationship, /vendor for Arizona State University/);
@@ -158,7 +158,24 @@ test('the masthead and introduction identify Brandon and the firm he leads', () 
   assert.match(page, /<title>Brandon Shirley/);
   assert.match(app, /className="signature"[^\n]*?\n\s*Brandon Shirley/);
   assert.match(app, /Creative director[\s\S]*turned engineer\./);
-  assert.match(app, /I lead LaBelle XL, where we build/);
+  assert.match(app, /CEOs, COOs and CTOs/);
+  assert.match(app.replace(/\s+/g, ' '), /I lead the team at LaBelle XL/);
   assert.match(app, /Forward Deployed Engineer/);
   assert.match(app, /Work with LaBelle XL/);
+});
+
+test('executive questions open distinct, featured software examples', () => {
+  const copy = readFileSync(new URL('../src/concept/work.js', import.meta.url), 'utf8');
+  const links = [...copy.matchAll(/\bproject:\s*'([^']+)'/g)].map((match) => match[1]);
+  assert.equal(new Set(links).size, 3);
+  for (const id of links) assert.ok(groups.Featured.includes(id));
+});
+
+test('the creative background and production management credit stay in the bio', () => {
+  const app = readFileSync(new URL('../src/concept/App.jsx', import.meta.url), 'utf8');
+  const bio = app.split('id="background"')[1].replace(/\s+/g, ' ');
+  assert.match(bio, /marketing, computer animation and television/);
+  assert.match(bio, /360° campaigns\s+from pre-production/);
+  assert.match(bio, /Verizon’s launch of the Samsung Galaxy 2.*production manager/);
+  assert.match(bio, /multinational team of 3D artists/);
 });

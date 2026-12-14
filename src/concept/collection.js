@@ -1,15 +1,15 @@
 // Entries share one order across the interactive deck and the project directory.
 export const order = [
   'cronkite',
-  'ai',
-  'kestrel',
-  'newsletter',
-  'mosaic',
   'radar',
+  'kestrel',
+  'ai',
   'hom',
-  'ariadne',
   'dsi',
+  'newsletter',
+  'ariadne',
   'labyrinth',
+  'mosaic',
   'tempest',
 ];
 export const fields = {
@@ -30,7 +30,7 @@ export const organizations = {
   },
   Heraklion: {
     label: 'Heraklion',
-    projects: ['kestrel', 'ariadne', 'dsi', 'labyrinth'],
+    projects: ['kestrel', 'dsi', 'ariadne', 'labyrinth'],
     relationship: 'LaBelle XL funds and incubates Heraklion.',
     contribution:
       'As a partner, I work on Kestrel’s 3D modeling tools, Ariadne’s timeline editor, the review process for Decision Super Intelligence and the data layer behind LabyrinthOS.',

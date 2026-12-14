@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useReel } from './useReel';
-import { work, approach } from './work';
+import { work, approach, creativeWork } from './work';
 import { cronkiteSchoolName, deckFor, fields, groups, order, organizations } from './collection.js';
 import { GlassDeck } from './GlassDeck';
 import photo from './media/portrait.webp';
@@ -131,7 +131,7 @@ function Preview({ p }) {
             <Icon name="x" />
           </button>
           <img src={p.detail || p.photo} loading="lazy" alt={alt} />
-          <p>{alt}</p>
+          <p>{p.caption || alt}</p>
         </div>
       </dialog>
     </>
@@ -264,7 +264,7 @@ function Contact({ dialog }) {
   const text = prompt.trim();
   const message =
     'Hi Brandon,\n\n' +
-    (text || 'We’d like to discuss a project with LaBelle XL.') +
+    (text || 'We’d like to discuss a business challenge with you and your team at LaBelle XL.') +
     '\n\nCould we set up a time to talk?\n\n';
   const email =
     'mailto:' +
@@ -303,16 +303,16 @@ function Contact({ dialog }) {
           <Icon name="x" />
         </button>
         <p className="eyebrow">Brandon Shirley at LaBelle XL</p>
-        <h2 id="contact-title">Discuss a project</h2>
-        <label htmlFor="goal">What needs to work better?</label>
+        <h2 id="contact-title">Discuss a challenge</h2>
+        <label htmlFor="goal">What’s getting in the way?</label>
         <p id="hint">
-          Tell us where your team gets stuck, which systems are involved and what a good result would
-          look like.
+          Tell me what you’re trying to change, what the problem costs you and how you’d recognize a
+          good result.
         </p>
         <textarea
           id="goal"
           maxLength={1200}
-          placeholder="We need to…"
+          placeholder="Our team spends too much time on…"
           rows="5"
           aria-describedby="hint"
           value={prompt}
@@ -368,10 +368,12 @@ export function App() {
       document.getElementById(scrollTo || id).scrollIntoView({ block: 'start' });
     });
   }
-  function showDetails() {
-    if (!groups[filter].includes(work[idx].id)) changeFilter('All projects');
-    setActive(idx);
-    focus('toggle-' + work[idx].id, work[idx].id);
+  function showDetails(project) {
+    if (!groups[filter].includes(project)) changeFilter('All projects');
+    const index = order.indexOf(project);
+    setIdx(index);
+    setActive(index);
+    focus('toggle-' + project, project);
   }
   function showOrganization(name) {
     setFilter(name);
@@ -427,19 +429,19 @@ export function App() {
                 <em>turned engineer.</em>
               </h1>
               <p>
-                I lead LaBelle XL, where we build enterprise software, connect existing systems and put
-                AI into production.
+                I help CEOs, COOs and CTOs decide where software and AI are worth the investment. Then I
+                lead the team at LaBelle XL from prototype to rollout.
               </p>
               <div className="actions">
                 <button className="primary" onClick={contact}>
-                  Discuss a project
+                  Discuss a challenge
                 </button>
                 <a className="textLink" href="#work">
                   Explore the work
                 </a>
               </div>
             </div>
-            <GlassDeck index={idx} deck={deck} step={rotate} choose={showDetails} />
+            <GlassDeck index={idx} deck={deck} step={rotate} choose={() => showDetails(work[idx].id)} />
           </section>
         </div>
         <section className="work frame" id="work" aria-labelledby="worktitle">
@@ -489,23 +491,26 @@ export function App() {
         </section>
         <section id="approach" className="approach">
           <div className="frame">
-            <h2 className="eyebrow">My approach at LaBelle XL</h2>
+            <h2 className="eyebrow">Working with me at LaBelle XL</h2>
             <div className="split">
               <h3>
-                From prototype <em>to production.</em>
+                What’s worth <em>building?</em>
               </h3>
               <p>
-                When you work with LaBelle XL, I lead the technical work. I sit down with your engineers
-                and operators, help decide what to build and write code alongside your team. We stay
-                involved through rollout and support.
+                I trace a stalled order or a slow approval through your systems with the people who
+                handle it. We agree on what improvement would justify the cost. I write code alongside
+                your engineers to test the idea, then lead integration and rollout if the results
+                support it.
               </p>
             </div>
             <div className="steps">
-              {approach.map(([title, text, outcome]) => (
-                <div key={title}>
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                  <p className="output">{outcome}</p>
+              {approach.map(({ question, example, project }) => (
+                <div key={project}>
+                  <h4>{question}</h4>
+                  <p>{example}</p>
+                  <button className="textLink output" onClick={() => showDetails(project)}>
+                    See {work[order.indexOf(project)].name}
+                  </button>
                 </div>
               ))}
             </div>
@@ -514,22 +519,34 @@ export function App() {
         <section className="frame background" id="background">
           <div className="portrait">
             <img src={photo} alt="Brandon Shirley, Principal at LaBelle XL" loading="lazy" />
+            <div className="creativeWork" role="group" aria-label="Selected creative work">
+              {creativeWork.map((p) => (
+                <figure key={p.name}>
+                  <Preview p={p} />
+                  <figcaption>{p.name}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
           <div className="bio">
             <h2 className="eyebrow">About Brandon Shirley</h2>
             <h3>
-              What television <em>taught me.</em>
+              From storyboards <em>to software.</em>
             </h3>
             <p>
-              I led creative teams in television and earned a Suncoast Regional Emmy in 2019. Working on
-              virtual sets drew me into engineering. For a shot to work on air, the cameras, software
-              and crew had to move together, down to the frame.
+              I came to engineering through marketing, computer animation and television. I’ve led 360°
+              campaigns from pre-production through launch for consumer brands, energy companies and
+              media organizations.
             </p>
             <p>
-              Today I lead product development and engineering at LaBelle XL. I still start by watching
-              people work. Take a newsroom correction. If a single line changes just before air, a
-              producer needs to replace that line without rebuilding the whole show. That’s how we
-              designed AI Studio.
+              For Verizon’s launch of the Samsung Galaxy 2, I worked as production manager with a
+              multinational team of 3D artists. As creative director for the Scripps Howard Awards, I
+              had eight weeks to adapt the show for remote production. I worked with WXYZ engineers to
+              set up remote interviews with more than 50 judges.
+            </p>
+            <p>
+              I use a prototype the way I used a storyboard. Your team gets to try a new way of working
+              and catch expensive mistakes while they’re still easy to fix.
             </p>
             <p>
               LaBelle XL is a vendor for{' '}
@@ -551,7 +568,7 @@ export function App() {
             </a>
             <div className="sources">
               <a className="textLink" href={emmy} target="_blank" rel="noreferrer">
-                Emmy credit
+                2019 Suncoast Regional Emmy <Icon name="arrow-up-right" />
               </a>
               <a
                 className="textLink"
@@ -568,7 +585,7 @@ export function App() {
           <div className="frame">
             <div className="end">
               <h2>
-                What’s holding up <em>your project?</em>
+                What’s holding <em>your business back?</em>
               </h2>
               <button className="primary" onClick={contact}>
                 Work with LaBelle XL
