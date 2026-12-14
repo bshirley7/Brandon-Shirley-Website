@@ -2,40 +2,50 @@
 export const features = [
   {
     id: 'kestrel',
+    tone: 'light',
     title: ['I build businesses', 'and the software\nthat runs them.'],
     caption: 'Heraklion · Kestrel',
-    body: 'I drew on my animation background to build Kestrel. It turns a brief into an editable 3D model so aircraft designers can compare ideas before paying for a prototype.',
+    body: 'I brought my animation experience to aircraft design. Kestrel turns a brief into an editable 3D model so teams can compare ideas before funding a prototype.',
     action: 'Explore Kestrel',
   },
   {
     id: 'ai',
+    tone: 'dark',
     title: ['Fix one line.', 'Keep the cut.'],
     caption: 'Cronkite School · AI Studio',
-    body: 'A correction arrives minutes before air. LaBelle XL’s newsroom prototype lets producers replace one AI-generated segment and keep the rest of the show.',
+    body: 'Minutes before air, a fact changes. In LaBelle XL’s newsroom prototype, producers can replace one AI-generated segment and keep the rest of the newscast.',
     action: 'Try the edit',
   },
   {
     id: 'hom',
+    tone: 'dark',
     title: ['A showroom', 'in the browser.'],
     caption: 'LaBelle XL · HOM',
-    body: 'Homebuyers struggle to picture a room from samples. We built a walkthrough that lets them compare finishes from the same viewpoint before placing an order.',
-    action: 'Compare finishes',
+    body: 'We built a virtual walkthrough so buyers can see how their choices work together before they place an order.',
+    action: 'Explore HOM',
   },
   {
     id: 'labyrinth',
+    tone: 'dark',
     title: ['See the storm.', 'See what’s at risk.'],
     caption: 'Heraklion · LabyrinthOS',
-    body: 'A weather alert tells a port operator little about which ships are affected. At Heraklion, we’re mapping vessel traffic alongside weather warnings and port facilities.',
+    body: 'Which ships and terminals are in a storm’s path? At Heraklion, we’re bringing weather alerts, vessel traffic and port locations onto one map.',
     action: 'Explore the map',
   },
   {
     id: 'radar',
+    tone: 'light',
     title: ['Three filings.', 'One sales lead.'],
     caption: 'LaBelle XL · Cardiology Radar',
-    body: 'One clinic can appear in several public records. We group those filings into one lead with source links, so a sales team can check the evidence before calling.',
+    body: 'LaBelle XL groups public records by cardiology practice. Sales teams can verify a potential opening before they call.',
     action: 'Follow a sample lead',
   },
 ];
+
+export function featureIndex(search) {
+  const requested = new URLSearchParams(search).get('focus');
+  return features.findIndex((p) => p.id === requested);
+}
 
 // Distinguish the business judgment a field informs from a project or client credit.
 export const perspectives = [

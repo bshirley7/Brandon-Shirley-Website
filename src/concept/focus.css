@@ -294,16 +294,6 @@ button:active {
   --rail: clamp(92px, 12svh, 130px);
   touch-action: pan-y pinch-zoom;
 }
-.scene {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.visual {
-  position: absolute;
-  inset: 0;
-  animation: focus-in 1.05s cubic-bezier(0.2, 0.78, 0.21, 1) both;
-}
 @keyframes focus-in {
   0% {
     opacity: 0;
@@ -325,74 +315,6 @@ button:active {
     opacity: 1;
     transform: none;
   }
-}
-.aircraft {
-  position: absolute;
-  left: 50%;
-  top: 30.2%;
-  width: max(114vw, min(130vw, 224svh));
-  max-width: none;
-  translate: -50% -54.4%;
-  filter: drop-shadow(0px 14px 13px #25354a1a);
-  animation: fly 14s ease-in-out infinite alternate;
-  transform-origin: 50% 54%;
-  user-select: none;
-}
-@keyframes fly {
-  0% {
-    transform: translateY(-4px) scale(1.01);
-  }
-  100% {
-    transform: translateY(5px) scale(0.966);
-  }
-}
-.pitch {
-  position: absolute;
-  bottom: calc(var(--rail) + 6.25%);
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: 42.6% 36.2%;
-  justify-content: space-between;
-  align-items: start;
-}
-.headline {
-  align-self: center;
-}
-.pitch h1 {
-  font-size: clamp(3rem, 4.95vw, 5.7rem);
-  line-height: 1.008;
-  letter-spacing: -0.068em;
-  animation: resolve 0.82s 0.07s both;
-  white-space: nowrap;
-  font-weight: 510;
-}
-.pitch h1 span {
-  white-space: pre;
-  display: inline-block;
-  animation: resolve 0.75s 0.16s both;
-}
-.proof {
-  align-self: center;
-  pointer-events: auto;
-  animation: resolve 0.75s 0.15s both;
-}
-.proof p {
-  font-size: clamp(1.065rem, 1.39vw, 1.55rem);
-  line-height: 1.37;
-  letter-spacing: -0.034em;
-  max-width: 39ch;
-}
-.proof .project-caption {
-  font-size: clamp(0.875rem, 1.04vw, 1.175rem);
-  letter-spacing: -0.024em;
-  margin-bottom: 0.75rem;
-  font-weight: 540;
-  color: var(--tone);
-}
-.proof .project-link {
-  margin-top: 1.22rem;
-  font-size: clamp(0.94rem, 1.07vw, 1.25rem);
 }
 .hero-controls {
   position: absolute;
@@ -482,94 +404,12 @@ button:active {
   width: 24px;
   height: 24px;
 }
-.scene:not(.scene-kestrel) .visual {
-  top: var(--head);
-  bottom: 44%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.film-stage {
-  position: relative;
-  width: 100%;
-  display: grid;
-  place-items: center;
-}
-.film-strip {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  background: #18191c;
-  padding: 1.15vw 0;
-  gap: 0.5vw;
-  filter: drop-shadow(0 1rem 1rem #0002);
-  animation: film 12s ease-in-out both;
-}
-.film-strip:before,
-.film-strip:after {
-  content: '';
-  position: absolute;
-  height: 0.5vw;
-  left: 0;
-  right: 0;
-  top: 0.3vw;
-  background: repeating-linear-gradient(to right, #e4e3df 0 0.6vw, transparent 0.6vw 1.32vw);
-}
-.film-strip:after {
-  top: auto;
-  bottom: 0.3vw;
-}
-@keyframes film {
-  from {
-    transform: translateX(6%);
-  }
-  to {
-    transform: translateX(-5%);
-  }
-}
-.exposure {
-  width: min(32vw, 53svh);
-  aspect-ratio: 16/9;
-  position: relative;
-  overflow: hidden;
-}
-.exposure img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.72);
-}
-.exposure:nth-child(3) img {
-  filter: none;
-}
-.scan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 3px #c5481d88;
-  animation: scan 12s linear both;
-}
-@keyframes scan {
-  0% {
-    left: 0;
-  }
-  100% {
-    left: 100%;
-  }
-}
 .kitchen {
   aspect-ratio: 1752/897;
   position: relative;
   pointer-events: auto;
   user-select: none;
   isolation: isolate;
-}
-.visual > .kitchen {
-  height: 97%;
-  max-width: 90vw;
-  filter: drop-shadow(0 17px 12px #26110519);
 }
 .kitchen img,
 .kitchen input {
@@ -629,140 +469,6 @@ button:active {
 }
 .globe:active {
   cursor: grabbing;
-}
-.scene-labyrinth .visual {
-  bottom: 39% !important;
-}
-.visual .globe {
-  height: 98%;
-}
-.paperwork {
-  width: min(64vw, 94svh);
-  height: 89%;
-  position: relative;
-  filter: drop-shadow(0 16px 18px #37211d19);
-  container-type: inline-size;
-}
-.paper {
-  position: absolute;
-  background: linear-gradient(130deg, #fff, #edece8);
-  width: 35%;
-  top: 1%;
-  height: 89%;
-  border: 1px solid #1616161f;
-  border-radius: 1cqw;
-  padding: 2cqw;
-  box-shadow: 0 10px 18px #0001;
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  gap: 0.7cqw;
-  animation: records 8s ease-in-out alternate infinite;
-  transform-origin: bottom center;
-  left: 32.5%;
-  font-size: 1.6cqw;
-}
-.paper:nth-child(1) {
-  left: 6%;
-  rotate: -10deg;
-  top: 13%;
-}
-.paper:nth-child(3) {
-  left: 59%;
-  rotate: 10deg;
-  top: 13%;
-}
-.paper-title {
-  display: flex;
-  align-items: center;
-  gap: 0.9cqw;
-  color: var(--tone);
-  margin-bottom: 1cqw;
-}
-.paper-title svg {
-  width: 3.1cqw;
-  height: 3.1cqw;
-}
-.paper strong {
-  font-size: 2.3cqw;
-  font-weight: 560;
-  letter-spacing: -0.05em;
-}
-.fineprint {
-  height: 0.42cqw;
-  background: repeating-linear-gradient(
-    to right,
-    #bcbcc0 0 6%,
-    transparent 6% 7%,
-    #bcbcc0 7% 16%,
-    transparent 16% 17%
-  );
-  width: 90%;
-}
-.paper-mark {
-  border: 1px solid #d06549;
-  padding: 0.4cqw 0.68cqw;
-  color: #ce562e;
-  display: flex;
-  align-items: center;
-  gap: 0.44cqw;
-  font-weight: 500;
-  rotate: -3deg;
-  margin-top: 0.5cqw;
-  font-size: 1.45cqw;
-}
-.folder {
-  position: absolute;
-  bottom: 0;
-  left: 23%;
-  width: 54%;
-  height: 35%;
-  background: linear-gradient(#ff724a, #d6401b);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2.35cqw;
-  border-radius: 1cqw;
-  box-shadow:
-    inset 0 1px 1px #ff9d7c,
-    0 -7px 14px #77432a16;
-}
-.folder span {
-  display: flex;
-  align-items: center;
-  gap: 0.75cqw;
-  font-size: 1.75cqw;
-  letter-spacing: -0.04em;
-}
-.folder span:first-child {
-  font-size: 2.6cqw;
-  font-weight: 510;
-}
-.folder svg {
-  width: 3cqw;
-}
-@keyframes records {
-  0%,
-  20% {
-    transform: translateY(0);
-  }
-  90%,
-  100% {
-    transform: translateY(-4%);
-  }
-}
-.paused .visual *,
-.paused .visual {
-  animation-play-state: paused;
-}
-.paused .visual {
-  animation: none;
-}
-.film-strip {
-  width: max-content;
-  left: 50%;
-  translate: -50% 0;
 }
 .background {
   background: var(--mist);
@@ -1686,64 +1392,12 @@ dialog::backdrop {
   color: var(--soft);
 }
 /* Responsive art direction */
-@media (min-aspect-ratio: 19/10) and (min-width: 1150px) {
-  .hero {
-    height: 54vw;
-  }
-  .aircraft {
-    width: 111vw;
-    top: 28.8%;
-  }
-  .pitch {
-    bottom: 18.8%;
-  }
-  .scene:not(.scene-kestrel) .visual {
-    bottom: 46%;
-  }
-}
-@media (min-width: 1900px) {
-  .hero {
-    max-height: 1180px;
-  }
-  .aircraft {
-    width: 2180px;
-  }
-  .hero-controls {
-    gap: 3rem;
-  }
-  .pitch {
-    bottom: 19%;
-  }
-}
 @media (max-width: 1090px) {
-  .pitch {
-    grid-template-columns: 43% 38%;
-  }
-  .pitch h1 {
-    font-size: 4.9vw;
-  }
   .hero-controls {
     gap: 1.5rem;
   }
   .feature-picks {
     gap: 2.1vw;
-  }
-  .hero {
-    height: clamp(680px, 100svh, 925px);
-    max-height: none;
-  }
-  .scene:not(.scene-kestrel) .visual {
-    bottom: 46%;
-  }
-  .visual > .kitchen {
-    width: 75%;
-    height: auto;
-    max-height: 100%;
-    max-width: min(78vw, 70svh);
-  }
-  .aircraft {
-    width: 145vw;
-    top: 31%;
   }
   .slide-transport {
     gap: 0.8rem;
@@ -1787,9 +1441,6 @@ dialog::backdrop {
   }
   .feature-picks button {
     font-size: 0.9rem;
-  }
-  .proof p {
-    font-size: 1rem;
   }
   .founder {
     grid-template-columns: 36fr 58fr;
@@ -1856,15 +1507,6 @@ dialog::backdrop {
   .clips button {
     height: 4.6rem;
   }
-  .scene:not(.scene-kestrel) .visual {
-    bottom: 48%;
-  }
-  .scene-labyrinth .visual {
-    bottom: 43% !important;
-  }
-  .proof p {
-    font-size: clamp(1.04rem, 1.32vw, 1.23rem);
-  }
 }
 @media (max-width: 760px) {
   :root {
@@ -1921,110 +1563,6 @@ dialog::backdrop {
   .menu a {
     font-size: 1.35rem;
     padding: 0.87rem 0;
-  }
-  .hero {
-    height: max(740px, 100svh);
-    min-height: 0;
-    max-height: 940px;
-    --rail: 77px;
-  }
-  .scene {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    bottom: var(--rail);
-    padding-top: var(--head);
-  }
-  .scene .visual,
-  .scene:not(.scene-kestrel) .visual,
-  .scene-labyrinth .visual {
-    position: relative;
-    inset: auto !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    overflow: visible;
-  }
-  .aircraft {
-    position: relative;
-    top: auto;
-    left: auto;
-    translate: none;
-    width: auto;
-    height: 99%;
-    max-width: none;
-    flex: none;
-    filter: drop-shadow(0 10px 10px #25354a1a);
-  }
-  .scene .visual > .kitchen {
-    height: auto;
-    width: 94vw;
-    max-height: 95%;
-    max-width: 94vw;
-  }
-  .visual .globe {
-    height: auto;
-    width: auto;
-    max-height: 95%;
-    max-width: 78vw;
-  }
-  .film-strip {
-    padding: 2.3vw 0;
-    gap: 1.2vw;
-  }
-  .film-strip:before,
-  .film-strip:after {
-    height: 0.92vw;
-    background-size: 2.38vw 100%;
-    top: 0.62vw;
-  }
-  .film-strip:after {
-    top: auto;
-    bottom: 0.62vw;
-  }
-  .exposure {
-    width: min(75vw, 46svh);
-  }
-  .paperwork {
-    width: min(91vw, 57svh);
-    max-height: 51vw;
-    height: 74%;
-  }
-  .pitch {
-    position: relative;
-    min-width: 0;
-    bottom: auto;
-    display: block;
-    padding-top: 1.3rem;
-    align-self: end;
-    min-height: 320px;
-  }
-  .pitch h1 {
-    font-size: clamp(1.9rem, 10.45vw, 3.9rem);
-    line-height: 1.01;
-    letter-spacing: -0.063em;
-  }
-  .proof {
-    margin-top: 1.36rem;
-  }
-  .proof p {
-    max-width: 46ch;
-    font-size: 1.03rem;
-    line-height: 1.35;
-    letter-spacing: -0.028em;
-  }
-  .proof .project-caption {
-    margin-bottom: 0.48rem;
-    font-size: 0.89rem;
-    line-height: 1.28;
-  }
-  .proof .project-link {
-    margin-top: 0.75rem;
-    font-size: 0.955rem;
-    min-height: 36px;
   }
   .hero-controls {
     gap: 1.15rem;
@@ -2340,15 +1878,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 380px) {
-  .hero .pitch h1 {
-    font-size: 10.25vw;
-  }
-  .hero .proof p:not(.project-caption) {
-    font-size: 0.97rem;
-  }
-  .scene .aircraft {
-    max-height: 91vw;
-  }
   .script {
     min-height: 15.75rem;
   }

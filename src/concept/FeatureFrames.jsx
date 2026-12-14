@@ -1,0 +1,392 @@
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Check,
+  Play,
+  ScanLine,
+  FileCheck2,
+  Building2,
+  MapPin,
+  Wind,
+  Ship,
+  Warehouse,
+} from 'lucide-react';
+import { Globe } from './Globe';
+import detail from './media/albatross35-detail.webp';
+import film from './media/albatross35.mp4';
+import poster from './media/albatross35.webp';
+import aircraft from '../../studies/albatross-top.webp';
+import forest from './media/forest.webp';
+import walnut from './media/walnut.webp';
+import sky from './media/phoenix.webp';
+import port from './media/labyrinthos-port.webp';
+import studio from './media/news.webp';
+import clinic from './media/medical.webp';
+export function Kitchen({ interact = () => {}, initial = 54, hero = false }) {
+  const [split, set] = useState(initial);
+  return (
+    <div className="kitchen" style={{ '--cut': split + '%' }} onPointerDown={interact}>
+      <img
+        draggable="false"
+        src={walnut}
+        alt="Illustrative kitchen with walnut cabinetry and light marble"
+      />
+      <img draggable="false" src={forest} alt="The same kitchen with green cabinetry and dark stone" />
+      <div className="divider">
+        <span>
+          <ChevronLeft size={16} />
+          <ChevronRight size={16} />
+        </span>
+      </div>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value={split}
+        aria-label="Compare kitchen finishes"
+        aria-valuetext={split + '% green, ' + (100 - split) + '% walnut'}
+        onChange={(e) => {
+          interact();
+          set(+e.target.value);
+        }}
+      />
+      {hero && (
+        <div className="frame materials" role="group" aria-label="Choose a kitchen finish">
+          {Object.entries({ Forest: 100, Compare: 50, Walnut: 0 }).map(([name, value]) => (
+            <button
+              key={name}
+              aria-pressed={split === value}
+              onClick={() => {
+                interact();
+                set(value);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+export const filings = [
+  [
+    'Business registration',
+    'New entity',
+    'A name on a filing may belong to a registered agent. Confirm who operates the practice before making contact.',
+  ],
+  [
+    'Building permit',
+    'Site work',
+    'The project address matches the practice address. A permit shows proposed work. The opening date still needs verification.',
+  ],
+  [
+    'Facility listing',
+    'Address match',
+    'Check the practice name and suite against the filing. A reviewer decides whether this is a new location or an update.',
+  ],
+];
+
+function StoryTitle({ project }) {
+  return (
+    <h1>
+      {project.title[0]} <span>{project.title[1]}</span>
+    </h1>
+  );
+}
+function ReadMore({ project, showWork }) {
+  return (
+    <button className="project-link" onClick={() => showWork(project.id)}>
+      {project.action}
+      <Plus size={17} />
+    </button>
+  );
+}
+
+function Aircraft({ project, showWork, pause, suspended }) {
+  const [angle, setAngle] = useState('Detail');
+  const video = useRef(null);
+  useEffect(() => {
+    if (suspended) video.current?.pause();
+  }, [suspended]);
+  return (
+    <article className="air-study">
+      <div className="air-view" key={angle}>
+        {angle === 'Detail' ? (
+          <div
+            className="cutaway"
+            role="img"
+            aria-label="Albatross35 concept illustration. Camera nose and solar wingtip."
+          >
+            <img src={detail} alt="" draggable="false" />
+            <img src={detail} alt="" draggable="false" />
+          </div>
+        ) : angle === 'Top view' ? (
+          <img
+            className="orthographic"
+            draggable="false"
+            src={aircraft}
+            alt="Albatross35 aircraft concept, viewed from above"
+          />
+        ) : (
+          <video
+            ref={video}
+            src={film}
+            poster={poster}
+            playsInline
+            autoPlay
+            controls
+            loop
+            muted
+            aria-label="Albatross35 concept film"
+          />
+        )}
+      </div>
+      <div className="angle-picker" role="group" aria-label="Albatross35 views">
+        {['Detail', 'Top view', 'Film'].map((label) => (
+          <button
+            key={label}
+            aria-pressed={angle === label}
+            onClick={() => {
+              pause();
+              setAngle(label);
+            }}
+          >
+            {label === 'Film' && <Play size={12} fill="currentColor" />}
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="frame air-lockup">
+        <StoryTitle project={project} />
+        <div>
+          <p className="byline">
+            {project.caption} <span> / </span> Albatross35
+          </p>
+          <p className="story">{project.body}</p>
+          <ReadMore project={project} showWork={showWork} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+// Select the shot to move it into the program monitor. All frames use approved project imagery.
+const sequence = [
+  { name: 'Opening', photo: sky, alt: 'Phoenix skyline at sunset' },
+  { name: 'Anchor', photo: studio, alt: 'A digital anchor in the AI Studio news prototype' },
+  { name: 'Field footage', photo: port, alt: 'Aerial view of a harbor' },
+];
+function Broadcast({ project, showWork, pause }) {
+  const [shot, select] = useState(1);
+  return (
+    <article className="broadcast">
+      <div className="frame on-air">
+        <p className="byline">{project.caption}</p>
+        <StoryTitle project={project} />
+      </div>
+      <div className="rundown" role="group" aria-label="Preview newscast segments">
+        {sequence.map(({ name, photo, alt }, i) => {
+          const offset = ((i - shot + 4) % 3) - 1;
+          return (
+            <button
+              className="monitor-shot"
+              key={name}
+              data-slot={offset}
+              aria-label={'Preview ' + name}
+              aria-pressed={i === shot}
+              onClick={() => {
+                pause();
+                select(i);
+              }}
+            >
+              <img src={photo} draggable="false" alt={alt} />
+              <span>{name}</span>
+            </button>
+          );
+        })}
+        <div className="sound-track" aria-hidden="true">
+          {Array.from({ length: 100 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                height:
+                  Math.round(
+                    9 + 84 * Math.abs(Math.sin(i * 0.19) * Math.sin(i * 2.1 + 0.8) * Math.cos(0.67 * i)),
+                  ) + '%',
+              }}
+            />
+          ))}
+          <b key={shot} />
+        </div>
+      </div>
+      <div className="frame news-copy">
+        <p className="story">{project.body}</p>
+        <ReadMore project={project} showWork={showWork} />
+      </div>
+    </article>
+  );
+}
+
+function Interiors({ project, showWork, pause }) {
+  return (
+    <article className="interiors">
+      <Kitchen initial={50} interact={pause} hero />
+      <div className="frame lookbook">
+        <p className="byline">{project.caption}</p>
+        <StoryTitle project={project} />
+        <div className="hom-copy">
+          <p className="story">{project.body}</p>
+          <ReadMore project={project} showWork={showWork} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const layers = [
+  ['Weather', Wind],
+  ['Vessels', Ship],
+  ['Facilities', Warehouse],
+];
+function Atlas({ project, showWork, moving, pause }) {
+  const [layer, choose] = useState('Vessels');
+  return (
+    <article className="atlas">
+      <div className="planet">
+        <Globe moving={moving} interact={pause} layer={layer} />
+      </div>
+      <div className="frame atlas-grid">
+        <div className="atlas-copy">
+          <p className="byline">{project.caption}</p>
+          <StoryTitle project={project} />
+          <p className="story">{project.body}</p>
+          <ReadMore project={project} showWork={showWork} />
+        </div>
+        <div className="layer-tray">
+          <div role="group" aria-label="Sample map layers">
+            {layers.map(([name, Icon]) => (
+              <button
+                key={name}
+                aria-pressed={name === layer}
+                onClick={() => {
+                  pause();
+                  choose(name);
+                }}
+              >
+                <Icon size={17} />
+                {name}
+              </button>
+            ))}
+          </div>
+          <p>Sample data · Drag to rotate</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const documentData = [
+  {
+    icon: Building2,
+    type: 'Registration',
+    detail: 'Business registration',
+    attribute: 'Entity type',
+    value: 'Medical practice',
+    proof: 'New entity',
+    summary:
+      'A new business filing identifies a practice. A registered agent may be listed as the contact.',
+  },
+  {
+    icon: FileCheck2,
+    type: 'Permit',
+    detail: 'Building permit',
+    attribute: 'Scope of work',
+    value: 'Clinic interior',
+    proof: 'Proposed work',
+    summary: 'The proposed work is at the same address. A permit alone can’t establish an opening date.',
+  },
+  {
+    icon: MapPin,
+    type: 'Location',
+    detail: 'Facility listing',
+    attribute: 'Location',
+    value: 'Cardiology office',
+    proof: 'Address match',
+    summary:
+      'The facility listing ties the practice to the address. The team can now check whether it’s a new office.',
+  },
+];
+function Research({ project, showWork, pause }) {
+  const [source, pick] = useState(null);
+  const active = source ?? 2;
+  return (
+    <article className="research frame">
+      <div className="research-copy">
+        <p className="byline">{project.caption}</p>
+        <StoryTitle project={project} />
+        <p className="story" aria-live="polite">
+          {source === null ? project.body : documentData[source].summary}
+        </p>
+        <ReadMore project={project} showWork={showWork} />
+      </div>
+      <div className="evidence-desk">
+        <div className="dossier" aria-hidden="true">
+          <div className="jacket-back" />
+          {documentData.map(({ icon: Icon, detail, proof, attribute, value }, i) => (
+            <div key={detail} className="record" data-order={(i - active + 3) % 3}>
+              <div className="document-header">
+                <Icon size={19} />
+                Sample record
+              </div>
+              <strong>{detail}</strong>
+              {i === 2 ? <img src={clinic} alt="" /> : <div className={'record-lines lines-' + i} />}
+              <div className="entry">
+                <span>{attribute}</span>
+                <b>{value}</b>
+              </div>
+              <span className="imprint">
+                <Check size={15} />
+                {proof}
+              </span>
+            </div>
+          ))}
+          <div className="jacket-front">
+            <div className="folder-label">
+              <ScanLine />
+              <span>Cardiology Radar</span>
+            </div>
+            <div className="folder-id">
+              1 lead for review
+              <i />
+            </div>
+          </div>
+        </div>
+        <div role="group" aria-label="Inspect a sample record" className="record-picker">
+          {documentData.map(({ type }, i) => (
+            <button
+              key={type}
+              aria-pressed={source === i}
+              onClick={() => {
+                pause();
+                pick(i === source ? null : i);
+              }}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export const frames = {
+  kestrel: React.memo(Aircraft),
+  ai: React.memo(Broadcast),
+  hom: React.memo(Interiors),
+  labyrinth: React.memo(Atlas),
+  radar: React.memo(Research),
+};

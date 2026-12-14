@@ -1,4 +1,4 @@
-import { features, perspectives, process as phases } from '../src/concept/focus.js';
+import { featureIndex, features, perspectives, process as phases } from '../src/concept/focus.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -219,4 +219,19 @@ test('the process takes the same sales decision through human review and rollout
   assert.ok(phases.every(([, title, description, deliverable]) => title && description && deliverable));
   assert.match(phases[3][2], /reviewer/);
   assert.match(phases[4][2], /Salesforce/);
+});
+
+test('direct links select exactly one of the projects in the hero', () => {
+  features.forEach(({ id, tone }, i) => {
+    assert.equal(featureIndex('?ref=portfolio&focus=' + id), i);
+    assert.ok(['light', 'dark'].includes(tone));
+  });
+  for (const search of ['', '?focus=', '?focus=unlisted', '?focus=constructor']) {
+    assert.equal(featureIndex(search), -1);
+  }
+});
+test('the aircraft detail view uses a local WebP image', () => {
+  const asset = readFileSync(new URL('../src/concept/media/albatross35-detail.webp', import.meta.url));
+  assert.equal(asset.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(asset.toString('ascii', 8, 12), 'WEBP');
 });

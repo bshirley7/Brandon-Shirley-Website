@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw, Maximize2, FileCheck2, Check } from 'lucide-react';
 import { process as steps } from './focus';
-import { useClock, useVisible, filings } from './Scenes';
+import { useClock, useVisible } from './Scenes';
+import { filings } from './FeatureFrames';
 import medical from './media/medical.webp';
 import city from './media/phoenix.webp';
 const thumbs = [medical, city, medical, city, medical];
