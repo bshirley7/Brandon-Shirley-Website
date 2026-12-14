@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useReel } from './useReel';
 import { work, approach } from './work';
-import { fields, groups, organizations } from './collection.js';
+import { deckFor, fields, groups, order, organizations } from './collection.js';
 import { GlassDeck } from './GlassDeck';
 import photo from './media/portrait.webp';
 import cronkiteColor from './media/cronkite-maroon-gold.svg';
@@ -351,8 +351,10 @@ export function App() {
   const [idx, setIdx] = useState(0);
   const [active, setActive] = useState(-1);
   const [filter, changeFilter] = useState('Featured');
+  const deck = deckFor(filter);
   const setFilter = (f) => {
     if (f !== filter) {
+      if (!groups[f].includes(order[idx])) setIdx(order.indexOf(deckFor(f)[0]));
       changeFilter(f);
       setActive(-1);
     }
@@ -376,7 +378,10 @@ export function App() {
     focus('worktitle', 'work');
   }
   function rotate(n) {
-    setIdx((i) => (i + n + work.length) % work.length);
+    setIdx((i) => {
+      const next = (deck.indexOf(order[i]) + n + deck.length) % deck.length;
+      return order.indexOf(deck[next]);
+    });
   }
   return (
     <>
@@ -434,7 +439,7 @@ export function App() {
                 </a>
               </div>
             </div>
-            <GlassDeck index={idx} step={rotate} choose={showDetails} />
+            <GlassDeck index={idx} deck={deck} step={rotate} choose={showDetails} />
           </section>
         </div>
         <section className="work frame" id="work" aria-labelledby="worktitle">

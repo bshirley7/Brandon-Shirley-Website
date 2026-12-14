@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { order, fields, groups, organizations, organizationFor } from '../src/concept/collection.js';
+import {
+  deckFor,
+  order,
+  fields,
+  groups,
+  organizations,
+  organizationFor,
+} from '../src/concept/collection.js';
 
 // Reviewed with the owner's repository list on 2026-12-14.
 // Keep private repository URLs and source files out of the portfolio.
@@ -108,4 +115,13 @@ test('ASU vendor work and the Heraklion venture remain separate', () => {
       assert.equal(organizationFor(id), name);
     }
   }
+});
+
+test('the carousel respects organization and field filters in portfolio order', () => {
+  for (const filter of [...Object.keys(organizations), ...Object.keys(fields)]) {
+    const visible = order.filter((id) => groups[filter].includes(id));
+    assert.deepEqual(deckFor(filter), visible);
+  }
+  assert.deepEqual(deckFor('Featured'), order);
+  assert.deepEqual(deckFor('All projects'), order);
 });

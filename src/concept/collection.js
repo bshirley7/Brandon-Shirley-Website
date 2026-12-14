@@ -45,3 +45,8 @@ export const groups = {
   ...fields,
   ...Object.fromEntries(Object.entries(organizations).map(([name, org]) => [name, org.projects])),
 };
+
+// Featured shortens the directory. Explicit filters narrow both it and the carousel.
+export function deckFor(filter) {
+  return filter === 'Featured' ? order : order.filter((id) => groups[filter].includes(id));
+}

@@ -225,7 +225,7 @@ function FilmControl({ src, index, canvas, scene }) {
   );
 }
 
-export function GlassDeck({ index, step, choose }) {
+export function GlassDeck({ index, deck, step, choose }) {
   const canvas = useRef(null),
     scene = useRef(null),
     down = useRef(null),
@@ -314,9 +314,9 @@ export function GlassDeck({ index, step, choose }) {
                 '. ' +
                 item.status +
                 '. Project ' +
-                (index + 1) +
+                (deck.indexOf(item.id) + 1) +
                 ' of ' +
-                work.length}
+                deck.length}
             </span>
           </button>
         </span>
