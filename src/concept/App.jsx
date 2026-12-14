@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useReel } from './useReel';
 import { work, approach } from './work';
-import { deckFor, fields, groups, order, organizations } from './collection.js';
+import { cronkiteSchoolName, deckFor, fields, groups, order, organizations } from './collection.js';
 import { GlassDeck } from './GlassDeck';
 import photo from './media/portrait.webp';
 import cronkiteColor from './media/cronkite-maroon-gold.svg';
@@ -214,7 +214,7 @@ function Project({ p, open, toggle, showCard }) {
                 src={cronkiteColor}
                 width="768"
                 height="261"
-                alt="Walter Cronkite School of Journalism and Mass Communication, Arizona State University"
+                alt={cronkiteSchoolName + ', Arizona State University'}
               />
             )}
             <div className="eyebrow">{p.status}</div>
@@ -532,11 +532,11 @@ export function App() {
               designed AI Studio.
             </p>
             <p>
-              LaBelle XL is a vendor to Arizona State University. I serve as a technical advisor to its{' '}
+              LaBelle XL is a vendor for{' '}
               <button className="inlineLink" onClick={() => showOrganization('ASU')}>
-                Walter Cronkite School
+                Arizona State University
               </button>
-              . I’m also a partner at{' '}
+              . I serve as a technical advisor to the {cronkiteSchoolName}. I’m also a partner at{' '}
               <button className="inlineLink" onClick={() => showOrganization('Heraklion')}>
                 Heraklion
               </button>

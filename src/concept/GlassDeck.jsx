@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useReel } from './useReel';
 import { W, H, makeTexture, paint } from './optics';
 import { work } from './work';
+import { cronkiteSchoolName } from './collection.js';
 import { Icon, iconUrl } from './Icon';
 import cronkiteWhite from './media/cronkite-white.svg';
 
@@ -59,7 +60,6 @@ function create(canvas) {
     start = 0,
     draw = 0,
     last = 0,
-    inside = true,
     alive = true;
   let x = 0,
     y = 0,
@@ -69,18 +69,20 @@ function create(canvas) {
     kTo = 0,
     glint = 0;
   function schedule() {
-    if (!draw && alive && inside && !document.hidden) draw = requestAnimationFrame(update);
+    // The reel already pauses offscreen. Always draw a pending project change
+    // or resize, even if a viewport change delayed the intersection notification.
+    if (!draw && alive && !document.hidden) draw = requestAnimationFrame(update);
   }
   function update(t) {
     draw = 0;
-    if (!alive || !inside) return;
+    if (!alive || document.hidden) return;
     let dt = Math.min(t - last || 16, 48);
     last = t;
     const amt = pref.matches ? 1 : 1 - Math.exp(-dt / 94);
     x += (xTo - x) * amt;
     y += (yTo - y) * amt;
     k += (kTo - k) * amt;
-    const pos = pref.matches || !start ? 1 : Math.min((t - start) / 760, 1);
+    const pos = pref.matches || !start ? 1 : Math.max(0, Math.min((t - start) / 760, 1));
     const phase = Math.sin(pos * Math.PI);
     shown = pos >= 0.46 ? target : old;
     glint += (x - glint) * amt;
@@ -107,19 +109,17 @@ function create(canvas) {
       1.16,
       Math.min(2.3, ((devicePixelRatio || 1) * canvas.getBoundingClientRect().width) / W),
     );
-    canvas.width = Math.round(W * scale);
-    canvas.height = Math.round(H * scale);
+    const width = Math.round(W * scale);
+    const height = Math.round(H * scale);
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     schedule();
   }
   function visible() {
     if (!document.hidden) schedule();
   }
-  const area = new IntersectionObserver(([e]) => {
-    inside = e.isIntersecting;
-    schedule();
-  });
-  area.observe(canvas);
   const size = new ResizeObserver(resize);
   size.observe(canvas);
   document.addEventListener('visibilitychange', visible);
@@ -163,7 +163,6 @@ function create(canvas) {
     remove() {
       alive = false;
       cancelAnimationFrame(draw);
-      area.disconnect();
       size.disconnect();
       document.removeEventListener('visibilitychange', visible);
     },
@@ -294,7 +293,7 @@ export function GlassDeck({ index, deck, step, choose }) {
           if (!swiped.current || e.detail === 0) choose();
           swiped.current = false;
         }}
-        aria-label={'Open ' + item.name + ' case study. ' + item.title}
+        aria-label={'Open ' + item.name + ' case study. ' + item.callout.join(' ')}
       >
         <canvas aria-hidden="true" ref={canvas} width={W} height={H} />
       </button>
@@ -305,18 +304,21 @@ export function GlassDeck({ index, deck, step, choose }) {
         </button>
         <span className="caption" aria-live="polite" aria-atomic="true">
           <button className="projectTitle" onClick={choose}>
-            <strong>{item.name}</strong>
-            <i>/</i>
-            {item.credit}
+            <span className="byline">
+              <strong>{item.name}</strong>
+              <i aria-hidden="true">/</i>
+              {item.organization === 'ASU' ? (
+                <>
+                  <span aria-hidden="true">{item.credit}</span>
+                  <span className="sr">{cronkiteSchoolName}, Arizona State University.</span>
+                </>
+              ) : (
+                <span>{item.credit}</span>
+              )}
+            </span>
+            <span className="teaser">{item.teaser}</span>
             <span className="sr">
-              {'. ' +
-                item.title +
-                '. ' +
-                item.status +
-                '. Project ' +
-                (deck.indexOf(item.id) + 1) +
-                ' of ' +
-                deck.length}
+              {item.status + '. Project ' + (deck.indexOf(item.id) + 1) + ' of ' + deck.length}
             </span>
           </button>
         </span>

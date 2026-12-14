@@ -351,9 +351,16 @@ export function makeTexture(item, { play, wave, icon, schoolMark, cover }, face)
     }
     if (item.organization === 'ASU' && schoolMark.naturalWidth) {
       const height = (canvas.width * schoolMark.naturalHeight) / schoolMark.naturalWidth;
-      c.drawImage(schoolMark, 0, 118, canvas.width, height);
-      fitLine(description, 630, 136, 846, -0.029);
-      c.fillText(description, 500, 558);
+      c.drawImage(schoolMark, 0, 39, canvas.width, height);
+      // Give both lines the same type size below the full school lockup.
+      const size = Math.min(
+        fitLine(heading, 690, 133, 846, -0.038),
+        fitLine(description, 600, 133, 846, -0.038),
+      );
+      fitLine(heading, 690, size, 846, -0.038);
+      c.fillText(heading, 500, 531 - size * 0.58);
+      fitLine(description, 600, size, 846, -0.038);
+      c.fillText(description, 500, 531 + size * 0.58);
       return canvas;
     }
     if (cover?.naturalWidth) {

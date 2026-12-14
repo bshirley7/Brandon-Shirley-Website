@@ -18,21 +18,22 @@ export const fields = {
   'Media & publishing': ['cronkite', 'newsletter', 'tempest'],
 };
 
+export const cronkiteSchoolName = 'Walter Cronkite School of Journalism and Mass Communication';
+
 // These relationships are independent of the software's field and maturity.
 export const organizations = {
   ASU: {
     label: 'ASU · Cronkite School',
     projects: ['cronkite', 'ai', 'newsletter'],
     relationship: 'LaBelle XL is a technology vendor for Arizona State University.',
-    contribution:
-      'I serve as a technical advisor to ASU’s Walter Cronkite School of Journalism and Mass Communication.',
+    contribution: 'I serve as a technical advisor to ASU’s ' + cronkiteSchoolName + '.',
   },
   Heraklion: {
     label: 'Heraklion',
-    projects: ['kestrel', 'ariadne', 'labyrinth'],
+    projects: ['kestrel', 'ariadne', 'dsi', 'labyrinth'],
     relationship: 'LaBelle XL funds and incubates Heraklion.',
     contribution:
-      'As a partner, I work on Kestrel’s 3D modeling tools, Ariadne’s timeline editor and the data layer behind LabyrinthOS.',
+      'As a partner, I work on Kestrel’s 3D modeling tools, Ariadne’s timeline editor, the review process for Decision Super Intelligence and the data layer behind LabyrinthOS.',
   },
 };
 

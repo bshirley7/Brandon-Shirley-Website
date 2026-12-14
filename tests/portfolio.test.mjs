@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import {
+  cronkiteSchoolName,
   deckFor,
   order,
   fields,
@@ -57,6 +58,26 @@ test('product stories and card faces stay in sync with the directory', () => {
   assert.match(copy, /30 days for a hackathon/);
 });
 
+test('each hero has distinct visible copy in addition to its two-line card face', () => {
+  const read = (file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
+  const copy = [read('work.js'), read('more.js')].join('\n');
+  const teasers = [...copy.matchAll(/teaser:\s*'([^']+)'/g)].map((match) => match[1]);
+  assert.equal(teasers.length, order.length);
+  assert.equal(new Set(teasers).size, order.length);
+  assert.ok(teasers.every((text) => text.length <= 90 && text.endsWith('.')));
+  assert.match(read('GlassDeck.jsx'), /className="teaser">\{item\.teaser\}/);
+});
+
+test('ASU uses the full school name in prose and the short form in credits', () => {
+  assert.equal(cronkiteSchoolName, 'Walter Cronkite School of Journalism and Mass Communication');
+  assert.ok(organizations.ASU.contribution.includes(cronkiteSchoolName));
+  assert.equal(organizations.ASU.label, 'ASU · Cronkite School');
+  for (const file of ['App.jsx', 'GlassDeck.jsx', 'work.js', 'more.js']) {
+    const text = readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /Walter Cronkite School(?! of Journalism and Mass Communication)/);
+  }
+});
+
 test('both Cronkite School marks are self-contained paths in the same proportions', () => {
   for (const name of ['cronkite-white', 'cronkite-maroon-gold']) {
     const svg = readFileSync(new URL('../src/concept/media/' + name + '.svg', import.meta.url), 'utf8');
@@ -106,11 +127,14 @@ test('LaBelle XL receives project credit and Brandon keeps his personal credenti
 
 test('ASU vendor work and the Heraklion venture remain separate', () => {
   assert.deepEqual(groups.ASU, ['cronkite', 'ai', 'newsletter']);
-  assert.deepEqual(groups.Heraklion, ['kestrel', 'ariadne', 'labyrinth']);
+  assert.deepEqual(groups.Heraklion, ['kestrel', 'ariadne', 'dsi', 'labyrinth']);
+  assert.ok(deckFor('AI & data').includes('dsi'));
   assert.match(organizations.Heraklion.relationship, /LaBelle XL funds and incubates Heraklion/);
   assert.match(organizations.ASU.relationship, /vendor for Arizona State University/);
-  assert.match(organizations.ASU.contribution, /Walter Cronkite School/);
-  assert.match(organizations.Heraklion.contribution, /Kestrel.*Ariadne.*LabyrinthOS/);
+  assert.match(
+    organizations.Heraklion.contribution,
+    /Kestrel.*Ariadne.*Decision Super Intelligence.*LabyrinthOS/,
+  );
   for (const [name, org] of Object.entries(organizations)) {
     for (const id of org.projects) {
       assert.ok(order.includes(id));

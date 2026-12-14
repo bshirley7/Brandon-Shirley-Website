@@ -291,19 +291,33 @@ h1 em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 78%;
+  width: 91%;
   margin-inline: auto;
   font-size: max(0.94rem, calc(1.425 * var(--unit)));
   letter-spacing: -0.029em;
 }
 .projectTitle {
   display: flex;
+  flex-direction: column;
   text-align: center;
   align-items: center;
   justify-content: center;
-  gap: 0.71em;
-  white-space: nowrap;
+  gap: 0.38em;
+  text-wrap: balance;
+  line-height: 1.19;
   min-height: 44px;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.teaser {
+  color: #d2d0d4;
+  font-size: clamp(0.92rem, 1.16vw, 1.2rem);
+  letter-spacing: -0.012em;
+  line-height: 1.36;
+  max-width: 50ch;
 }
 .projectTitle strong {
   font-weight: 540;
@@ -705,7 +719,7 @@ dialog .hint a {
     width: 97%;
     font-size: 0.94rem;
   }
-  .projectTitle {
+  .byline {
     gap: 0.56em;
   }
   .itemBtn {
@@ -841,10 +855,15 @@ dialog .hint a {
   }
   .projectTitle {
     font-size: 0.93em;
+    font-weight: 400;
+  }
+  .byline {
     flex-direction: column;
     gap: 0;
-    font-weight: 400;
     line-height: 1.4;
+  }
+  .teaser {
+    font-size: clamp(0.86rem, 3.65vw, 1rem);
   }
   .projectTitle i {
     display: none;
@@ -1162,11 +1181,6 @@ dialog .hint a {
   min-width: 0;
   padding: 0 0.5rem;
 }
-.projectTitle {
-  white-space: normal;
-  text-wrap: balance;
-  line-height: 1.19;
-}
 @media (min-width: 801px) {
   .profile {
     letter-spacing: -0.017em;
@@ -1283,9 +1297,6 @@ dialog .hint a {
   }
   .pitch .actions {
     margin-top: calc(1.85 * var(--unit));
-  }
-  .deckNav {
-    width: 83%;
   }
 }
 @media (max-width: 800px) {

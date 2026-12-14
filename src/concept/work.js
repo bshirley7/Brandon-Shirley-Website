@@ -3,7 +3,7 @@ import phoenix from './media/phoenix.webp';
 import earth from './media/labyrinthos-earth.webp';
 import port from './media/labyrinthos-port.webp';
 import medical from './media/medical.webp';
-import { order, organizations, organizationFor } from './collection.js';
+import { cronkiteSchoolName, order, organizations, organizationFor } from './collection.js';
 import streaming from './media/library.webp';
 import player from './media/player.webp';
 
@@ -12,14 +12,17 @@ const original = [
     id: 'cronkite',
     name: 'Cronkite+',
     status: 'Live platform',
-    title: 'Launch and ongoing support for ASU’s streaming service',
-    callout: ['ASU', 'OTT platform'],
+    title: 'Streaming student journalism on the web, mobile devices and connected TVs',
+    callout: ['One newsroom', 'Many screens'],
+    teaser: 'We helped launch Cronkite+ and keep it streaming on web, mobile and TV.',
     icon: 'broadcast',
     photo: phoenix,
     position: '50% 60%',
     role: 'OTT launch and ongoing platform support',
     overview:
-      'Cronkite+ is Arizona State University’s streaming home for student journalism. Viewers can watch news, sports and investigative reporting on the web, mobile devices and connected TVs.',
+      'Cronkite+ streams student reporting from Arizona State University’s ' +
+      cronkiteSchoolName +
+      '. Viewers can watch news, sports and investigations on the web, mobile devices and connected TVs.',
     decision:
       'As an ASU vendor, we supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its OTT platform. I serve as a technical advisor to the school, helping producers publish and distribute programming through Lightcast.',
     result:
@@ -30,8 +33,9 @@ const original = [
     id: 'labyrinth',
     name: 'LabyrinthOS',
     status: 'In development',
-    title: 'A live map of weather, transport and infrastructure risks',
-    callout: ['Geospatial', 'Intelligence'],
+    title: 'Mapping weather alerts alongside vessel traffic and critical infrastructure',
+    callout: ['Ships + storms', 'One live map'],
+    teaser: 'Port operators can see which ships and facilities fall inside a weather warning.',
     icon: 'globe-hemisphere-west',
     photo: earth,
     detail: port,
@@ -49,8 +53,9 @@ const original = [
     name: 'Cardiology Radar',
     category: 'Healthcare software',
     status: 'Internal product',
-    title: 'Market research on new and expanding cardiology practices',
-    callout: ['Market', 'Intelligence'],
+    title: 'Weekly Salesforce leads on new and expanding cardiology practices',
+    callout: ['Public filings', 'to sales leads'],
+    teaser: 'Sales teams can trace each potential clinic opening back to the original filing.',
     icon: 'file-magnifying-glass',
     photo: medical,
     position: '50% 42%',
@@ -67,8 +72,9 @@ const original = [
     name: 'Tempest',
     category: 'Interactive video',
     status: 'Hackathon prototype',
-    title: 'An interactive video platform built in 30 days for a hackathon',
-    callout: ['30 days', 'Hackathon build'],
+    title: 'Interactive polls for on-demand video, built in 30 days for a hackathon',
+    callout: ['In-video polls', 'timed to scenes'],
+    teaser: 'Viewers vote as a scene plays in this prototype built in 30 days for a hackathon.',
     icon: 'monitor-play',
     photo: streaming,
     detail: player,
