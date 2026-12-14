@@ -1,4 +1,10 @@
-import { featureIndex, features, perspectives, process as phases } from '../src/concept/focus.js';
+import {
+  featureIndex,
+  chapterAt,
+  features,
+  perspectives,
+  process as phases,
+} from '../src/concept/focus.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
@@ -234,4 +240,15 @@ test('the aircraft detail view uses a local WebP image', () => {
   const asset = readFileSync(new URL('../src/concept/media/albatross35-detail.webp', import.meta.url));
   assert.equal(asset.toString('ascii', 0, 4), 'RIFF');
   assert.equal(asset.toString('ascii', 8, 12), 'WEBP');
+});
+test('forward and reverse scroll crossings select the correct business story', () => {
+  const position = (y) =>
+    chapterAt(
+      [0, 700, 1400, 2100, 2800].map((t) => t - y),
+      420,
+    );
+  assert.deepEqual(
+    [0, 279, 280, 1000, 1800, 2480, 3200, 940, 0].map(position),
+    [0, 0, 1, 2, 3, 4, 4, 1, 0],
+  );
 });

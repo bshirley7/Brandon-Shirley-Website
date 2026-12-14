@@ -90,10 +90,11 @@ export const filings = [
 ];
 
 function StoryTitle({ project }) {
+  const Title = project.id === 'kestrel' ? 'h1' : 'h2';
   return (
-    <h1>
+    <Title>
       {project.title[0]} <span>{project.title[1]}</span>
-    </h1>
+    </Title>
   );
 }
 function ReadMore({ project, showWork }) {

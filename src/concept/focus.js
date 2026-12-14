@@ -47,6 +47,14 @@ export function featureIndex(search) {
   return features.findIndex((p) => p.id === requested);
 }
 
+// The last chapter whose marker has crossed the activation line owns the view.
+export function chapterAt(tops, line) {
+  return Math.max(
+    0,
+    tops.findLastIndex((y) => y <= line),
+  );
+}
+
 // Distinguish the business judgment a field informs from a project or client credit.
 export const perspectives = [
   [

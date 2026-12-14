@@ -149,8 +149,7 @@ button:active {
 .white-btn,
 .small-btn,
 .talk,
-.hamburger,
-.steppers button {
+.hamburger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,8 +163,7 @@ button:active {
   box-shadow: inset 0 0 0 1px #ccc;
   transition: background 0.25s;
 }
-.round:hover,
-.steppers button:hover {
+.round:hover {
   background: #ededed;
 }
 .black-btn,
@@ -291,7 +289,7 @@ button:active {
   position: relative;
   overflow: clip;
   isolation: isolate;
-  --rail: clamp(92px, 12svh, 130px);
+
   touch-action: pan-y pinch-zoom;
 }
 @keyframes focus-in {
@@ -316,93 +314,9 @@ button:active {
     transform: none;
   }
 }
-.hero-controls {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  height: var(--rail);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3.8vw;
-}
-.slide-transport,
-.steppers,
-.feature-picks,
 .filters {
   display: flex;
   align-items: center;
-}
-.slide-transport {
-  gap: 1.1rem;
-}
-.counter {
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  font-weight: 500;
-}
-.counter span {
-  color: var(--tone);
-  font-weight: 400;
-}
-.ring {
-  position: absolute;
-  inset: -0.4px;
-  min-width: calc(100% + 0.8px);
-  transform: rotate(-90deg);
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.feature-picks {
-  gap: 2.7vw;
-  justify-content: center;
-  flex: 1;
-}
-.feature-picks button {
-  position: relative;
-  white-space: nowrap;
-  color: #6b6c70;
-  font-weight: 460;
-  letter-spacing: -0.03em;
-  font-size: clamp(0.925rem, 1.12vw, 1.3rem);
-  min-height: 46px;
-}
-.feature-picks button:after {
-  content: '';
-  position: absolute;
-  bottom: 5px;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: currentColor;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.35s ease;
-}
-.feature-picks button.selected,
-.feature-picks button:hover {
-  color: var(--ink);
-}
-.feature-picks button.selected:after,
-.feature-picks button:hover:after {
-  transform: scaleX(1);
-}
-.steppers {
-  gap: 3px;
-}
-.steppers button {
-  width: 44px;
-  height: 44px;
-  border-radius: 100px;
-  transition: background 0.2s;
-}
-.steppers svg {
-  stroke-width: 1.55;
-  width: 24px;
-  height: 24px;
 }
 .kitchen {
   aspect-ratio: 1752/897;
@@ -1393,18 +1307,6 @@ dialog::backdrop {
 }
 /* Responsive art direction */
 @media (max-width: 1090px) {
-  .hero-controls {
-    gap: 1.5rem;
-  }
-  .feature-picks {
-    gap: 2.1vw;
-  }
-  .slide-transport {
-    gap: 0.8rem;
-  }
-  .counter {
-    font-size: 0.8125rem;
-  }
   .founder {
     gap: 5%;
     grid-template-columns: 37fr 56fr;
@@ -1563,47 +1465,6 @@ dialog::backdrop {
   .menu a {
     font-size: 1.35rem;
     padding: 0.87rem 0;
-  }
-  .hero-controls {
-    gap: 1.15rem;
-  }
-  .counter {
-    display: block;
-  }
-  .feature-picks {
-    gap: 5px;
-    flex: 1;
-  }
-  .feature-picks button {
-    width: 100%;
-    min-width: 0;
-    height: 44px;
-  }
-  .feature-picks button span {
-    display: none;
-  }
-  .feature-picks button:after {
-    background: #d4d4d5;
-    transform: none;
-    height: 3px;
-    bottom: 50%;
-    border-radius: 3px;
-  }
-  .feature-picks button.selected:after {
-    background: #191a1d;
-  }
-  .feature-picks button:hover:after {
-    transform: none;
-  }
-  .steppers {
-    gap: 0;
-    margin-right: -10px;
-  }
-  .steppers button {
-    width: 40px;
-  }
-  .slide-transport {
-    gap: 10px;
   }
   .round {
     width: 41px;
@@ -1889,12 +1750,6 @@ dialog::backdrop {
   }
   .talk {
     font-size: 0.86rem;
-  }
-  .hero-controls {
-    gap: 0.82rem;
-  }
-  .counter {
-    display: none;
   }
   .section-title span,
   .edit-controls > span {

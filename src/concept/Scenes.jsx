@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { work } from './work';
-import { features, featureIndex } from './focus';
+import { chapterAt, features, featureIndex } from './focus';
 import { frames } from './FeatureFrames';
 export const findWork = (id) => work.find((p) => p.id === id);
 export function useVisible(ref) {
@@ -49,139 +49,134 @@ export function useClock(active, length, loop, initialTime = 0) {
   return [time, seek];
 }
 
-const duration = 14;
-// Review links hold one composition until the visitor chooses to resume the reel.
-function hold(id) {
-  const url = new URL(location.href);
-  if (url.searchParams.get('focus') === id) return;
-  url.searchParams.set('focus', id);
-  history.replaceState(history.state, '', url);
-}
-export function Hero({ engaged, showWork }) {
-  const section = useRef(null),
-    start = useRef(null);
-  const visible = useVisible(section),
-    reduced = useReduced();
-  const [initial] = useState(() => featureIndex(location.search));
-  const [manual, setManual] = useState(initial >= 0 ? false : null),
-    [focus, focusWithin] = useState(false);
-  const running = (manual ?? !reduced) && !engaged && !focus && visible;
-  const [time, seek] = useClock(
-    running,
-    duration * features.length,
-    true,
-    Math.max(0, initial) * duration,
-  );
-  const index = Math.floor(time / duration),
-    p = features[index],
-    progress = (time % duration) / duration;
-  const Frame = frames[p.id];
-  const pause = useCallback(() => {
-    setManual(false);
-    hold(p.id);
-  }, [p.id]);
-  function select(n) {
-    setManual(false);
-    const next = (n + features.length) % features.length;
-    seek(next * duration);
-    hold(features[next].id);
-  }
-  function swipe(e) {
-    if (!start.current) return;
-    const [x, y] = start.current;
-    start.current = null;
-    if (Math.abs(e.clientX - x) > 48 && Math.abs(e.clientY - y) < Math.abs(e.clientX - x) * 0.7)
-      select(index + (e.clientX < x ? 1 : -1));
-  }
-  function toggle() {
-    const url = new URL(location.href);
-    if (!playing) url.searchParams.delete('focus');
-    else url.searchParams.set('focus', p.id);
-    history.replaceState(history.state, '', url);
-    setManual(!(manual ?? !reduced));
-    focusWithin(false);
-  }
-  function key(e) {
-    if (e.target.matches('input,canvas,video')) return;
-    if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
-      e.preventDefault();
-      select(index + (e.key === 'ArrowRight' ? 1 : -1));
-    }
-  }
-  const playing = manual ?? !reduced;
+// All five chapters remain mounted. Their native scroll destinations double as
+// landmarks for the motion sequence, without intercepting wheel, touch or page keys.
+function Chapter({ project, phase, reduced, engaged, showWork, onEnter, first }) {
+  const current = phase === 'current';
+  const Frame = frames[project.id];
+  const [still, setStill] = useState(false);
+  const playing = current && !engaged && !still && !reduced;
   return (
     <section
-      id="top"
-      data-project={p.id}
-      data-tone={p.tone}
-      className={'hero' + (running ? ' playing' : ' paused')}
-      ref={section}
-      aria-label="Featured projects"
-      aria-roledescription="carousel"
-      onKeyDown={key}
-      onPointerDown={(e) => {
-        start.current = e.target.closest('canvas,input,button,a,video') ? null : [e.clientX, e.clientY];
-      }}
-      onPointerUp={swipe}
-      onPointerCancel={() => {
-        start.current = null;
-      }}
-      onFocus={(e) => {
-        if (e.target.matches(':focus-visible')) focusWithin(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) focusWithin(false);
-      }}
+      className={'hero ' + (playing ? 'playing' : 'paused')}
+      data-project={project.id}
+      data-phase={phase}
+      data-tone={project.tone}
+      aria-label={findWork(project.id).name}
+      onFocusCapture={onEnter}
     >
-      <div className="scene" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+      <div className="scene">
         <Frame
-          key={p.id}
-          project={p}
+          project={project}
           showWork={showWork}
-          pause={pause}
-          moving={running}
-          suspended={engaged || !visible}
+          pause={() => setStill(true)}
+          moving={playing}
+          suspended={engaged || !current}
         />
-      </div>
-      <div className="frame hero-controls">
-        <div className="slide-transport">
-          <button
-            className="round switch"
-            aria-label={playing ? 'Pause projects' : 'Play projects'}
-            onClick={toggle}
-          >
-            {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
-            <svg viewBox="0 0 46 46" className="ring" aria-hidden="true">
-              <circle cx="23" cy="23" r="22" pathLength="1" strokeDasharray={progress + ' 1'} />
-            </svg>
-          </button>
-          <span className="counter" aria-hidden="true">
-            0{index + 1}
-            <span> / {String(features.length).padStart(2, '0')}</span>
-          </span>
-        </div>
-        <div className="feature-picks" role="group" aria-label="Choose a project">
-          {features.map((item, i) => (
-            <button
-              key={item.id}
-              className={i === index ? 'selected' : ''}
-              aria-label={'Show ' + findWork(item.id).name}
-              aria-pressed={i === index}
-              onClick={() => select(i)}
-            >
-              <span>{findWork(item.id).name}</span>
-            </button>
-          ))}
-        </div>
-        <div className="steppers">
-          <button aria-label="Previous project" onClick={() => select(index - 1)}>
-            <ChevronLeft />
-          </button>
-          <button aria-label="Next project" onClick={() => select(index + 1)}>
-            <ChevronRight />
-          </button>
-        </div>
+        {first && (
+          <a className="explore-next" href="#chapter-ai">
+            <ArrowDown size={17} />
+            Scroll to explore
+          </a>
+        )}
       </div>
     </section>
+  );
+}
+
+export function Hero({ engaged, showWork }) {
+  const stack = useRef(null);
+  const reduced = useReduced();
+  const [current, setCurrent] = useState(() => Math.max(0, featureIndex(location.search)));
+  const initial = useRef(true);
+  useLayoutEffect(() => {
+    const root = stack.current;
+    const markers = Array.from(root.querySelectorAll('.chapter-mark'));
+    const panels = Array.from(root.querySelectorAll('.hero'));
+    const compact = matchMedia('(max-height: 654px), (min-aspect-ratio: 19/10)');
+    let frame = 0,
+      last = -1,
+      active = null;
+    function track() {
+      frame = 0;
+      const flat = reduced || compact.matches;
+      const windowSize = window.innerHeight;
+      const tops = markers.map((node) => node.getBoundingClientRect().top);
+      const step = tops[1] - tops[0];
+      const end = root.getBoundingClientRect().bottom;
+      const index = chapterAt(tops, flat ? windowSize * 0.35 : step * 0.6);
+      if (last !== index || active !== flat) {
+        last = index;
+        active = flat;
+        setCurrent(index);
+      }
+      const tone = end > 80 && !flat ? features[index].tone : 'paper';
+      if (root.dataset.surface !== tone) root.dataset.surface = tone;
+      if (!flat && end > 0) {
+        // Track the scroll within each scene so the outgoing composition also moves.
+        const advance = Math.min(1, Math.max(0, -tops[index] / (0.4 * step)));
+        panels[index].style.setProperty('--advance', advance.toFixed(4));
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(track);
+    };
+    if (initial.current) {
+      const start = featureIndex(location.search);
+      const explicit = location.hash.slice(1);
+      if (start > 0 && (!explicit || !document.getElementById(explicit))) {
+        // Use this window only so an embedded review does not move its host page.
+        window.scrollTo({
+          top: window.scrollY + markers[start].getBoundingClientRect().top,
+          behavior: 'instant',
+        });
+      }
+      initial.current = false;
+    }
+    track();
+
+    // Do not wipe through hidden chapters during the first paint or when
+    // opening a direct link. Only subsequent changes animate the masks.
+    let ready = requestAnimationFrame(() => {
+      ready = requestAnimationFrame(() => (root.dataset.ready = 'true'));
+    });
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer.disconnect();
+      cancelAnimationFrame(ready);
+      delete root.dataset.ready;
+      cancelAnimationFrame(frame);
+    };
+  }, [reduced]);
+  return (
+    <div id="top" className="chapters" ref={stack}>
+      {features.map((project, i) => (
+        <React.Fragment key={project.id}>
+          <div
+            className="chapter-mark"
+            aria-hidden="true"
+            id={'chapter-' + project.id}
+            style={{ '--order': i }}
+          />
+          <Chapter
+            project={project}
+            showWork={showWork}
+            first={i === 0}
+            phase={i === current ? 'current' : i < current ? 'past' : 'future'}
+            engaged={engaged}
+            reduced={reduced}
+            onEnter={() => {
+              if (i !== current)
+                document.getElementById('chapter-' + project.id).scrollIntoView({ behavior: 'instant' });
+            }}
+          />
+        </React.Fragment>
+      ))}
+    </div>
   );
 }
