@@ -396,6 +396,49 @@ h1 em {
   padding: 1.8rem 0 3.4rem;
   animation: fade 0.35s both;
 }
+.schoolLogo {
+  display: block;
+  width: min(93%, 360px);
+  height: auto;
+  margin: 0 0 1.4rem -6%;
+}
+.reel {
+  margin: 1.35rem 0 0.8rem;
+}
+.reel video {
+  background: #17171c;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.55rem;
+}
+.reel figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 0.65em;
+  padding: 0.75em 0;
+  letter-spacing: -0.02em;
+  color: #57565b;
+  font-size: clamp(0.84rem, 1.18vw, 1.08rem);
+}
+.reel figcaption strong {
+  color: var(--black);
+  font-weight: 650;
+}
+.reel figcaption span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 801px) {
+  .caseBody.filmCase {
+    grid-template-columns: 49% 1fr;
+    gap: 4%;
+  }
+  .filmCase .project-role {
+    max-width: none;
+  }
+}
 @keyframes fade {
   from {
     opacity: 0;
@@ -1271,4 +1314,25 @@ dialog .hint a {
   #dsi .caseName {
     font-size: clamp(1.12rem, 4.9vw, 1.55rem);
   }
+}
+
+.stage .filmControl {
+  position: absolute;
+  top: 4%;
+  right: 0;
+  width: 44px;
+  border-color: #ffffff70;
+  background: #11111650;
+}
+.filmControl span {
+  width: 11px;
+  height: 14px;
+  border-inline: 3px solid;
+}
+.filmControl .icon {
+  width: 17px;
+  height: 17px;
+}
+.stage .filmControl:hover {
+  background: #ffffff26;
 }

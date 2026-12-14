@@ -49,3 +49,20 @@ test('product stories and card faces stay in sync with the directory', () => {
   assert.ok(copy.includes('https://cronkiteplus.com/'));
   assert.match(copy, /30 days for a hackathon/);
 });
+
+test('both Cronkite School marks are self-contained paths in the same proportions', () => {
+  for (const name of ['cronkite-white', 'cronkite-maroon-gold']) {
+    const svg = readFileSync(new URL('../src/concept/media/' + name + '.svg', import.meta.url), 'utf8');
+    assert.match(svg, /viewBox="0 0 768 261"/);
+    assert.match(svg, /Walter Cronkite School of Journalism and Mass Communication/);
+    assert.match(svg, /<path /);
+    assert.doesNotMatch(svg, /<(?:image|script|text)\b|data:|href=/i);
+  }
+});
+test('the Albatross35 film is a single streamable MP4 with a web poster', () => {
+  const video = readFileSync(new URL('../src/concept/media/albatross35.mp4', import.meta.url));
+  const cover = readFileSync(new URL('../src/concept/media/albatross35.webp', import.meta.url));
+  assert.equal(video.toString('ascii', 4, 8), 'ftyp');
+  assert.ok(video.indexOf('moov') > 0 && video.indexOf('moov') < video.indexOf('mdat'));
+  assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
+});

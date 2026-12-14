@@ -1,7 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReel } from './useReel';
 import { W, H, makeTexture, paint } from './optics';
 import { work } from './work';
 import { Icon, iconUrl } from './Icon';
+import cronkiteWhite from './media/cronkite-white.svg';
 
 function load(src) {
   const img = new Image();
@@ -17,13 +19,22 @@ function create(canvas) {
   const pref = matchMedia('(prefers-reduced-motion: reduce)');
   const play = load(iconUrl('play-fill')),
     wave = load(iconUrl('waveform'));
+  const schoolMark = load(cronkiteWhite);
   const assets = work.map((p, i) => ({ index: i, labels: [] }));
   // Keep the current and adjacent photo preloaded. Lazily bake lettering on demand.
   function prepare(n) {
     const item = assets[n];
     if (!item.image) {
-      item.image = load(work[n].photo);
+      const project = work[n];
+      item.image = load(project.backPlate || project.photo);
       item.image.onload = schedule;
+      if (project.backPlate) {
+        item.cover = load(project.photo);
+        item.cover.onload = () => {
+          item.labels = [];
+          schedule();
+        };
+      }
       item.icon = load(iconUrl(work[n].icon));
       item.icon.onload = () => {
         item.labels = [];
@@ -35,7 +46,7 @@ function create(canvas) {
   function getTextured(n) {
     const s = prepare(n);
     if (!s.labels.length) {
-      const imgs = [play, wave, s.icon];
+      const imgs = { play, wave, icon: s.icon, schoolMark, cover: s.cover };
       s.labels = [null, makeTexture(work[n], imgs, 1), makeTexture(work[n], imgs, 2)];
     }
     return s;
@@ -123,9 +134,14 @@ function create(canvas) {
   prepare(1);
   play.onload = redrawLetters;
   wave.onload = redrawLetters;
+  schoolMark.onload = redrawLetters;
   document.fonts.load('700 30px Inter').then(redrawLetters, redrawLetters);
   resize();
   return {
+    showFrame(n, video) {
+      assets[n].video = video;
+      schedule();
+    },
     select(n) {
       if (n === target) return;
       old = shown;
@@ -152,6 +168,61 @@ function create(canvas) {
       document.removeEventListener('visibilitychange', visible);
     },
   };
+}
+
+function FilmControl({ src, index, canvas, scene }) {
+  const player = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useReel(player, canvas);
+  useEffect(() => {
+    const video = player.current;
+    const deck = scene.current;
+    // Draw only decoded frames. Pointer movement still uses the renderer's own clock.
+    const update = () => deck.showFrame(index, video);
+    let frame;
+    if (video.requestVideoFrameCallback) {
+      const draw = () => {
+        update();
+        frame = video.requestVideoFrameCallback(draw);
+      };
+      frame = video.requestVideoFrameCallback(draw);
+    } else {
+      video.addEventListener('timeupdate', update);
+    }
+    return () => {
+      if (frame !== undefined) video.cancelVideoFrameCallback(frame);
+      video.removeEventListener('timeupdate', update);
+      deck.showFrame(index, null);
+    };
+  }, [index, scene]);
+  const label = (playing ? 'Pause' : 'Play') + ' Albatross35 on the card';
+  return (
+    <>
+      <video
+        ref={player}
+        muted
+        loop
+        playsInline
+        hidden
+        src={src}
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        className="cycle filmControl"
+        aria-label={label}
+        title={label}
+        onClick={() => {
+          const video = player.current;
+          if (video.paused) video.play().catch(() => setPlaying(false));
+          else video.pause();
+        }}
+      >
+        {playing ? <span aria-hidden="true" /> : <Icon name="play-fill" />}
+      </button>
+    </>
+  );
 }
 
 export function GlassDeck({ index, step, choose }) {
@@ -227,6 +298,7 @@ export function GlassDeck({ index, step, choose }) {
       >
         <canvas aria-hidden="true" ref={canvas} width={W} height={H} />
       </button>
+      {item.reel && <FilmControl src={item.reel} index={index} canvas={canvas} scene={scene} />}
       <div className="deckNav">
         <button className="cycle" aria-label="Previous project" onClick={() => step(-1)}>
           <Icon name="caret-left" />

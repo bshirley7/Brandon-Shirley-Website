@@ -1,7 +1,9 @@
 import news from './media/news.webp';
 import editor from './media/newsletter2.webp';
 import issue from './media/newsletter1.webp';
-import plane from './media/plane.webp';
+import sunset from './media/albatross35-sunset.webp';
+import albatross from './media/albatross35.webp';
+import albatrossReel from './media/albatross35.mp4';
 import model from './media/model.webp';
 import garden from './media/garden.webp';
 import compose from './media/mosaic-compose.webp';
@@ -15,11 +17,13 @@ export const more = [
     client: 'Engineering software',
     status: 'Prototype',
     title: 'A design tool that turns a written brief into a 3D aircraft',
-    callout: ['3D', 'Aircraft design'],
+    callout: ['Albatross35', '3D aircraft design'],
     icon: 'airplane-tilt',
-    photo: plane,
-    position: '50% 27%',
-    role: 'Parametric modeling and local software',
+    photo: albatross,
+    backPlate: sunset,
+    reel: albatrossReel,
+    position: '50% 28%',
+    role: '3D modeling and desktop development',
     overview:
       'Kestrel helps aircraft designers compare early concepts. A designer describes a mission in plain language, then edits the resulting 3D model and reviews the assumptions behind the estimates.',
     decision:
@@ -33,7 +37,8 @@ export const more = [
     client: 'Newsroom software',
     status: 'Working prototype',
     title: 'A newsroom tool for producing AI-assisted newscasts',
-    callout: ['AI', 'News production'],
+    cronkiteSchool: true,
+    callout: ['AI Studio', 'AI newscasts'],
     icon: 'film-strip',
     photo: news,
     position: '50% 35%',
@@ -109,7 +114,8 @@ export const more = [
     client: 'Editorial software',
     status: 'In development',
     title: 'A publishing platform for teams running multiple newsletters',
-    callout: ['Multi-brand', 'Publishing'],
+    cronkiteSchool: true,
+    callout: ['Newsletter Studio', 'Multi-brand publishing'],
     icon: 'envelope',
     photo: editor,
     position: '50% 50%',

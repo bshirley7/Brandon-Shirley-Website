@@ -15,6 +15,7 @@ const original = [
     client: 'Arizona State University',
     status: 'Live platform',
     title: 'Launch and ongoing support for ASU’s streaming service',
+    cronkiteSchool: true,
     callout: ['ASU', 'OTT platform'],
     icon: 'broadcast',
     photo: phoenix,

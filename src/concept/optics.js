@@ -116,8 +116,8 @@ function flare(c, p, q, t, col, size) {
 
 // Subdivide only along the direction in which depth changes. Each strip is
 // texture-mapped in its own tangent frame; adjacent strips share a subpixel.
-function texture(c, img, p, transparent = false) {
-  if (!img || !img.width) return;
+function texture(c, img, p, transparent = false, height = 1) {
+  if (!img || !(img.videoWidth || img.width)) return;
   const [a, b, br, l] = p;
   const n = 40;
   const top = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -128,7 +128,7 @@ function texture(c, img, p, transparent = false) {
     const center = point(point(a, b, 0.5), point(l, br, 0.5), 0.5);
     c.save();
     c.transform(...run, ...rise, ...center);
-    c.drawImage(img, -0.5, -0.5, 1, 1);
+    c.drawImage(img, -0.5, -0.5, 1, height);
     c.restore();
     return;
   }
@@ -181,7 +181,7 @@ function drawFloor(c, pts, col, shift) {
     c.restore();
   });
 }
-function glass(c, pts, i, photo, stencil, col, shine) {
+function glass(c, pts, i, photo, stencil, col, shine, cover) {
   const [p, back] = pts,
     [a, b, z, d] = p,
     r = [29, 21, 18][i];
@@ -280,6 +280,7 @@ function glass(c, pts, i, photo, stencil, col, shine) {
     glow(c, d, 151, 88, pink, 0.31, -0.24);
     glow(c, point(a, b, 0.51), 146, 36, blue, 0.45, -0.35);
     if (i === 1) tint(c, outline, '#16142336');
+    if (i === 2 && cover) texture(c, cover, p, true, (9 / 16) * (1000 / 800));
     texture(c, stencil, p, true);
   }
   const skew = shine * 0.075;
@@ -327,7 +328,7 @@ function glass(c, pts, i, photo, stencil, col, shine) {
   c.restore();
 }
 
-export function makeTexture(item, images, face) {
+export function makeTexture(item, { play, wave, icon, schoolMark, cover }, face) {
   const canvas = document.createElement('canvas');
   canvas.width = 1000;
   canvas.height = 800;
@@ -348,6 +349,28 @@ export function makeTexture(item, images, face) {
       setSize(actual);
       return actual;
     }
+    if (item.cronkiteSchool && schoolMark.naturalWidth) {
+      const height = (canvas.width * schoolMark.naturalHeight) / schoolMark.naturalWidth;
+      c.drawImage(schoolMark, 0, 118, canvas.width, height);
+      fitLine(description, 630, 136, 846, -0.029);
+      c.fillText(description, 500, 558);
+      return canvas;
+    }
+    if (cover?.naturalWidth) {
+      // Keep the aircraft's full wingspan visible on the front plate.
+      const height = (canvas.width * cover.naturalHeight) / cover.naturalWidth;
+      const shade = c.createLinearGradient(0, height * 0.55, 0, height);
+      shade.addColorStop(0, 'rgba(11,16,31,0)');
+      shade.addColorStop(1, 'rgba(11,16,31,0.96)');
+      c.fillStyle = shade;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      c.fillStyle = '#fff';
+      fitLine(heading, 680, 158, 846, -0.045);
+      c.fillText(heading, 500, 526);
+      fitLine(description, 510, 85, 845, -0.025);
+      c.fillText(description, 500, 665);
+      return canvas;
+    }
     const top = fitLine(heading, 720, 312, 854, -0.046);
     const bottom = fitLine(description, 630, 160, 832, -0.029);
     const mid = 420 + (top - bottom) * 0.07;
@@ -359,10 +382,10 @@ export function makeTexture(item, images, face) {
   } else {
     c.filter = 'brightness(0) invert(1)';
     if (item.id === 'cronkite') {
-      if (images[0].naturalWidth) c.drawImage(images[0], 71, 449, 98, 98);
-      if (images[1].naturalWidth) c.drawImage(images[1], 177, 401, 186, 186);
-      if (images[1].naturalWidth) c.drawImage(images[1], 333, 429, 126, 126);
-    } else if (images[2].naturalWidth) c.drawImage(images[2], 116, 291, 262, 262);
+      if (play.naturalWidth) c.drawImage(play, 71, 449, 98, 98);
+      if (wave.naturalWidth) c.drawImage(wave, 177, 401, 186, 186);
+      if (wave.naturalWidth) c.drawImage(wave, 333, 429, 126, 126);
+    } else if (icon.naturalWidth) c.drawImage(icon, 116, 291, 262, 262);
   }
   return canvas;
 }
@@ -381,5 +404,6 @@ export function paint(c, item, rx, ry, separation, transition, shine) {
   });
   const colors = palettes[item.index % palettes.length];
   drawFloor(c, points, colors, shine);
-  for (let i = 0; i < 3; i++) glass(c, points[i], i, item.image, item.labels[i], colors, shine);
+  const cover = item.video?.readyState >= 2 ? item.video : item.cover;
+  for (let i = 0; i < 3; i++) glass(c, points[i], i, item.image, item.labels[i], colors, shine, cover);
 }

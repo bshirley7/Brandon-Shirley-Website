@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useReel } from './useReel';
 import { work, approach, groups } from './work';
 import { GlassDeck } from './GlassDeck';
 import photo from './media/portrait.webp';
+import cronkiteColor from './media/cronkite-maroon-gold.svg';
 import { Icon } from './Icon';
 
 const accelerator = 'https://na.eventscloud.com/website/96100/';
@@ -68,6 +70,31 @@ function Header({ contact }) {
   );
 }
 
+function AlbatrossReel({ src, poster }) {
+  const player = useRef(null);
+  useReel(player);
+  return (
+    <figure className="reel">
+      <video
+        ref={player}
+        src={src}
+        poster={poster}
+        controls
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label="Albatross35 concept flying over city traffic, storm damage, flooding, a wildfire and a skyline at sunset"
+      >
+        <a href={src}>Watch the Albatross35 concept film</a>
+      </video>
+      <figcaption>
+        <strong>Albatross35</strong> Concept visualization <span>0:15</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Preview({ p }) {
   const viewer = useRef(null);
   const alt =
@@ -75,7 +102,6 @@ function Preview({ p }) {
     {
       tempest: 'The Tempest interaction panel and video player',
       labyrinth: 'An aerial view of port infrastructure',
-      kestrel: 'An aircraft concept in the Kestrel workspace',
       ariadne: 'Source camera controls in the Ariadne garden demonstration',
     }[p.id];
   if (!alt) return null;
@@ -168,14 +194,23 @@ function Project({ p, open, toggle, showCard }) {
         </button>
       </h3>
       <div hidden={!open} id={'case-' + p.id} aria-labelledby={'toggle-' + p.id} role="region">
-        <div className="caseBody">
+        <div className={'caseBody' + (p.reel ? ' filmCase' : '')}>
           <aside>
+            {p.cronkiteSchool && (
+              <img
+                className="schoolLogo"
+                src={cronkiteColor}
+                width="768"
+                height="261"
+                alt="Walter Cronkite School of Journalism and Mass Communication, Arizona State University"
+              />
+            )}
             <div className="eyebrow">{p.status}</div>
             <p className="project-role">{p.role}</p>
-            <Preview p={p} />
+            {p.reel ? open && <AlbatrossReel src={p.reel} poster={p.photo} /> : <Preview p={p} />}
             {p.note && <p className="imageNote">{p.note}</p>}
             <button className="textLink" onClick={showCard}>
-              View in 3D
+              View 3D card
             </button>
           </aside>
           <div className="story">
