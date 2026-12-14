@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Brandon Shirley • Four hero studies</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+        background: #101012;
+        color: #f8f5ef;
+        --sub: #c2bfba;
+        --active: #fbd592;
+      }
+      body {
+        margin: auto;
+        max-width: 1600px;
+        padding: 0 clamp(14px, 3.4vw, 60px) 32px;
+      }
+      header,
+      .actions,
+      nav,
+      .meta {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+      h1 {
+        font:
+          normal clamp(22px, 2vw, 32px) Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      header p,
+      .eyebrow {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      nav {
+        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        font: inherit;
+        background: #1b1b1f;
+        border: 1px solid #39393d;
+        border-radius: 8px;
+        min-height: 45px;
+        padding: 8px 14px;
+        letter-spacing: -0.02em;
+        font-size: 0.94rem;
+        touch-action: manipulation;
+      }
+      button:hover {
+        border-color: #dbd6c480;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid var(--active);
+        outline-offset: 3px;
+      }
+      nav button {
+        text-align: left;
+        min-height: 54px;
+      }
+      nav button small {
+        font-size: 0.77rem;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.77;
+        margin-right: 12px;
+      }
+      nav button[aria-pressed='true'] {
+        background: #f7f2e8;
+        color: #141416;
+      }
+      main {
+        margin: auto;
+        width: min(100%, max(860px, (100svh - 306px) * 1.77778));
+      }
+      #player {
+        position: relative;
+        margin: 16px auto 0;
+        aspect-ratio: 16/9;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #18181b;
+        box-shadow: 0 0 0 1px #ffffff22;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        touch-action: pan-y pinch-zoom;
+        cursor: pointer;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+      .actions {
+        margin: 16px auto;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      #pause {
+        background: var(--active);
+        color: #171616;
+        width: 88px;
+      }
+      input {
+        accent-color: var(--active);
+        min-width: 70px;
+        width: 80px;
+        flex: 1;
+        cursor: pointer;
+      }
+      output {
+        color: var(--sub);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      article {
+        border-top: 1px solid #373638;
+        margin-top: 14px;
+        padding-top: 18px;
+        display: grid;
+        grid-template-columns: minmax(220px, 32%) 1fr;
+        gap: 12px;
+      }
+      h2 {
+        font:
+          normal clamp(26px, 3vw, 37px) Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0;
+      }
+      .eyebrow {
+        color: var(--active);
+        margin-bottom: 3px;
+      }
+      #blurb {
+        color: #f4f2ee;
+        max-width: 74ch;
+        font-size: clamp(16px, 1.35vw, 20px);
+        letter-spacing: -0.018em;
+      }
+      aside {
+        font-size: 0.8rem;
+        color: #aeaeae;
+        margin-top: 15px;
+      }
+      @media (max-width: 760px) {
+        header {
+          padding: 16px 0;
+        }
+        header p {
+          font-size: 10px;
+        }
+        nav {
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+        }
+        nav button {
+          min-height: 46px;
+          font-size: 14px;
+          padding: 5px 7px;
+        }
+        nav button small {
+          margin-right: 6px;
+        }
+        article {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        #player {
+          margin: 14px -6px 0;
+        }
+        .actions {
+          gap: 7px;
+          margin-top: 10px;
+        }
+        button {
+          padding: 5px 11px;
+        }
+        #pause {
+          width: 68px;
+        }
+        output {
+          font-size: 12px;
+        }
+        .actions input {
+          order: -1;
+          width: 100%;
+          flex: none;
+          height: 26px;
+        }
+        .actions output {
+          margin-left: auto;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        header,
+        article,
+        aside {
+          display: none;
+        }
+        body {
+          padding: 4px 10px;
+        }
+        nav button {
+          min-height: 33px;
+          padding: 3px 4px;
+          font-size: 13px;
+        }
+        main {
+          width: calc((100svh - 102px) * 1.77778);
+        }
+        #player {
+          margin: 6px auto;
+        }
+        .actions {
+          margin: 4px auto;
+          gap: 5px;
+        }
+        .actions input {
+          order: 0;
+          flex: 1;
+          width: 50px;
+        }
+        button,
+        #pause {
+          font-size: 12px;
+          min-height: 38px;
+          padding: 4px 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Brandon Shirley</h1>
+      <p>Four hero studies</p>
+    </header>
+    <nav aria-label="Choose a hero">
+      <button aria-pressed="true"><small>01</small>Floating Glass</button>
+      <button aria-pressed="false"><small>02</small>Director’s Cut</button>
+      <button aria-pressed="false"><small>03</small>Project Orbit</button>
+      <button aria-pressed="false"><small>04</small>Worth Building</button>
+    </nav>
+    <main>
+      <div id="player">
+        <canvas
+          width="1600"
+          height="900"
+          aria-label="Hero motion preview"
+          aria-describedby="blurb"
+        ></canvas>
+        <div id="loading" role="status">Loading films…</div>
+      </div>
+      <div class="actions" role="group" aria-label="Playback">
+        <button id="pause">Pause</button>
+        <button id="prev" aria-label="Previous chapter">Back</button>
+        <button id="next" aria-label="Next chapter">Next</button>
+        <input type="range" min="0" max="1000" value="0" step="1" aria-label="Preview position" />
+        <output></output>
+      </div>
+      <article aria-live="polite" aria-atomic="true">
+        <div>
+          <p class="eyebrow"></p>
+          <h2></h2>
+        </div>
+        <p id="blurb"></p>
+      </article>
+      <aside>
+        Motion study · Tap the picture to pause or swipe to change chapters. Navigation and contact links
+        inside the film are illustrative.
+      </aside>
+    </main>
+    <script type="module" src="./hero.js"></script>
+  </body>
+</html>
