@@ -59,22 +59,23 @@ const original = [
     category: 'Healthcare sales',
     status: 'In use internally',
     audience: 'Healthcare sales teams',
-    title: 'Find cardiology practices that may be opening or expanding.',
-    callout: ['Weekly leads', 'Linked evidence'],
-    teaser: 'Sales teams get one research file per practice, with links to the original filings.',
+    title: 'Reach new cardiology practices while they’re still choosing suppliers.',
+    callout: ['All 50 states', 'New practice leads'],
+    teaser: 'Reps get early leads from filings in all 50 states, with office contacts when available.',
     icon: 'file-magnifying-glass',
     photo: medical,
+    alt: 'Exterior of a medical office building',
     position: '50% 42%',
-    role: 'Sales research and data engineering',
+    role: 'Sales intelligence and data engineering',
     overview:
-      'A new filing can signal a clinic opening, a move or a change in paperwork. Calling every name on every form sends sales reps after duplicate leads and people who have no say in purchasing.',
+      'A new practice can start buying equipment and choosing software long before it sees a patient. By the time a sales rep spots the sign on the building, the shortlist may already be set.',
     decision:
-      'I led development of a weekly research brief that groups filings by practice and links each one to its source. I designed checks that flag registered agents and send uncertain matches to a researcher before sales follows up.',
+      'I led development of Cardiology Radar to catalog new practice filings across all 50 states. It checks for cardiology services, matches public records and enriches each lead with available names, roles, phone numbers and email addresses.',
     result:
-      'Each week, the team gets a research packet for each prospect and a file ready for Salesforce. A rep can see why the practice made the list and what still needs confirmation.',
-    action: 'Discuss your sales research',
+      'Daily searches feed a weekly sales brief and Salesforce review files. Reps can tailor cold outreach to the new office, with a name to ask for and a reason to call. Timing depends on when each registry makes its records available.',
+    action: 'Discuss your sales pipeline',
     prompt:
-      'What tells your sales team a prospect is worth a call, and where do they look for that evidence?',
+      'What’s the earliest sign a business might need what you sell, and when does your team usually hear about it?',
   },
   {
     id: 'tempest',
@@ -121,8 +122,8 @@ export const approach = [
     project: 'hom',
   },
   {
-    question: 'Why do we do this twice?',
-    example: 'Follow three public records as they become one sales lead.',
+    question: 'How do we get there first?',
+    example: 'See how a new practice filing can give sales a reason to call before opening day.',
     project: 'radar',
   },
   {
@@ -145,6 +146,7 @@ export const creativeWork = [
   },
   {
     name: 'Triton Digital',
+    logo: 'triton',
     photo: '/images/triton/_0023_TRITON-KEYART.png',
     alt: 'White headphones on yellow in Triton Digital’s office graphics',
     caption:

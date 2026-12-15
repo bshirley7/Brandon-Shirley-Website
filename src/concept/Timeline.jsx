@@ -2,7 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw, Maximize2, FileCheck2, Check } from 'lucide-react';
 import { process as steps } from './focus';
 import { useClock, useVisible } from './Scenes';
-import { filings } from './FeatureFrames';
+import { Brand } from './Brand';
+import { radarRecords } from './FeatureFrames';
 import medical from './media/medical.webp';
 import city from './media/phoenix.webp';
 const thumbs = [medical, city, medical, city, medical];
@@ -34,7 +35,7 @@ export function Timeline({ engaged, showWork }) {
         <div className="timeline-top">
           <h2 id="howTitle">How I work</h2>
           <button className="quiet" onClick={() => showWork('radar')}>
-            Cardiology Radar <Maximize2 size={15} />
+            <Brand id="radar" inverse /> <Maximize2 size={15} aria-hidden="true" />
           </button>
         </div>
         <div className="monitor">
@@ -52,12 +53,12 @@ export function Timeline({ engaged, showWork }) {
             <div className="story-scene" key={stage}>
               {index === 0 ? (
                 <div className="question">
-                  A new clinic<span>or just a move?</span>
+                  When does a sale begin?<span>Before opening day.</span>
                 </div>
               ) : (
                 <>
                   {index < 3 &&
-                    filings.map(([name], i) => (
+                    radarRecords.map(({ source: name }, i) => (
                       <div className="file" key={name}>
                         <span>0{i + 1}</span>
                         {name}
@@ -66,25 +67,33 @@ export function Timeline({ engaged, showWork }) {
                     ))}
                   {index > 1 && (
                     <div className="packet">
-                      <span>Sample research file</span>
-                      <strong>{index === 4 ? 'Sales brief' : 'Potential opening'}</strong>
+                      <span>Sample lead · Tampa, FL</span>
+                      <strong>{index === 4 ? 'First call' : 'New cardiology practice'}</strong>
                       {index === 3 ? (
                         <>
                           <p>
-                            Practice address <b>Matched</b>
+                            Specialty <b>Cardiology</b>
                           </p>
                           <p>
-                            Named contact <b>Verify role</b>
+                            Filing agent <b>Exclude from calls</b>
                           </p>
                         </>
                       ) : (
                         <p>
-                          One practice <b>3 sources</b>
+                          {index === 4 ? (
+                            <>
+                              Ask for <b>Practice manager</b>
+                            </>
+                          ) : (
+                            <>
+                              One practice <b>3 sources</b>
+                            </>
+                          )}
                         </p>
                       )}
                       {index === 4 && (
                         <p>
-                          Salesforce file <b>Ready</b>
+                          Ask about <b>Equipment plans</b>
                         </p>
                       )}
                     </div>

@@ -35,10 +35,10 @@ export const features = [
   {
     id: 'radar',
     tone: 'light',
-    title: ['Three records.', 'One prospect.'],
+    title: ['A new practice’s', 'first heartbeat.'],
     caption: 'Cardiology Radar · Healthcare sales',
-    body: 'Three filings about the same clinic can look like three leads. I built a weekly brief that gives sales reps one prospect to review, with the evidence behind it.',
-    action: 'Check the evidence',
+    body: 'I built Cardiology Radar to track new cardiology practice filings across all 50 states. It adds names, roles and contact details so sales teams can reach out before opening day.',
+    action: 'Open a sample lead',
   },
 ];
 
@@ -116,32 +116,32 @@ export const perspectives = [
 export const process = [
   [
     'Brief',
-    'Which clinic do we call?',
-    'For Cardiology Radar, I started with a sales decision. Which filings point to a clinic opening, and which just mean an existing practice changed its address?',
-    'A definition of a qualified lead',
+    'How early can we call?',
+    'By opening day, a cardiology practice may have picked its suppliers. I started by looking for the first public sign that a new practice was taking shape.',
+    'A trigger for sales outreach',
   ],
   [
     'Storyboard',
-    'Follow one practice.',
-    'I traced a registration, a permit and a facility listing through the research process. Three people could end up researching the same practice.',
-    'A map of duplicate work',
+    'Follow the first filing.',
+    'I mapped the path from a state filing to a useful first call. A rep needs to know what changed, whether the practice provides cardiac care and who runs the office.',
+    'The questions a rep needs answered',
   ],
   [
     'Prototype',
-    'Put the records together.',
-    'I grouped the filings by practice and kept a link to every source. A researcher could now check a possible opening in one place.',
-    'A working research file',
+    'Connect the records.',
+    'I built Cardiology Radar to catalog new practice filings across all 50 states. It matches the business to provider records and adds available contact details.',
+    'One enriched lead per practice',
   ],
   [
     'Review',
-    'Who’s on the filing?',
-    'A registered agent may handle paperwork for dozens of clinics. I flagged uncertain contacts so a reviewer could check who actually runs the practice.',
-    'A check before outreach',
+    'Find the right person.',
+    'The person on the filing may be a registered agent. I made each name and role traceable to its source so a reviewer can check who actually runs the office.',
+    'A contact the team can verify',
   ],
   [
     'Rollout',
-    'Give sales a weekly brief.',
-    'Each week, Cardiology Radar prepares research packets and a Salesforce file. The team can review the evidence and choose which practices to pursue.',
-    'Weekly research and a Salesforce export',
+    'Start the conversation.',
+    'Daily searches surface new prospects. Weekly briefs and Salesforce files give reps a reason to call, a way to reach the office and a question to open with.',
+    'A sales brief ready for outreach',
   ],
 ];

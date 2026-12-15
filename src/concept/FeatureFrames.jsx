@@ -5,14 +5,14 @@ import {
   Plus,
   Check,
   Play,
-  ScanLine,
+  UserRound,
   FileCheck2,
   Building2,
-  MapPin,
   Wind,
   Ship,
   Warehouse,
 } from 'lucide-react';
+import { Brand, ProjectLabel } from './Brand';
 import { Globe } from './Globe';
 import detail from './media/albatross35-detail.webp';
 import film from './media/albatross35.mp4';
@@ -71,24 +71,6 @@ export function Kitchen({ interact = () => {}, initial = 54, hero = false }) {
     </div>
   );
 }
-export const filings = [
-  [
-    'Business registration',
-    'New entity',
-    'The practice registered a business. Check whether the person on the form runs the clinic or handles its paperwork.',
-  ],
-  [
-    'Building permit',
-    'Site work',
-    'The address matches. A permit tells you about planned work at the site. Check separately when the clinic expects to open.',
-  ],
-  [
-    'Facility listing',
-    'Address match',
-    'The listing puts a cardiology office at this address. Compare the suite number and previous listings to see if the practice moved.',
-  ],
-];
-
 function StoryTitle({ project }) {
   const Title = project.id === 'kestrel' ? 'h1' : 'h2';
   return (
@@ -181,9 +163,7 @@ function Aircraft({ project, showWork, pause, suspended }) {
       <div className="frame air-lockup">
         <StoryTitle project={project} />
         <div>
-          <p className="byline">
-            {project.caption} <span> / </span> Albatross35
-          </p>
+          <ProjectLabel project={project} />
           <p className="story">{project.body}</p>
           <ReadMore project={project} showWork={showWork} />
         </div>
@@ -221,7 +201,7 @@ function Broadcast({ project, showWork, pause }) {
   return (
     <article className="broadcast">
       <div className="frame on-air">
-        <p className="byline">{project.caption}</p>
+        <ProjectLabel project={project} />
         <StoryTitle project={project} />
       </div>
       <div className="rundown" role="group" aria-label="Preview sample show formats">
@@ -274,7 +254,7 @@ function Interiors({ project, showWork, pause }) {
     <article className="interiors">
       <Kitchen initial={50} interact={pause} hero />
       <div className="frame lookbook">
-        <p className="byline">{project.caption}</p>
+        <ProjectLabel project={project} />
         <StoryTitle project={project} />
         <div className="hom-copy">
           <p className="story">{project.body}</p>
@@ -299,7 +279,7 @@ function Atlas({ project, showWork, moving, pause }) {
       </div>
       <div className="frame atlas-grid">
         <div className="atlas-copy">
-          <p className="byline">{project.caption}</p>
+          <ProjectLabel project={project} />
           <StoryTitle project={project} />
           <p className="story">{project.body}</p>
           <ReadMore project={project} showWork={showWork} />
@@ -327,62 +307,79 @@ function Atlas({ project, showWork, moving, pause }) {
   );
 }
 
-const documentData = [
-  {
-    icon: Building2,
-    type: 'Registration',
-    detail: 'Business registration',
-    attribute: 'Entity type',
-    value: 'Medical practice',
-    proof: 'New entity',
-    summary:
-      'The registration names a practice. Is the person listed a buyer or the agent who filed the paperwork?',
-  },
+// A fictional prospect illustrates the progression without exposing a live lead.
+export const radarRecords = [
   {
     icon: FileCheck2,
-    type: 'Permit',
-    detail: 'Building permit',
-    attribute: 'Scope of work',
-    value: 'Clinic interior',
-    proof: 'Proposed work',
+    type: 'Filing',
+    source: 'State filing',
+    detail: 'New registration',
+    attribute: 'Location',
+    value: 'Tampa, FL',
+    proof: 'New entity',
     summary:
-      'The permit shows plans for a clinic at the same address. When does the practice expect to open?',
+      'A new business filing in Tampa gives a rep an early lead. The person on the form is a registered agent. The next step is to check what the practice does.',
+    finding: 'A new business in Tampa',
+    evidence:
+      'A Florida registration gives the legal name and address. The registered agent handles paperwork, so the rep still needs an office contact.',
   },
   {
-    icon: MapPin,
-    type: 'Location',
-    detail: 'Facility listing',
-    attribute: 'Location',
-    value: 'Cardiology office',
+    icon: Building2,
+    type: 'Specialty',
+    source: 'Provider registry',
+    detail: 'Provider record',
+    attribute: 'Specialty',
+    value: 'Cardiology',
     proof: 'Address match',
     summary:
-      'The listing confirms a cardiology office at this address. A rep still needs to check whether the practice is moving or expanding.',
+      'The provider registry lists cardiology at the same Tampa address. The rep now has a reason to ask about the office’s equipment plans.',
+    finding: 'A cardiology match',
+    evidence:
+      'A provider record links the address to a cardiology practice. A rep selling cardiac equipment can now prioritize the lead and check whether the office is new.',
+  },
+  {
+    icon: UserRound,
+    type: 'Contact',
+    source: 'Practice website',
+    detail: 'Office contact',
+    attribute: 'Ask for',
+    value: 'Practice manager',
+    proof: 'Office line listed',
+    summary:
+      'The practice lists a manager and an office number. A sales rep can ask who’s choosing equipment for the new office while plans are still taking shape.',
+    finding: 'A way into the office',
+    evidence:
+      'The practice website lists a manager and an office number. The rep has someone to ask for and can check who makes purchasing decisions.',
   },
 ];
+
+const heartbeatLine =
+  'M0 54 H95 Q102 54 109 46 T123 46 Q128 54 136 54 H151 L162 64 176 10 192 83 206 54 H231 C244 54 246 36 263 36 S281 54 298 54 H500';
+
 function Research({ project, showWork, pause }) {
   const [source, pick] = useState(null);
-  const active = source ?? 2;
+  const active = source ?? 1;
   return (
     <article className="research frame">
       <div className="research-copy">
-        <p className="byline">{project.caption}</p>
+        <ProjectLabel project={project} />
         <StoryTitle project={project} />
         <p className="story" aria-live="polite">
-          {source === null ? project.body : documentData[source].summary}
+          {source === null ? project.body : radarRecords[source].summary}
         </p>
         <ReadMore project={project} showWork={showWork} />
       </div>
       <div className="evidence-desk">
         <div className="dossier" aria-hidden="true">
           <div className="jacket-back" />
-          {documentData.map(({ icon: Icon, detail, proof, attribute, value }, i) => (
+          {radarRecords.map(({ icon: Icon, detail, proof, attribute, value }, i) => (
             <div key={detail} className="record" data-order={(i - active + 3) % 3}>
               <div className="document-header">
                 <Icon size={19} />
                 Sample record
               </div>
               <strong>{detail}</strong>
-              {i === 2 ? <img src={clinic} alt="" /> : <div className={'record-lines lines-' + i} />}
+              {i === 1 ? <img src={clinic} alt="" /> : <div className={'record-lines lines-' + i} />}
               <div className="entry">
                 <span>{attribute}</span>
                 <b>{value}</b>
@@ -394,18 +391,19 @@ function Research({ project, showWork, pause }) {
             </div>
           ))}
           <div className="jacket-front">
-            <div className="folder-label">
-              <ScanLine />
-              <span>Cardiology Radar</span>
-            </div>
+            <svg className="heartbeat" viewBox="0 0 500 95" aria-hidden="true" fill="none">
+              <path d={heartbeatLine} opacity=".48" />
+              <path pathLength="1" d={heartbeatLine} />
+            </svg>
+            <Brand id="radar" inverse />
             <div className="folder-id">
-              Review pending
+              50 states
               <i />
             </div>
           </div>
         </div>
-        <div role="group" aria-label="Inspect a sample record" className="record-picker">
-          {documentData.map(({ type }, i) => (
+        <div role="group" aria-label="Explore a sample sales lead" className="record-picker">
+          {radarRecords.map(({ type }, i) => (
             <button
               key={type}
               aria-pressed={source === i}

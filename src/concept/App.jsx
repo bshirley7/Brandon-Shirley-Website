@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Menu, X, Plus } from 'lucide-react';
+import { Brand, CreativeArtwork } from './Brand';
 import { Hero, findWork } from './Scenes';
 import { Work, Modal, inbox } from './Cases';
 import { Timeline } from './Timeline';
@@ -189,13 +190,11 @@ function CreativeSection({ showWork }) {
         </div>
       </div>
       <div className="reel">
-        {creativeWork.map(({ name, photo, alt }, i) => (
-          <button onClick={() => showWork('creative-' + i)} key={name}>
-            <span>
-              <img alt={alt} src={photo} loading="lazy" />
-            </span>
+        {creativeWork.map((item, i) => (
+          <button onClick={() => showWork('creative-' + i)} key={item.name}>
+            <CreativeArtwork item={item} />
             <strong>
-              {name}
+              {item.name}
               <Plus size={17} />
             </strong>
           </button>
@@ -249,8 +248,8 @@ function Newsroom({ showWork }) {
             const item = findWork(id);
             return (
               <button key={id} onClick={() => showWork(id)}>
-                <span className="eyebrow">
-                  {item.name} · {item.status}
+                <span className="eyebrow newsroom-brand">
+                  <Brand id={item.id} /> {item.status}
                 </span>
                 <strong>{when}</strong>
                 <span>{benefit}</span>

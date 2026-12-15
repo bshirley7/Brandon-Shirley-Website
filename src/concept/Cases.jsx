@@ -3,10 +3,11 @@ import { ChevronLeft, ChevronRight, Copy, Mail, Pause, Play, Plus, X } from 'luc
 import { organizations, groups, fields } from './collection';
 import { approach, work, creativeWork } from './work';
 import { findWork, useReduced } from './Scenes';
-import { Kitchen, filings, programs } from './FeatureFrames';
+import { Kitchen, radarRecords, programs } from './FeatureFrames';
 import school from './media/cronkite-maroon-gold.svg';
-import whiteSchool from './media/cronkite-white.svg';
+
 import timeline from './media/studio-edit.webp';
+import { Brand, CreativeArtwork } from './Brand';
 import { Globe } from './Globe';
 
 const categories = ['All projects', ...Object.keys(fields), 'ASU', 'Heraklion'];
@@ -20,8 +21,10 @@ function Credit({ project }) {
           src={school}
           alt="Arizona State University, Walter Cronkite School of Journalism and Mass Communication"
         />
+      ) : project.organization === 'Heraklion' ? (
+        <Brand id="heraklion" />
       ) : (
-        <span className="credit">{project.organization || project.audience}</span>
+        <span className="credit">{project.audience}</span>
       )}
     </>
   );
@@ -102,6 +105,7 @@ export function Work({ showWork }) {
           {current.map((p) => (
             <button
               key={p.id}
+              data-project={p.id}
               className={'work-row' + (p.id === selected.id ? ' highlighted' : '')}
               onClick={() => showWork(p.id)}
               onFocus={() => setFocused(p.id)}
@@ -109,7 +113,14 @@ export function Work({ showWork }) {
             >
               <img loading="lazy" src={p.photo} alt="" />
               <span>
-                <strong>{p.name}</strong>
+                <strong>
+                  <Brand id={p.id} />
+                  {p.id === 'dsi' && (
+                    <span aria-hidden="true" className="full-name">
+                      {p.name}
+                    </span>
+                  )}
+                </strong>
                 <small>{p.teaser}</small>
               </span>
               <Plus strokeWidth={1.5} size={21} />
@@ -160,24 +171,30 @@ function Radar() {
   return (
     <div className="demobox file-demo">
       <div className="file-top">
-        <b>Possible clinic opening</b>
-        <span>3 records</span>
+        <b>New practice in Tampa, FL</b>
+        <span>Sample lead</span>
       </div>
       <div className="file-grid">
         <div>
-          {filings.map(([k], i) => (
+          {radarRecords.map(({ source: k }, i) => (
             <button aria-pressed={i === index} onClick={() => select(i)} key={k}>
               {k}
             </button>
           ))}
         </div>
         <div aria-live="polite">
-          <small>What to verify</small>
-          <h4>{filings[index][1]}</h4>
-          <p>{filings[index][2]}</p>
+          <small>{['First signal', 'Specialty check', 'Contact research'][index]}</small>
+          <h4>{radarRecords[index].finding}</h4>
+          <p>{radarRecords[index].evidence}</p>
         </div>
       </div>
-      <p className="note">Choose a sample record to see what a sales rep still needs to confirm.</p>
+      <div className="opening-line">
+        <small>A first call could start here</small>
+        <p>
+          “I saw your practice registered in Tampa. Are you the person looking at equipment for the new
+          office?”
+        </p>
+      </div>
     </div>
   );
 }
@@ -280,7 +297,7 @@ function ProjectDemo({ item }) {
       return (
         <div className="client-art">
           <img className="evidence" src={item.photo} alt="Phoenix skyline at sunset" />
-          <img src={whiteSchool} alt="ASU · Cronkite School" />
+          <Brand id="cronkite" inverse />
         </div>
       );
     default:
@@ -293,13 +310,20 @@ function Project({ item, open }) {
   const index = work.indexOf(item),
     next = work[(index + 1) % work.length];
   return (
-    <div className="project-inner">
+    <div className="project-inner" data-project={item.id}>
       <div className="project-meta">
-        <Credit project={item} />
+        {item.id !== 'cronkite' && <Credit project={item} />}
         {item.organization && <span>{item.audience}</span>}
         <span>{item.status}</span>
       </div>
-      <h2 id="detail-title">{item.name}</h2>
+      <h2 id="detail-title" aria-label={item.name} className="case-logo">
+        <Brand id={item.id} />
+        {item.id === 'dsi' && (
+          <span aria-hidden="true" className="full-name">
+            {item.name}
+          </span>
+        )}
+      </h2>
       <p className="standfirst">{item.title}</p>
       <ProjectDemo item={item} />
       <div className="case-lines">
@@ -340,7 +364,7 @@ function Creative({ index, open }) {
       <span className="credit">Creative direction</span>
       <h2 id="detail-title">{item.name}</h2>
       <p className="standfirst">{item.caption}</p>
-      <img className="evidence" src={item.photo} alt={item.alt} />
+      <CreativeArtwork item={item} detail />
       <div className="creative-lesson">
         <p>{item.lesson}</p>
         <button className="project-link" onClick={() => open(item.project)}>
@@ -380,7 +404,9 @@ export function Contact({ origin, draft, setDraft }) {
     encodeURIComponent(message);
   return (
     <div className="project-inner contact">
-      <small className="credit">Brandon Shirley · Principal, LaBelle XL</small>
+      <small className="credit contact-credit">
+        Brandon Shirley · Principal, <Brand id="labelle" />
+      </small>
       <h2 id="detail-title">Work with me</h2>
       <p className="standfirst">
         {origin

@@ -498,8 +498,24 @@ button:active {
 .insight .project-link {
   margin-top: 1.5rem;
 }
+/* Cardiology Radar — app interface tokens and brand palette */
+.hero[data-project='radar'],
+.project-inner[data-project='radar'],
+.timeline,
+.work-row[data-project='radar'] {
+  --radar-violet: #3f00b1;
+  --radar-purple: #7f3afc;
+  --radar-lavender: #e0a8ff;
+  --radar-peach: #ffbc7d;
+  --radar-night: #1d0a3a;
+  --radar-paper: #f7f7fb;
+  --radar-ink: #242335;
+  --radar-primary: #5125c5;
+  --radar-plum: #231e37;
+  --radar-soft: #f0ecff;
+}
 .timeline {
-  background: #111214;
+  background: var(--radar-night);
   color: #fbfbfb;
   padding: clamp(1.75rem, 5.3svh, 6rem) 0 calc(var(--section) * 0.8);
 }
@@ -540,7 +556,7 @@ button:active {
   justify-content: center;
 }
 .clip-tag {
-  color: #ff805b;
+  color: var(--radar-lavender);
   font-size: clamp(1rem, 1.15vw, 1.35rem);
   font-weight: 500;
 }
@@ -563,7 +579,7 @@ button:active {
   font-size: clamp(0.95rem, 1.08vw, 1.18rem);
 }
 .deliverable svg {
-  color: #ff805b;
+  color: var(--radar-lavender);
   flex: none;
 }
 .edit-preview {
@@ -575,7 +591,7 @@ button:active {
   max-width: 80svh;
   justify-self: end;
   overflow: hidden;
-  background: #292931;
+  background: var(--radar-plum);
   border-radius: 5px;
   container-type: inline-size;
   isolation: isolate;
@@ -618,8 +634,8 @@ button:active {
 }
 .story-scene .file,
 .packet {
-  background: #f8f9fa;
-  color: #25272a;
+  background: var(--radar-paper);
+  color: var(--radar-ink);
   width: 68%;
   font-size: 2.7cqw;
   padding: 2.5cqw 3cqw;
@@ -632,13 +648,13 @@ button:active {
 }
 .file span {
   font-size: 2cqw;
-  color: #777;
+  color: #625d74;
 }
 .file svg {
   margin-left: auto;
   width: 3cqw;
   height: 3cqw;
-  color: #da5930;
+  color: var(--radar-primary);
 }
 .packet {
   display: block;
@@ -647,7 +663,7 @@ button:active {
 .packet span {
   font-size: 2cqw;
   font-weight: 500;
-  color: #67686c;
+  color: #655f7d;
 }
 .packet strong {
   font-size: 4.2cqw;
@@ -658,7 +674,7 @@ button:active {
 }
 .packet p {
   font-size: 2.4cqw;
-  border-top: 1px solid #d4d5d6;
+  border-top: 1px solid #e1def1;
   padding-top: 1.4cqw;
   margin-top: 1.3cqw;
   display: flex;
@@ -666,7 +682,7 @@ button:active {
 }
 .packet b {
   font-weight: 540;
-  color: #bc472a;
+  color: var(--radar-primary);
 }
 .edit-preview[data-frame='2'] .file {
   width: 61%;
@@ -677,7 +693,7 @@ button:active {
   z-index: 1;
   margin-top: 0.3cqw;
   padding: 1.75cqw 3.2cqw;
-  background: #fff1e8;
+  background: var(--radar-soft);
 }
 .edit-controls {
   justify-content: start;
@@ -687,7 +703,7 @@ button:active {
   box-shadow: inset 0 0 0 1px #ffffff5e;
 }
 .edit-controls .round:hover {
-  background: #2d2e31;
+  background: var(--radar-primary);
 }
 .edit-controls > span {
   margin-left: auto;
@@ -734,7 +750,7 @@ button:active {
   margin: 0;
 }
 .tracks:focus-within .ruler {
-  border-top: 1px solid #e95632;
+  border-top: 1px solid var(--radar-peach);
 }
 .playhead {
   position: absolute;
@@ -742,7 +758,7 @@ button:active {
   bottom: -6px;
   left: var(--time);
   width: 2px;
-  background: #ff6c43;
+  background: var(--radar-peach);
   pointer-events: none;
 }
 .playhead:before {
@@ -752,7 +768,7 @@ button:active {
   top: 0;
   width: 14px;
   height: 16px;
-  background: #ff6c43;
+  background: var(--radar-peach);
   clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
 }
 .clips {
@@ -765,7 +781,7 @@ button:active {
   position: relative;
   overflow: hidden;
   border-radius: 4px;
-  background: #222;
+  background: var(--radar-plum);
   padding: 1.3vw 1.16vw;
   height: clamp(72px, 6.2vw, 110px);
   text-align: left;
@@ -777,14 +793,14 @@ button:active {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, #111215ee, #10111599);
+  background: linear-gradient(95deg, #1d0a3aee, #231e3799);
   z-index: -1;
 }
 .clips button[aria-pressed='true']:after {
-  background: linear-gradient(95deg, #9a3618cc, #cf603186);
+  background: linear-gradient(95deg, #3f00b1ed, #7442e5b5);
 }
 .clips button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1px #ff8860;
+  box-shadow: inset 0 0 0 1px var(--radar-lavender);
 }
 .thumbs {
   position: absolute;
@@ -895,7 +911,7 @@ button:active {
     padding 0.27s,
     background 0.27s;
 }
-.work-row span {
+.work-row > span {
   display: block;
 }
 .work-row strong {
@@ -915,10 +931,10 @@ button:active {
   letter-spacing: -0.02em;
   color: var(--soft);
 }
-.work-row img {
+.work-row > img {
   display: none;
 }
-.work-row svg {
+.work-row > svg {
   flex: none;
   transition: transform 0.32s;
 }
@@ -926,7 +942,7 @@ button:active {
   padding-inline: 1.55rem;
   background: #f3f3f4;
 }
-.work-row:hover svg {
+.work-row:hover > svg {
   transform: rotate(90deg);
 }
 .roots {
@@ -953,13 +969,13 @@ button:active {
   overflow: hidden;
   border-radius: 3px;
 }
-.reel img {
+.reel .campaign-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s;
 }
-.reel button:hover img {
+.reel button:hover .campaign-image {
   transform: scale(1.055);
 }
 .reel strong {
@@ -983,7 +999,7 @@ button:active {
   align-items: center;
   gap: 8%;
 }
-.newsroom-layout img {
+.newsroom-layout > div:first-child > img {
   width: clamp(212px, 18vw, 308px);
   margin: 0 0 2rem -1.25vw;
 }
@@ -1195,11 +1211,12 @@ dialog::backdrop {
   object-fit: cover;
   filter: brightness(0.7);
 }
-.client-art img + img {
+.client-art .brand-cronkite {
   position: absolute;
   bottom: 6%;
   left: 6%;
-  width: 47%;
+  width: min(70%, 460px);
+  height: auto;
 }
 .case-lines {
   margin-top: 2.5rem;
@@ -1348,9 +1365,12 @@ dialog::backdrop {
 .file-demo {
   border-radius: 8px;
   padding: 1.8rem;
-  background: #f0f0f1;
+  background: var(--radar-soft);
+  color: var(--radar-ink);
 }
 .file-top {
+  flex-wrap: wrap;
+  gap: 0.5rem;
   padding-bottom: 1rem;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid #ccc;
@@ -1373,8 +1393,12 @@ dialog::backdrop {
   text-align: left;
   width: 100%;
 }
+.file-grid button:hover {
+  color: var(--radar-violet);
+  background: #ffffffa8;
+}
 .file-grid button[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--radar-primary);
   color: white;
 }
 .file-grid > div + div {
@@ -1387,8 +1411,33 @@ dialog::backdrop {
   letter-spacing: -0.04em;
   margin: 0.5rem 0;
 }
-.file-grid small {
-  color: var(--soft);
+.file-grid small,
+.opening-line small {
+  color: var(--radar-primary);
+  font-weight: 550;
+  font-size: 0.9rem;
+}
+.opening-line {
+  border-top: 1px solid #d4cbe9;
+  padding-top: 1.3rem;
+  margin-top: 1.35rem;
+}
+.opening-line p {
+  margin-top: 0.48rem;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.35;
+}
+.project-inner[data-project='radar'] .black-btn {
+  background: var(--radar-primary);
+}
+.project-inner[data-project='radar'] .black-btn:hover {
+  background: var(--radar-violet);
+}
+@media (min-width: 761px) {
+  .work-row.highlighted[data-project='radar'] {
+    background: var(--radar-soft);
+  }
 }
 /* Responsive art direction */
 @media (max-width: 1090px) {
@@ -1501,7 +1550,7 @@ dialog::backdrop {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .newsroom-layout img {
+  .newsroom-layout > div:first-child > img {
     width: 208px;
     margin-bottom: 1rem;
   }
@@ -1735,14 +1784,14 @@ dialog::backdrop {
     gap: 1rem;
     padding: 1.3rem 0;
   }
-  .work-row img {
+  .work-row > img {
     display: block;
     object-fit: cover;
     width: 23%;
     aspect-ratio: 1;
     border-radius: 4px;
   }
-  .work-row span {
+  .work-row > span {
     flex: 1;
   }
   .work-row strong {

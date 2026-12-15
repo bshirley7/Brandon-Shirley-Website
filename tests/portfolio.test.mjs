@@ -297,3 +297,43 @@ test('AI Studio leads with video capacity and demonstrates three real formats', 
     assert.equal(img.toString('ascii', 8, 12), 'WEBP');
   }
 });
+
+test('Cardiology Radar connects early practice filings with cold outreach', () => {
+  const feature = features.find(({ id }) => id === 'radar');
+  assert.match(feature.title.join(' '), /first heartbeat/i);
+  assert.match(feature.body, /all 50 states/);
+  assert.match(feature.body, /before opening day/);
+  const work = readFileSync(new URL('../src/concept/work.js', import.meta.url), 'utf8');
+  assert.match(work, /cold outreach/);
+  const demo = readFileSync(new URL('../src/concept/FeatureFrames.jsx', import.meta.url), 'utf8');
+  for (const source of ['State filing', 'Provider registry', 'Practice website'])
+    assert.ok(demo.includes(source));
+  const cases = readFileSync(new URL('../src/concept/Cases.jsx', import.meta.url), 'utf8');
+  assert.match(cases, /Sample lead/);
+  assert.match(cases, /radarRecords/);
+});
+test('every project has a local brand mark and both versions of the paired school lockup load', () => {
+  const file = new URL('../src/concept/Brand.jsx', import.meta.url);
+  const brand = readFileSync(file, 'utf8');
+  for (const id of order) {
+    assert.ok(brand.includes(id + ':') || brand.includes("id === '" + id + "'"), id);
+  }
+  const paths = [...brand.matchAll(/from ['"](\.\/media\/brands\/[^'"]+)['"]/g)].map(([, path]) => path);
+  for (const path of [
+    'cronkite.webp',
+    'cronkite-reversed.webp',
+    'radar.svg',
+    'radar-reversed.svg',
+    'triton.webp',
+  ]) {
+    assert.ok(paths.includes('./media/brands/' + path), path);
+  }
+  for (const path of paths) {
+    const data = readFileSync(new URL(path, file));
+    if (path.endsWith('.webp')) assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+    else {
+      assert.match(data.toString(), /<svg\b/i);
+      assert.doesNotMatch(data.toString(), /<script\b|href=["']https?:/i);
+    }
+  }
+});
