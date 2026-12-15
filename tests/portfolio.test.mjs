@@ -282,3 +282,18 @@ test('forward and reverse scroll crossings select the correct business story', (
     [0, 0, 1, 2, 3, 4, 4, 1, 0],
   );
 });
+
+test('AI Studio leads with video capacity and demonstrates three real formats', () => {
+  const feature = features.find(({ id }) => id === 'ai');
+  assert.match(feature.title.join(' '), /More video\. Same newsroom\./);
+  assert.match(feature.body, /existing reporting/);
+  const frames = readFileSync(new URL('../src/concept/FeatureFrames.jsx', import.meta.url), 'utf8');
+  for (const name of ['News', 'Weather', 'Sports']) assert.ok(frames.includes("name: '" + name + "'"));
+  const cases = readFileSync(new URL('../src/concept/Cases.jsx', import.meta.url), 'utf8');
+  assert.match(cases, /programs\.map/);
+  assert.match(cases, /Inside the edit/);
+  for (const asset of ['news', 'studio-sports', 'studio-weather', 'studio-edit']) {
+    const img = readFileSync(new URL('../src/concept/media/' + asset + '.webp', import.meta.url));
+    assert.equal(img.toString('ascii', 8, 12), 'WEBP');
+  }
+});

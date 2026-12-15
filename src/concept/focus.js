@@ -11,10 +11,10 @@ export const features = [
   {
     id: 'ai',
     tone: 'dark',
-    title: ['Fix one line.', 'Keep the cut.'],
+    title: ['More video.', 'Same newsroom.'],
     caption: 'AI Studio · Cronkite School',
-    body: 'Minutes to air. A source calls with a correction. I designed AI Studio so a producer can replace one AI-generated take and keep the rest of the newscast intact.',
-    action: 'Make the correction',
+    body: 'Newsrooms publish more stories than they can put on screen. I designed AI Studio so one producer can turn existing reporting into a video newscast.',
+    action: 'Explore three show formats',
   },
   {
     id: 'hom',
@@ -77,9 +77,9 @@ export const perspectives = [
   ],
   [
     'News',
-    'Where else did that correction need to go?',
-    'One fact can appear in a web story, an email and a newscast. I’d trace it back to the source and give editors a way to see which versions still need attention.',
-    'newsletter',
+    'What never makes it to video?',
+    'I’d start with a story your audience cares about that your crew rarely has time to film. Then I’d build a repeatable show around it and let a producer judge the first cut.',
+    'ai',
   ],
   [
     'Broadcast television',

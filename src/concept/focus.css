@@ -147,7 +147,6 @@ button:active {
 .quiet,
 .black-btn,
 .white-btn,
-.small-btn,
 .talk,
 .hamburger {
   display: inline-flex;
@@ -167,8 +166,7 @@ button:active {
   background: #ededed;
 }
 .black-btn,
-.white-btn,
-.small-btn {
+.white-btn {
   padding: 1.1rem 1.55rem;
   background: var(--ink);
   color: white;
@@ -185,8 +183,7 @@ button:active {
 .white-btn:hover {
   background: #ddd;
 }
-.black-btn:hover,
-.small-btn:hover {
+.black-btn:hover {
   background: #424246;
 }
 .quiet {
@@ -513,7 +510,6 @@ button:active {
 .foot,
 .case-footer,
 .file-top,
-.demo-buttons,
 .project-meta,
 .contact-tools {
   display: flex;
@@ -1265,30 +1261,33 @@ dialog::backdrop {
   width: 100%;
   margin-inline: auto;
 }
-.show-screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  background: #151617;
-  border-radius: 7px;
+.program-example {
+  color: #434448;
+  font-size: 1.08rem;
 }
-.show-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.studio-edit {
+  margin-top: 1rem;
 }
-.show-screen span {
-  position: absolute;
-  inset: auto 0 0;
-  min-height: 26%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-size: clamp(0.9rem, 1.5vw, 1.45rem);
-  line-height: 1.2;
-  padding: 0.45rem 0.6rem;
-  background: #19191c;
-  color: white;
+.studio-edit summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 520;
+  min-height: 48px;
+  border-block: 1px solid var(--hair);
+  list-style: none;
+}
+.studio-edit summary::-webkit-details-marker {
+  display: none;
+}
+.studio-edit[open] svg {
+  transform: rotate(45deg);
+}
+.studio-edit img {
+  margin-top: 1rem;
+  object-fit: contain;
 }
 .takes,
 .file-grid {
@@ -1316,15 +1315,6 @@ dialog::backdrop {
   aspect-ratio: 1.85;
   object-fit: cover;
   border-radius: 3px;
-}
-.demo-buttons {
-  font-size: 0.98rem;
-}
-.small-btn {
-  font-size: 0.92rem;
-  min-height: 43px;
-  padding: 0.75rem 1rem;
-  white-space: nowrap;
 }
 .map-control {
   display: flex;
@@ -1817,10 +1807,7 @@ dialog::backdrop {
     font-size: 1.2rem;
     margin-bottom: 1.8rem;
   }
-  .case-footer,
-  .demo-buttons {
-    flex-wrap: wrap;
-  }
+
   .file-demo {
     padding: 1.1rem;
   }

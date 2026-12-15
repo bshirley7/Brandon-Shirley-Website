@@ -1,18 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Check, ChevronLeft, ChevronRight, Copy, Mail, Pause, Play, Plus, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Copy, Mail, Pause, Play, Plus, X } from 'lucide-react';
 import { organizations, groups, fields } from './collection';
 import { approach, work, creativeWork } from './work';
 import { findWork, useReduced } from './Scenes';
-import { Kitchen, filings } from './FeatureFrames';
+import { Kitchen, filings, programs } from './FeatureFrames';
 import school from './media/cronkite-maroon-gold.svg';
 import whiteSchool from './media/cronkite-white.svg';
-import sunset from './media/phoenix.webp';
-import sea from './media/labyrinthos-port.webp';
-import anchor from './media/news.webp';
+import timeline from './media/studio-edit.webp';
 import { Globe } from './Globe';
 
-const sources = [sunset, anchor, sea];
-const shots = ['Opening', 'Anchor', 'Closing'];
 const categories = ['All projects', ...Object.keys(fields), 'ASU', 'Heraklion'];
 export const inbox = 'engage@labellexl.co';
 function Credit({ project }) {
@@ -125,44 +121,37 @@ export function Work({ showWork }) {
   );
 }
 function DemoAI() {
-  const [scene, choose] = useState(1);
-  const [changed, revise] = useState(false);
-  const copy = [
-    'Today’s local headlines.',
-    changed ? 'Free camp for ages four and up.' : 'Free camp for ages five and up.',
-    'Full reports follow the break.',
-  ];
+  const [format, select] = useState('News');
+  const program = programs.find((item) => item.name === format);
   return (
     <div className="demobox newsdemo">
-      <div className="show-screen">
-        <img src={sources[scene]} alt="News sequence example" />
-        <span>{copy[scene]}</span>
-      </div>
-      <div className="takes">
-        {shots.map((name, i) => (
-          <button aria-pressed={i === scene} key={name} onClick={() => choose(i)}>
-            <img src={sources[i]} alt="" />
-            {name} {i === 1 && changed && <Check size={15} />}
+      <img className="evidence" src={program.photo} alt={program.alt} />
+      <div className="takes" role="group" aria-label="Sample show formats">
+        {programs.map(({ name, photo }) => (
+          <button aria-pressed={name === format} key={name} onClick={() => select(name)}>
+            <img src={photo} alt="" />
+            {name}
           </button>
         ))}
       </div>
-      <div className="demo-buttons">
-        <span aria-live="polite">
-          {changed
-            ? 'The opening and closing stayed intact.'
-            : 'The producer confirmed that four-year-olds can attend.'}
-        </span>
-        <button
-          className="small-btn"
-          onClick={() => {
-            choose(1);
-            revise(!changed);
-          }}
-        >
-          {changed ? 'Restore line' : 'Correct anchor line'}
-        </button>
-      </div>
-      <p className="note">Try the correction with sample captions. This demo doesn’t generate video.</p>
+      <p className="program-example" aria-live="polite">
+        {program.story}
+      </p>
+      <details className="studio-edit">
+        <summary>
+          Inside the edit <Plus size={18} aria-hidden="true" />
+        </summary>
+        <img
+          loading="lazy"
+          className="evidence"
+          src={timeline}
+          alt="AI Studio’s weather production with multiple takes, graphics and an editable video timeline"
+        />
+        <p className="note">
+          The producer controls the final cut. If a forecast changes, they can replace one anchor take
+          and keep the rest of the show.
+        </p>
+      </details>
     </div>
   );
 }

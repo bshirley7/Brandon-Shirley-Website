@@ -208,18 +208,18 @@ function CreativeSection({ showWork }) {
 const newsroom = [
   [
     'ai',
-    'Minutes before air',
-    'A source calls with a correction. The producer can replace one take and keep the rest of the show.',
+    'From article to video',
+    'One producer can turn the day’s reporting into a video briefing without booking another studio session.',
   ],
   [
     'cronkite',
-    'When the broadcast ends',
+    'From airtime to on demand',
     'A viewer who missed the newscast can watch the full investigation on a phone or TV.',
   ],
   [
     'newsletter',
-    'Before the morning send',
-    'An editor fixes a name once and checks both the email and the web edition.',
+    'From the web to the inbox',
+    'Editors can put the same reporting in a morning newsletter and on the web from one approved draft.',
   ],
 ];
 function Newsroom({ showWork }) {
@@ -233,13 +233,14 @@ function Newsroom({ showWork }) {
             loading="lazy"
           />
           <h2 id="school-title">
-            One newsroom.
+            One story.
             <br />
-            <span>Three deadlines.</span>
+            <span>More ways to reach people.</span>
           </h2>
           <p>
-            {organizations.ASU.contribution} I support the school’s streaming service and lead work on
-            tools that let producers and editors make late changes without starting over.
+            {organizations.ASU.contribution} I help the newsroom get more from the reporting students
+            already do. That means making more stories available as video, keeping them on demand and
+            reaching readers by email.
           </p>
           <p className="newsroom-credit">{organizations.ASU.relationship}</p>
         </div>

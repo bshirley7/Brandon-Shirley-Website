@@ -299,6 +299,10 @@
   letter-spacing: -0.03em;
   font-size: 1.1rem;
   text-shadow: 0 1px 8px #000;
+  color: white;
+  background: #141414df;
+  padding: 0.42em 0.85em;
+  border-radius: 1.5em;
 }
 .monitor-shot[data-slot='0'] {
   transform: translateZ(0);
@@ -1017,7 +1021,7 @@
     margin-bottom: 1.1rem;
   }
   .broadcast :is(h1, h2) {
-    font-size: clamp(3.2rem, 12.4vw, 4.25rem);
+    font-size: min(10.75vw, 4.25rem);
     line-height: 0.99;
   }
   .broadcast :is(h1, h2) span {
@@ -1223,7 +1227,7 @@
     width: max(100%, min(89svh, 173%));
   }
   .broadcast :is(h1, h2) {
-    font-size: min(11.8vw, 3.7rem);
+    font-size: min(10.75vw, 3.7rem);
   }
   .dossier {
     width: min(56vw, 29svh);

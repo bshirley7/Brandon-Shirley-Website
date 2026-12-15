@@ -20,8 +20,8 @@ import poster from './media/albatross35.webp';
 import aircraft from './media/albatross35-r28-top.jpg';
 import forest from './media/forest.webp';
 import walnut from './media/walnut.webp';
-import sky from './media/phoenix.webp';
-import port from './media/labyrinthos-port.webp';
+import weather from './media/studio-weather.webp';
+import sports from './media/studio-sports.webp';
 import studio from './media/news.webp';
 import clinic from './media/medical.webp';
 export function Kitchen({ interact = () => {}, initial = 54, hero = false }) {
@@ -192,11 +192,29 @@ function Aircraft({ project, showWork, pause, suspended }) {
   );
 }
 
-// Select the shot to move it into the program monitor. All frames use approved project imagery.
-const sequence = [
-  { name: 'Opening', photo: sky, alt: 'Phoenix skyline at sunset' },
-  { name: 'Anchor', photo: studio, alt: 'A digital anchor in the AI Studio news prototype' },
-  { name: 'Field footage', photo: port, alt: 'Aerial view of a harbor' },
+// The hero and case study use the same three example frames from the AI Studio deck.
+export const programs = [
+  {
+    name: 'Weather',
+    photo: weather,
+    alt: 'AI Studio sample forecast with a digital anchor and day and night temperatures',
+    story:
+      'A local forecast becomes a video update. The producer reviews the numbers, the graphic and the anchor’s delivery together.',
+  },
+  {
+    name: 'News',
+    photo: studio,
+    alt: 'AI Studio sample newscast presenting a school district update',
+    story:
+      'A school district update becomes a short news segment. The source stays on screen alongside the details families need.',
+  },
+  {
+    name: 'Sports',
+    photo: sports,
+    alt: 'AI Studio sample sports recap with a scoreboard beside the digital anchor',
+    story:
+      'A set of final scores becomes a sports recap. A producer checks the results before the digital anchor presents them.',
+  },
 ];
 function Broadcast({ project, showWork, pause }) {
   const [shot, select] = useState(1);
@@ -206,8 +224,8 @@ function Broadcast({ project, showWork, pause }) {
         <p className="byline">{project.caption}</p>
         <StoryTitle project={project} />
       </div>
-      <div className="rundown" role="group" aria-label="Preview newscast segments">
-        {sequence.map(({ name, photo, alt }, i) => {
+      <div className="rundown" role="group" aria-label="Preview sample show formats">
+        {programs.map(({ name, photo, alt }, i) => {
           const offset = ((i - shot + 4) % 3) - 1;
           return (
             <button
@@ -242,7 +260,9 @@ function Broadcast({ project, showWork, pause }) {
         </div>
       </div>
       <div className="frame news-copy">
-        <p className="story">{project.body}</p>
+        <p className="story" aria-live="polite">
+          {shot === 1 ? project.body : programs[shot].story}
+        </p>
         <ReadMore project={project} showWork={showWork} />
       </div>
     </article>
