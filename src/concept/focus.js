@@ -27,10 +27,10 @@ export const features = [
   {
     id: 'labyrinth',
     tone: 'dark',
-    title: ['See the storm.', 'See what’s at risk.'],
+    title: ['What changed?', 'Who’s affected?'],
     caption: 'LabyrinthOS · Heraklion',
-    body: 'A storm changes course. Which terminal needs a call? I’m building a map that lets port operators check weather alerts against vessel positions and facilities.',
-    action: 'Explore the map layers',
+    body: 'I built LabyrinthOS so journalists and risk teams can investigate global events in real time on one map.',
+    action: 'Explore this investigation',
   },
   {
     id: 'radar',
@@ -59,8 +59,8 @@ export function chapterAt(tops, line) {
 export const perspectives = [
   [
     'Green energy',
-    'Which sites should we inspect first?',
-    'A weather alert might cover a whole county. For a solar operator, I’d put the forecast, site locations and expected output on one map so the field team can decide where to go first.',
+    'Why did solar output drop?',
+    'I’d compare the timing of a production drop with satellite imagery, wildfire reports and wind patterns. If smoke reached several sites at once, that gives the team a place to start before dispatching a technician.',
     'labyrinth',
   ],
   [

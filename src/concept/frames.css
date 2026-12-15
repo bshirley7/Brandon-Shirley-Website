@@ -595,7 +595,7 @@
   margin-bottom: 1.6rem;
 }
 .atlas-copy :is(h1, h2) {
-  font-size: min(4.66vw, 8.5svh, 5.4rem);
+  font-size: min(4.27vw, 8.5svh, 5.4rem);
   text-wrap: initial;
 }
 .atlas-copy :is(h1, h2) span {
@@ -606,47 +606,70 @@
   max-width: 37ch;
   color: #dae4ec;
 }
+.atlas-copy .investigation-lead {
+  margin-top: 0.8rem;
+  min-height: 4.2em;
+  color: #abd9e9;
+}
+.atlas-copy .investigation-lead span {
+  display: block;
+  animation: resolve 0.4s ease-out both;
+}
 .atlas-copy .project-link {
   margin-top: clamp(1rem, 3.5svh, 3.4rem);
 }
 .layer-tray {
   position: absolute;
   left: 0;
-  bottom: calc(var(--foot) + 4svh);
+  bottom: calc(var(--foot) + 3svh);
+  width: min(49%, 32rem);
+  padding: 1rem 1.15rem 0.8rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, #142738ed, #08121cf0);
+  border: 1px solid #cbecff45;
+  box-shadow: 0 16px 47px #00122244;
+  backdrop-filter: blur(24px);
   pointer-events: auto;
 }
-.layer-tray > div {
-  display: flex;
-  padding: 4px;
-  gap: 3px;
-  border-radius: 80px;
-  border: 1px solid #ffffff42;
-  backdrop-filter: blur(27px);
-  background: #12212dd9;
-}
-.layer-tray button {
+.investigation-question {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: var(--label);
-  padding: 0.74rem 1.15rem;
-  border-radius: 80px;
-  color: #dce7ef;
-  letter-spacing: -0.02em;
-  transition: background 0.35s;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  font-size: clamp(1.1rem, 1.55vw, 1.42rem);
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+  font-weight: 510;
+  min-height: 2.4em;
+  padding: 0.1rem 0.2rem;
+  margin-bottom: 0.56rem;
 }
-.layer-tray button:not([aria-pressed='true']):hover {
+.investigation-question svg {
+  flex: none;
+  color: #abedff;
+}
+.investigation-question:hover {
+  color: #abedff;
+}
+.layer-tray .map-control button {
+  color: #e8f3ff;
+  border-color: #d2edff3d;
+  font-size: clamp(0.88rem, 1.03vw, 1rem);
+}
+.layer-tray .map-control button:not([aria-pressed='true']):hover {
   background: #ffffff20;
 }
-.layer-tray button[aria-pressed='true'] {
+.layer-tray .map-control button[aria-pressed='true'] {
   background: #c8eef6;
   color: #12212d;
+  border-color: transparent;
 }
 .layer-tray p {
-  margin: 10px 0 0 1.15rem;
+  margin: 0.7rem 0 0 0.25rem;
   font-size: 0.875rem;
-  color: #cfdae1;
+  color: #c2d2df;
 }
 
 /* Cardiology Radar. The selected filing moves to the top of the sample research packet. */
@@ -939,9 +962,6 @@
   .air-lockup :is(h1, h2) {
     font-size: 5.45vw;
   }
-  .layer-tray button {
-    padding: 0.72rem 0.83rem;
-  }
 
   .lookbook {
     grid-template-columns: 55% 40%;
@@ -957,10 +977,8 @@
   }
 }
 @media (min-width: 761px) and (max-width: 930px) {
-  .layer-tray button {
-    padding: 0.8rem 0.65rem;
-    gap: 0.34rem;
-    font-size: 0.86rem;
+  .layer-tray .map-control svg {
+    display: none;
   }
   .planet {
     width: max(76vw, 86svh);
@@ -1130,31 +1148,33 @@
     margin-bottom: 1rem;
   }
   .atlas-copy :is(h1, h2) {
-    font-size: clamp(2.6rem, 10.6vw, 3.8rem);
+    font-size: min(10.25vw, 6.2svh, 3.8rem);
   }
   .atlas-copy .story {
     margin-top: 1rem;
     max-width: 42ch;
   }
+  .atlas-copy .investigation-lead {
+    margin-top: 0.55rem;
+    min-height: 4.08em;
+  }
   .layer-tray {
     position: static;
     align-self: center;
-    max-width: 100%;
+    width: min(100%, 29rem);
+    padding: 0.7rem 0.78rem 0.58rem;
   }
-  .layer-tray > div {
-    gap: 0;
-    padding: 3px;
-    justify-content: center;
+  .layer-tray .map-control button {
+    min-height: 40px;
   }
-  .layer-tray button {
-    font-size: clamp(0.79rem, 3.45vw, 1rem);
-    padding: 0.78rem clamp(0.52rem, 2.5vw, 1rem);
-    gap: 6px;
+  .layer-tray .investigation-question {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
   }
   .layer-tray p {
     text-align: center;
-    margin: 7px 0 0;
-    font-size: 0.81rem;
+    margin: 0.54rem 0 0;
+    font-size: 0.85rem;
   }
   .research {
     display: flex;
@@ -1187,15 +1207,12 @@
 }
 @media (max-width: 380px) {
   .atlas-copy :is(h1, h2) {
-    font-size: 10.1vw;
+    font-size: 10vw;
   }
 }
 @media (max-width: 360px) {
-  .layer-tray button {
-    padding: 0.68rem 0.56rem;
-  }
-  .layer-tray svg {
-    display: none;
+  .layer-tray .map-control button {
+    font-size: 0.82rem;
   }
   .record-picker button {
     padding-inline: 0.65rem;
@@ -1270,6 +1287,7 @@
     margin-top: 0.65rem;
   }
   .atlas-grid {
+    padding-bottom: 1.1rem;
     gap: 1rem;
   }
   .planet {

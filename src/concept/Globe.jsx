@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Radio, Landmark, ShieldCheck, Plane, CloudSun, Orbit } from 'lucide-react';
+import { investigations } from './investigations';
 import { rows } from './earth-dots';
 const rad = Math.PI / 180;
 const dots = rows.flatMap(([lat, ...lon]) =>
@@ -8,6 +10,32 @@ const dots = rows.flatMap(([lat, ...lon]) =>
     Math.cos(lat * rad) * Math.sin(x * rad),
   ]),
 );
+const icons = {
+  security: Radio,
+  economy: Landmark,
+  cyber: ShieldCheck,
+  travel: Plane,
+  weather: CloudSun,
+  orbit: Orbit,
+};
+
+export function InvestigationPicker({ topic, onSelect }) {
+  return (
+    <div className="map-control" role="group" aria-label="Sample investigations">
+      {investigations.map((option) => {
+        const Icon = icons[option.id];
+        return (
+          <button key={option.id} aria-pressed={topic.id === option.id} onClick={() => onSelect(option)}>
+            <Icon size={17} aria-hidden="true" />
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// Illustrative geography only. None of the plotted marks represent current events.
 const signals = [
   [-74, 40],
   [-81, 26],
@@ -16,6 +44,11 @@ const signals = [
   [-5, 51],
   [-118, 33],
   [13, 42],
+  [29, 41],
+  [36, -1],
+  [77, 29],
+  [18, -34],
+  [-99, 19],
   [104, 1],
   [121, 31],
   [146, -32],
@@ -98,7 +131,43 @@ function draw(ctx, angle, t, layer) {
   ctx.fillStyle = edge;
   ctx.fillRect(-500, -500, 1000, 1000);
 
-  if (layer === 'Vessels') {
+  if (layer === 'orbit') {
+    // Draw the visible portions of three illustrative ground tracks.
+    for (const [i, inclination] of [28, 53, 76].entries()) {
+      const node = i * 64 + 15;
+      const at = (phase) => {
+        const longitude =
+          node + Math.atan2(Math.sin(phase) * Math.cos(inclination * rad), Math.cos(phase)) / rad;
+        const latitude = Math.asin(Math.sin(inclination * rad) * Math.sin(phase)) / rad;
+        return project(longitude, latitude);
+      };
+      ctx.beginPath();
+      let visible = false;
+      for (let n = 0; n <= 240; n++) {
+        const [x, y, z] = at((n * Math.PI) / 120);
+        if (z > 0) {
+          if (visible) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
+        }
+        visible = z > 0;
+      }
+      ctx.strokeStyle = ['#ffcd80', '#b0eeff', '#a1b2ff'][i];
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      for (let j = 0; j < 4; j++) {
+        const [x, y, z] = at(t / 15600 + i * 0.5 + (j * Math.PI) / 2);
+        if (z <= 0) continue;
+        ctx.fillStyle = '#101829';
+        ctx.beginPath();
+        ctx.arc(x, y, 9, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    return;
+  }
+  if (layer === 'travel') {
     for (const [a, b, c, d] of routes) {
       const at = (f) => project(a + (c - a) * f, b + (d - b) * f + 7 * Math.sin(Math.PI * f));
       ctx.strokeStyle = '#69d4e8';
@@ -127,7 +196,8 @@ function draw(ctx, angle, t, layer) {
     const [x, y, z] = project(lon, lat);
     if (z < 0.05) continue;
 
-    if (layer === 'Weather' && i % 3 === 1) {
+    if (layer === 'weather') {
+      if (i % 3 === 0) continue;
       const area = ctx.createRadialGradient(x, y, 2, x, y, 82);
       area.addColorStop(0, '#ffae4488');
       area.addColorStop(1, '#ff6f492b');
@@ -139,10 +209,21 @@ function draw(ctx, angle, t, layer) {
       ctx.strokeStyle = '#ff9944';
       ctx.stroke();
     }
-    if (layer === 'Facilities') {
+    if (layer === 'economy') {
+      const height = 26 + ((i * 37) % 69);
+      ctx.fillStyle = '#083a33';
+      ctx.fillRect(x - 8, y - height, 16, height);
+      ctx.strokeStyle = '#8ef1c1';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x - 8, y - height, 16, height);
+      ctx.fillStyle = '#8ef1c1';
+      ctx.fillRect(x - 8, y - height, 16, 8);
+      continue;
+    }
+    if (layer === 'cyber') {
       ctx.fillStyle = '#172430';
       ctx.fillRect(x - 11, y - 11, 22, 22);
-      ctx.strokeStyle = '#ffcc6d';
+      ctx.strokeStyle = '#c1acff';
       ctx.lineWidth = 5;
       ctx.strokeRect(x - 11, y - 11, 22, 22);
       continue;
@@ -152,14 +233,14 @@ function draw(ctx, angle, t, layer) {
     ctx.beginPath();
     ctx.arc(x, y, 10 + 40 * f, 0, Math.PI * 2);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#ffaa66';
+    ctx.strokeStyle = layer === 'travel' ? '#69d4e8' : '#ffaa66';
     ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#ff6532';
+    ctx.fillStyle = layer === 'travel' ? '#39c0d9' : '#ff6532';
     ctx.beginPath();
     ctx.arc(x, y, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#ffe6cb';
+    ctx.strokeStyle = layer === 'travel' ? '#dffaff' : '#ffe6cb';
     ctx.stroke();
   }
   ctx.restore();
@@ -203,6 +284,7 @@ export function Globe({ moving, interact, layer }) {
       role="slider"
       tabIndex={0}
       aria-label="Rotate the illustrative globe"
+      aria-description="Sample data. Drag horizontally or use the left and right arrow keys."
       aria-valuemin={0}
       aria-valuemax={359}
       aria-valuenow={bearing(rot.current)}

@@ -8,12 +8,10 @@ import {
   UserRound,
   FileCheck2,
   Building2,
-  Wind,
-  Ship,
-  Warehouse,
 } from 'lucide-react';
 import { Brand, ProjectLabel } from './Brand';
-import { Globe } from './Globe';
+import { Globe, InvestigationPicker } from './Globe';
+import { investigations } from './investigations';
 import detail from './media/albatross35-detail.webp';
 import film from './media/albatross35.mp4';
 import poster from './media/albatross35.webp';
@@ -230,42 +228,32 @@ function Interiors({ project, showWork, pause }) {
   );
 }
 
-const layers = [
-  ['Weather', Wind],
-  ['Vessels', Ship],
-  ['Facilities', Warehouse],
-];
 function Atlas({ project, showWork, moving, pause }) {
-  const [layer, choose] = useState('Vessels');
+  const [topic, choose] = useState(investigations[0]);
+  const inspect = () => showWork(project.id, topic.id);
   return (
     <article className="atlas">
       <div className="planet">
-        <Globe moving={moving} interact={pause} layer={layer} />
+        <Globe moving={moving} interact={pause} layer={topic.id} />
       </div>
       <div className="frame atlas-grid">
         <div className="atlas-copy">
           <ProjectLabel project={project} />
           <StoryTitle project={project} />
           <p className="story">{project.body}</p>
-          <ReadMore project={project} showWork={showWork} />
+          <p className="story investigation-lead" aria-live="polite">
+            <span key={topic.id}>{topic.lead}</span>
+          </p>
+          <button className="project-link" onClick={inspect}>
+            {project.action} <Plus size={17} />
+          </button>
         </div>
         <div className="layer-tray">
-          <div role="group" aria-label="Sample map layers">
-            {layers.map(([name, Icon]) => (
-              <button
-                key={name}
-                aria-pressed={name === layer}
-                onClick={() => {
-                  pause();
-                  choose(name);
-                }}
-              >
-                <Icon size={17} />
-                {name}
-              </button>
-            ))}
-          </div>
-          <p>Drag to rotate · Sample data</p>
+          <button className="investigation-question" onClick={inspect}>
+            {topic.question} <Plus size={18} aria-hidden="true" />
+          </button>
+          <InvestigationPicker topic={topic} onSelect={choose} />
+          <p>Sample data · Drag to rotate</p>
         </div>
       </div>
     </article>

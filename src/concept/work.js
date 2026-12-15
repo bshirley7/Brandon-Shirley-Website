@@ -1,7 +1,6 @@
 import { more } from './more';
 import phoenix from './media/phoenix.webp';
 import earth from './media/labyrinthos-earth.webp';
-import port from './media/labyrinthos-port.webp';
 import medical from './media/medical.webp';
 import { order, organizations, organizationFor } from './collection.js';
 import streaming from './media/library.webp';
@@ -34,24 +33,26 @@ const original = [
   {
     id: 'labyrinth',
     name: 'LabyrinthOS',
-    status: 'In development',
-    audience: 'Port operators',
-    title: 'See which vessels and terminals a weather warning could affect.',
-    callout: ['Storm path', 'Ships and ports'],
-    teaser: 'Port operators can check which ships and terminals lie in a storm’s path.',
+    status: 'Guided demo',
+    audience: 'Investigators, journalists and risk teams',
+    title:
+      'Investigate global events in real time. See where reports agree, where they conflict and who could be affected.',
+    callout: ['Global events', 'Real-time investigation'],
+    teaser: 'Compare live observations with public records and trace each report to its source.',
     icon: 'globe-hemisphere-west',
     photo: earth,
-    detail: port,
+    alt: 'Earth at night seen from orbit',
     position: '50% 46%',
-    role: 'Data engineering and product architecture',
+    role: 'Product leadership and data engineering',
     overview:
-      'A weather warning covers an area. A ship reports a position at a particular time. A port operator has to work out whether the two overlap and whether the position is still current.',
+      'A supplier goes offline. Your team sees a storm warning, a local power outage and reports of a cyberattack. Which came first? What can you tell customers about their orders?',
     decision:
-      'I’m building the part of LabyrinthOS that connects reports by place and time. Each observation keeps its source and timestamp so an analyst can check it against the original report.',
+      'In a newsroom, I learned to ask “How do we know?” As a partner at Heraklion, I brought that question into the design of LabyrinthOS. I connected live observations, public records and local reporting by place and time so investigators can trace a claim to its source.',
     result:
-      'The prototype brings weather, vessel traffic and facilities into one view. An operator can decide which terminal to call first and which vessel positions need an update.',
-    action: 'Discuss your operations map',
-    prompt: 'Which reports does your team have to piece together before it can act?',
+      'Teams can replay earlier observations and share the exact map, time window and sources they reviewed. A colleague can retrace the investigation and challenge a conclusion before it reaches leadership.',
+    action: 'Request a guided demo',
+    prompt:
+      'What event would you want to investigate, and what would your team need to verify before acting?',
   },
   {
     id: 'radar',

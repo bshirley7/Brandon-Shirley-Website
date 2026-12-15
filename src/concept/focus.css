@@ -1363,33 +1363,81 @@ dialog::backdrop {
   border-radius: 3px;
 }
 .map-control {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
 }
 .map-control button {
-  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.58rem 0.15rem;
+  letter-spacing: -0.02em;
+  font-size: 0.94rem;
+  min-height: 44px;
 }
 .map-demo {
   display: grid;
-  grid-template-columns: 43% 1fr;
-  gap: 1rem 4%;
+  grid-template-columns: 37% 1fr;
+  gap: 1.65rem 5%;
   align-items: center;
 }
-.map-demo .note {
+.map-demo .map-control {
   grid-column: 1/-1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-.map-demo .globe {
+.map-illustration .globe {
   width: 100%;
+  display: block;
 }
-.map-demo p:not(.note) {
-  min-height: 6em;
-  line-height: 1.44;
-  margin: 1rem 0;
+.map-illustration > div {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 0.6rem;
+  color: var(--soft);
+  font-size: 0.91rem;
+  min-height: 42px;
 }
-.map-demo .quiet {
-  min-width: 88px;
+.map-illustration .quiet {
+  gap: 0.4rem;
+  min-width: 84px;
+  font-size: 0.91rem;
+}
+.inquiry h3 {
+  font-size: clamp(1.5rem, 2.15vw, 2.1rem);
+  letter-spacing: -0.045em;
+  line-height: 1.13;
+}
+.inquiry p {
+  margin: 0.8rem 0 1rem;
+  line-height: 1.48;
+  font-size: 1.05rem;
+  color: #38393d;
+}
+.inquiry small {
+  display: block;
+  font-size: 0.875rem;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+}
+.inquiry p:last-child {
+  margin: 0.34rem 0 0;
+  font-size: 1rem;
+  color: var(--soft);
+}
+@media (max-width: 940px) {
+  .map-demo .map-control {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 450px) {
+  .map-control svg {
+    display: none;
+  }
 }
 .file-demo {
   border-radius: 8px;
@@ -1704,8 +1752,7 @@ dialog::backdrop {
     align-items: stretch;
   }
   .lenses button,
-  .filters button,
-  .map-control button {
+  .filters button {
     padding: 0.64rem 0.88rem;
     min-height: 39px;
     font-size: 0.9rem;
@@ -1862,12 +1909,21 @@ dialog::backdrop {
     grid-template-columns: 1fr;
     gap: 0.8rem;
   }
+  .map-demo .inquiry {
+    grid-row: 2;
+    margin-block: 0.55rem;
+  }
   .map-demo .globe {
-    width: 72%;
+    width: min(60%, 14rem, 28svh);
     margin: auto;
   }
-  .map-demo p:not(.note) {
-    min-height: 0;
+  .map-demo .map-control button {
+    font-size: 0.88rem;
+  }
+  .map-illustration > div {
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.2rem;
   }
   .project-inner {
     padding: 2rem 1.35rem;

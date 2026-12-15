@@ -344,3 +344,36 @@ test('every project has a local brand mark and both versions of the paired schoo
     }
   }
 });
+
+test('LabyrinthOS connects six global investigations to verifiable sources', async () => {
+  const { investigations, investigationFor } = await import('../src/concept/investigations.js');
+  const hero = features.find((item) => item.id === 'labyrinth');
+  assert.match(hero.body, /global events in real time/i);
+  assert.deepEqual(
+    investigations.map((item) => item.id),
+    ['security', 'economy', 'cyber', 'travel', 'weather', 'orbit'],
+  );
+  assert.equal(investigationFor('unknown'), investigations[0]);
+  for (const topic of investigations) {
+    assert.equal(investigationFor(topic.id), topic);
+    assert.ok(topic.question.endsWith('?'));
+    assert.ok(topic.sources && topic.lead && topic.example);
+  }
+  const content = investigations.map((item) => item.lead).join(' ');
+  for (const phrase of [
+    'military movements',
+    'WARN notices',
+    'economic',
+    'weather',
+    'travel advisories',
+    'cyberattacks',
+    'atmospheric',
+    'orbital tracks',
+  ]) {
+    assert.ok(content.includes(phrase), phrase);
+  }
+  const page = readFileSync(new URL('../src/concept/Cases.jsx', import.meta.url), 'utf8');
+  assert.match(page, /Sample data/);
+  assert.match(page, /guided demo of LabyrinthOS/);
+  assert.match(page, /Sources to compare/);
+});

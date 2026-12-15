@@ -9,7 +9,8 @@ import school from './media/cronkite-maroon-gold.svg';
 
 import timeline from './media/studio-edit.webp';
 import { Brand, CreativeArtwork } from './Brand';
-import { Globe } from './Globe';
+import { Globe, InvestigationPicker } from './Globe';
+import { investigationFor } from './investigations';
 
 const categories = ['All projects', ...Object.keys(fields), 'ASU', 'Heraklion'];
 export const inbox = 'engage@labellexl.co';
@@ -209,37 +210,30 @@ function Radar() {
   );
 }
 function MapDemo() {
-  const [active, set] = useState('Weather');
-  const [turn, move] = useState(!useReduced());
+  const [topic, select] = useState(() => investigationFor(history.state?.sample));
+  const reduced = useReduced();
+  const [turn, move] = useState(!reduced);
   return (
     <div className="demobox map-demo">
-      <Globe moving={turn} layer={active} interact={() => move(false)} />
-      <div>
-        <div className="map-control">
-          {['Weather', 'Vessels', 'Facilities'].map((k) => (
-            <button aria-pressed={k === active} onClick={() => set(k)} key={k}>
-              {k}
+      <InvestigationPicker topic={topic} onSelect={select} />
+      <div className="map-illustration">
+        <Globe moving={turn && !reduced} layer={topic.id} interact={() => move(false)} />
+        <div>
+          <span>Sample data</span>
+          {!reduced && (
+            <button className="quiet" onClick={() => move(!turn)}>
+              {turn ? <Pause size={15} /> : <Play size={15} />}
+              {turn ? 'Pause' : 'Rotate'}
             </button>
-          ))}
+          )}
         </div>
-        <p aria-live="polite">
-          {
-            {
-              Weather:
-                'Check when the warning takes effect and whether the affected area includes the port.',
-              Vessels:
-                'Compare reported positions with the warning area. Check the age of each position before acting.',
-              Facilities:
-                'Identify which terminals overlap the same area and share the source with the local team.',
-            }[active]
-          }
-        </p>
-        <button className="quiet" onClick={() => move(!turn)}>
-          {turn ? <Pause size={15} /> : <Play size={15} />}
-          {turn ? 'Pause' : 'Rotate'}
-        </button>
       </div>
-      <p className="note">Drag to rotate the globe. Routes and markers use sample data.</p>
+      <section className="inquiry" aria-live="polite" aria-atomic="true">
+        <h3>{topic.question}</h3>
+        <p>{topic.example}</p>
+        <small>Sources to compare</small>
+        <p>{topic.sources}</p>
+      </section>
     </div>
   );
 }
@@ -394,13 +388,17 @@ function Creative({ index, open }) {
 }
 export function Contact({ origin, draft, setDraft }) {
   const [copy, set] = useState('');
-  const subject = origin
-    ? 'A project like ' + origin.name + ' · LaBelle XL'
-    : 'Project inquiry for Brandon Shirley · LaBelle XL';
+  const demo = origin?.id === 'labyrinth';
+  const subject = demo
+    ? 'LabyrinthOS guided demo · Heraklion'
+    : origin
+      ? 'A project like ' + origin.name + ' · LaBelle XL'
+      : 'Project inquiry for Brandon Shirley · LaBelle XL';
   const message = [
     'Hi Brandon,',
-    origin && 'I saw your work on ' + origin.name + '.',
-    draft.trim() || 'I’d like to talk about a project with you.',
+    origin && !demo && 'I saw your work on ' + origin.name + '.',
+    demo && 'I’d like to request a guided demo of LabyrinthOS.',
+    draft.trim() || (!demo && 'I’d like to talk about a project with you.'),
     'Could we schedule a conversation?',
   ]
     .filter(Boolean)
@@ -417,11 +415,13 @@ export function Contact({ origin, draft, setDraft }) {
       <small className="credit contact-credit">
         Brandon Shirley · Principal, <Brand id="labelle" />
       </small>
-      <h2 id="detail-title">Work with me</h2>
+      <h2 id="detail-title">{demo ? 'Request a guided demo' : 'Work with me'}</h2>
       <p className="standfirst">
-        {origin
-          ? 'I’ll use ' + origin.name + ' as a starting point. Tell me what’s different for your team.'
-          : 'I lead client projects through LaBelle XL. Start with the part of the job that’s harder than it should be.'}
+        {demo
+          ? 'Tell me about a decision your team needs to make. I’ll use that question to guide the LabyrinthOS walkthrough.'
+          : origin
+            ? 'I’ll use ' + origin.name + ' as a starting point. Tell me what’s different for your team.'
+            : 'I lead client projects through LaBelle XL. Start with the part of the job that’s harder than it should be.'}
       </p>
       <label htmlFor="challenge">
         {origin?.prompt || 'What would you like to change, and who would benefit?'}
@@ -434,7 +434,7 @@ export function Contact({ origin, draft, setDraft }) {
           setDraft(e.target.value);
           set('');
         }}
-        placeholder="We’re trying to…"
+        placeholder={demo ? 'We need to verify…' : 'We’re trying to…'}
       />
       <div className="contact-tools">
         <a href={url} className="black-btn">

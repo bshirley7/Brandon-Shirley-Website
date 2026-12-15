@@ -34,7 +34,7 @@ export const organizations = {
     projects: ['kestrel', 'dsi', 'ariadne', 'labyrinth'],
     relationship: 'LaBelle XL funds and incubates Heraklion.',
     contribution:
-      'As a partner, I build tools for design and investigation with Kestrel and Ariadne. My work on Decision Super Intelligence and LabyrinthOS helps teams check the evidence behind a decision.',
+      'As a Heraklion partner, I help engineers test designs in Kestrel and investigators reconstruct scenes in Ariadne. Decision Super Intelligence lets teams evaluate AI recommendations. LabyrinthOS helps them investigate global events in real time.',
   },
 };
 
