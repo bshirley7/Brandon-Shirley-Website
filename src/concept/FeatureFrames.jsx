@@ -20,9 +20,7 @@ import poster from './media/albatross35.webp';
 import aircraft from './media/albatross35-r28-top.jpg';
 import forest from './media/forest.webp';
 import walnut from './media/walnut.webp';
-import weather from './media/studio-weather.webp';
-import sports from './media/studio-sports.webp';
-import studio from './media/news.webp';
+import { studioFormats } from './studio';
 import clinic from './media/medical.webp';
 export function Kitchen({ interact = () => {}, initial = 54, hero = false }) {
   const [split, set] = useState(initial);
@@ -172,58 +170,27 @@ function Aircraft({ project, showWork, pause, suspended }) {
   );
 }
 
-// The hero and case study use the same three example frames from the AI Studio deck.
-export const programs = [
-  {
-    name: 'Weather',
-    photo: weather,
-    alt: 'AI Studio sample forecast with a digital anchor and day and night temperatures',
-    story:
-      'A local forecast becomes a video update. The producer reviews the numbers, the graphic and the anchor’s delivery together.',
-  },
-  {
-    name: 'News',
-    photo: studio,
-    alt: 'AI Studio sample newscast presenting a school district update',
-    story:
-      'A school district update becomes a short news segment. The source stays on screen alongside the details families need.',
-  },
-  {
-    name: 'Sports',
-    photo: sports,
-    alt: 'AI Studio sample sports recap with a scoreboard beside the digital anchor',
-    story:
-      'A set of final scores becomes a sports recap. A producer checks the results before the digital anchor presents them.',
-  },
-];
-function Broadcast({ project, showWork, pause }) {
-  const [shot, select] = useState(1);
+function Broadcast({ project, showWork }) {
   return (
     <article className="broadcast">
       <div className="frame on-air">
         <ProjectLabel project={project} />
         <StoryTitle project={project} />
       </div>
-      <div className="rundown" role="group" aria-label="Preview sample show formats">
-        {programs.map(({ name, photo, alt }, i) => {
-          const offset = ((i - shot + 4) % 3) - 1;
-          return (
-            <button
-              className="monitor-shot"
-              key={name}
-              data-slot={offset}
-              aria-label={'Preview ' + name}
-              aria-pressed={i === shot}
-              onClick={() => {
-                pause();
-                select(i);
-              }}
-            >
-              <img src={photo} draggable="false" alt={alt} />
-              <span>{name}</span>
-            </button>
-          );
-        })}
+      <div className="rundown" role="group" aria-label="Two presentations of the same Phoenix forecast">
+        {studioFormats.map(({ id, name, photo, alt }) => (
+          <button
+            className="monitor-shot"
+            key={id}
+            aria-label={'View ' + name + ' sample'}
+            onClick={() => showWork(project.id, id)}
+          >
+            <img src={photo} draggable="false" alt={alt} width="1920" height="1080" />
+            <span>
+              {name} <Plus size={17} aria-hidden="true" />
+            </span>
+          </button>
+        ))}
         <div className="sound-track" aria-hidden="true">
           {Array.from({ length: 100 }, (_, i) => (
             <i
@@ -236,13 +203,11 @@ function Broadcast({ project, showWork, pause }) {
               }}
             />
           ))}
-          <b key={shot} />
+          <b />
         </div>
       </div>
       <div className="frame news-copy">
-        <p className="story" aria-live="polite">
-          {shot === 1 ? project.body : programs[shot].story}
-        </p>
+        <p className="story">{project.body}</p>
         <ReadMore project={project} showWork={showWork} />
       </div>
     </article>

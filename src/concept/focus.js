@@ -13,8 +13,8 @@ export const features = [
     tone: 'dark',
     title: ['More video.', 'Same newsroom.'],
     caption: 'AI Studio · Cronkite School',
-    body: 'Newsrooms publish more stories than they can put on screen. I designed AI Studio so one producer can turn existing reporting into a video newscast.',
-    action: 'Explore three show formats',
+    body: 'I built AI Studio so one producer can turn existing reporting into video. Both forecasts use the same narration.',
+    action: 'Inside AI Studio',
   },
   {
     id: 'hom',

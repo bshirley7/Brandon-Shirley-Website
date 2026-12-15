@@ -867,7 +867,26 @@ button:active {
   z-index: -1;
   animation: focus-in 0.46s both;
 }
-.preview > span {
+.preview .studio-pair {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  padding: 5% 7% 16%;
+  background: linear-gradient(145deg, #28221a, #101113);
+}
+.preview .studio-pair img {
+  position: static;
+  z-index: auto;
+  height: auto;
+  width: 100%;
+  max-width: min(63%, 40svh);
+  object-fit: contain;
+  border-radius: 3px;
+}
+.preview > span:last-child {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -1278,6 +1297,15 @@ dialog::backdrop {
   width: 100%;
   margin-inline: auto;
 }
+.newsdemo > .evidence {
+  aspect-ratio: 16/9;
+  height: auto;
+  margin-bottom: 1rem;
+  background: #101722;
+}
+.project-inner[data-project='ai'] .standfirst {
+  margin-bottom: 1rem;
+}
 .program-example {
   color: #434448;
   font-size: 1.08rem;
@@ -1312,8 +1340,8 @@ dialog::backdrop {
   gap: 0.75rem;
 }
 .takes {
-  grid-template-columns: repeat(3, 1fr);
-  margin: 1rem 0 1.3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
 }
 .takes button {
   display: flex;
@@ -1325,11 +1353,12 @@ dialog::backdrop {
   font-size: 0.94rem;
 }
 .takes button[aria-pressed='true'] {
+  font-weight: 600;
   border-color: var(--ink);
 }
 .takes img {
-  width: 34%;
-  aspect-ratio: 1.85;
+  width: min(25%, 5.5rem);
+  aspect-ratio: 16/9;
   object-fit: cover;
   border-radius: 3px;
 }
@@ -1791,6 +1820,9 @@ dialog::backdrop {
     aspect-ratio: 1;
     border-radius: 4px;
   }
+  .work-row[data-project='ai'] > img {
+    object-position: left;
+  }
   .work-row > span {
     flex: 1;
   }
@@ -1873,7 +1905,8 @@ dialog::backdrop {
     gap: 0.15rem;
   }
   .takes button {
-    font-size: 0.84rem;
+    min-height: 44px;
+    font-size: 0.9rem;
   }
   .takes img {
     display: none;

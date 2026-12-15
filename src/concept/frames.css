@@ -232,7 +232,7 @@
   margin-inline: 0.28em;
 }
 
-/* AI Studio. A three-monitor program wall and an audio waveform below the current shot. */
+/* AI Studio. Two synchronized views of a single forecast. */
 .broadcast {
   --gold: #ffc44e;
   display: flex;
@@ -259,83 +259,59 @@
 }
 .rundown {
   position: relative;
-  width: min(44vw, 68svh, 850px);
-  aspect-ratio: 16/9;
-  perspective: 1350px;
-  isolation: isolate;
-  margin-block: clamp(1.3rem, 3svh, 2rem) clamp(2.8rem, 6svh, 4.6rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(88vw, 127svh, 1570px);
+  gap: clamp(1rem, 1.8vw, 2.3rem);
+  margin-block: clamp(1.1rem, 3svh, 2.5rem) clamp(2.7rem, 5.5svh, 4.6rem);
   animation: reveal 0.85s var(--air) both;
 }
 .monitor-shot {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-  border-radius: 5px;
-  background: #201e19;
-  transition:
-    transform 0.78s var(--air),
-    filter 0.74s,
-    opacity 0.7s;
-  box-shadow: 0 18px 46px #0005;
-  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 6px;
+  color: #f7f6f3;
+  font-weight: 520;
+  font-size: clamp(1rem, 1.22vw, 1.32rem);
 }
 .monitor-shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.monitor-shot:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px #ffffff48;
-  border-radius: inherit;
+  height: auto;
+  border-radius: 5px;
+  box-shadow:
+    0 18px 46px #0004,
+    0 0 0 1px #ffffff35;
 }
 .monitor-shot span {
-  position: absolute;
-  bottom: 1.55rem;
-  left: 2rem;
-  font-weight: 530;
-  letter-spacing: -0.03em;
-  font-size: 1.1rem;
-  text-shadow: 0 1px 8px #000;
-  color: white;
-  background: #141414df;
-  padding: 0.42em 0.85em;
-  border-radius: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
-.monitor-shot[data-slot='0'] {
-  transform: translateZ(0);
-  z-index: 3;
+.monitor-shot svg {
+  color: var(--gold);
 }
-.monitor-shot[data-slot='0'] span {
-  opacity: 0;
+.monitor-shot:is(:hover, :focus-visible) span {
+  color: var(--gold);
 }
-.monitor-shot[data-slot='0']:after {
-  box-shadow: inset 0 0 0 2px var(--gold);
-}
-.monitor-shot:not([data-slot='0']) {
-  filter: saturate(0.72) brightness(0.68);
-  cursor: pointer;
-}
-.monitor-shot[data-slot='-1'] {
-  transform: translateX(-100%) rotateY(24deg) scale(0.91);
-}
-.monitor-shot[data-slot='-1'] span {
-  left: auto;
-  right: 2rem;
-}
-.monitor-shot[data-slot='1'] {
-  transform: translateX(100%) rotateY(-24deg) scale(0.91);
-}
-.monitor-shot:not([data-slot='0']):hover {
-  filter: saturate(1) brightness(0.94);
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .monitor-shot img {
+    transition:
+      transform 0.45s var(--air),
+      box-shadow 0.45s;
+  }
+  .monitor-shot:hover img {
+    transform: translateY(-0.35rem);
+    box-shadow:
+      0 20px 48px #0005,
+      0 0 0 1px var(--gold);
+  }
 }
 .sound-track {
   display: flex;
   position: absolute;
-  inset: calc(100% + 11px) 0 auto;
+  inset: calc(100% + 13px) 22% auto;
   height: clamp(1.4rem, 3.2svh, 2.6rem);
   align-items: center;
   gap: 0.47%;
@@ -944,12 +920,6 @@
   .hero[data-project='kestrel'] {
     height: max(46vw, 100svh);
   }
-  .monitor-shot[data-slot='-1'] {
-    transform: translateX(-101%) rotateY(14deg) scale(0.91);
-  }
-  .monitor-shot[data-slot='1'] {
-    transform: translateX(101%) rotateY(-14deg) scale(0.91);
-  }
 }
 @media (min-width: 1450px) and (min-aspect-ratio: 17/10) {
   .hero[data-project='kestrel'] {
@@ -968,9 +938,6 @@
   }
   .air-lockup :is(h1, h2) {
     font-size: 5.45vw;
-  }
-  .rundown {
-    width: min(55vw, 63svh);
   }
   .layer-tray button {
     padding: 0.72rem 0.83rem;
@@ -1062,7 +1029,7 @@
     padding-block: var(--head) calc(var(--foot) + 0.75rem);
   }
   .broadcast .byline {
-    margin-bottom: 1.1rem;
+    margin-bottom: 0.75rem;
   }
   .broadcast :is(h1, h2) {
     font-size: min(10.75vw, 4.25rem);
@@ -1072,16 +1039,16 @@
     display: block;
   }
   .rundown {
-    width: min(69vw, 50svh);
-    margin-block: 1.5rem 3.6rem;
+    grid-template-columns: 1fr;
+    width: min(87vw, 40svh, 29rem);
+    gap: 1rem;
+    margin-block: 1rem;
   }
-  .monitor-shot:not([data-slot='0']) {
-    transform: translateX(95%) scale(0.86);
+  .monitor-shot {
+    gap: 0.44rem;
+    font-size: 0.94rem;
   }
-  .monitor-shot[data-slot='-1'] {
-    transform: translateX(-95%) scale(0.86);
-  }
-  .monitor-shot span {
+  .broadcast .sound-track {
     display: none;
   }
   .news-copy .story {
@@ -1252,6 +1219,18 @@
     width: 61vw;
   }
 }
+/* Both sample buttons already open the case, so short screens can skip the third link. */
+@media (max-width: 760px) and (max-height: 800px) {
+  .broadcast .project-link {
+    display: none;
+  }
+  .broadcast :is(h1, h2) {
+    font-size: min(10vw, 6svh);
+  }
+  .broadcast .rundown {
+    width: min(86vw, 37svh);
+  }
+}
 @media (max-width: 760px) and (max-height: 735px) {
   .hero[data-project='kestrel'] {
     --foot: 58px;
@@ -1270,8 +1249,12 @@
   .cutaway img {
     width: max(100%, min(89svh, 173%));
   }
-  .broadcast :is(h1, h2) {
-    font-size: min(10.75vw, 3.7rem);
+  .rundown {
+    gap: 0.78rem;
+    margin-block: 0.8rem;
+  }
+  .broadcast .news-copy .story {
+    font-size: 1rem;
   }
   .dossier {
     width: min(56vw, 29svh);
@@ -1412,7 +1395,7 @@ body:has(.chapters[data-surface='light']) .mast:not(:has(.opened)) {
     translate: 0 calc(var(--advance, 0) * 20px);
   }
   .hero[data-phase='current'] .rundown {
-    scale: calc(1 + var(--advance, 0) * 0.19);
+    scale: calc(1 + var(--advance, 0) * 0.055);
   }
   .hero[data-phase='current'] .kitchen {
     scale: calc(1 + var(--advance, 0) * 0.038);
@@ -1426,11 +1409,11 @@ body:has(.chapters[data-surface='light']) .mast:not(:has(.opened)) {
       translate 0.88s,
       rotate 0.88s;
   }
-  /* AI Studio. The lens opens. The live shot resolves before the wings unfold. */
+  /* AI Studio. The two frames resolve together, followed by their shared waveform. */
   .hero[data-phase='current'] .rundown {
     animation: tune 0.93s 0.22s var(--air) backwards;
   }
-  .hero[data-phase='current'] .monitor-shot:not(:nth-child(2)) {
+  .hero[data-phase='current'] .monitor-shot {
     animation: unfold 0.85s 0.58s var(--air) backwards;
   }
   .hero[data-phase='current'] .on-air h2 {
@@ -1516,7 +1499,7 @@ body:has(.chapters[data-surface='light']) .mast:not(:has(.opened)) {
 }
 @keyframes unfold {
   from {
-    transform: translateX(0) scale(0.66);
+    transform: scale(0.94);
     opacity: 0;
   }
   to {

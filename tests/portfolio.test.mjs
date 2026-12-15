@@ -283,16 +283,23 @@ test('forward and reverse scroll crossings select the correct business story', (
   );
 });
 
-test('AI Studio leads with video capacity and demonstrates three real formats', () => {
+test('AI Studio shows the same forecast with and without a digital presenter', () => {
   const feature = features.find(({ id }) => id === 'ai');
   assert.match(feature.title.join(' '), /More video\. Same newsroom\./);
   assert.match(feature.body, /existing reporting/);
   const frames = readFileSync(new URL('../src/concept/FeatureFrames.jsx', import.meta.url), 'utf8');
-  for (const name of ['News', 'Weather', 'Sports']) assert.ok(frames.includes("name: '" + name + "'"));
+  const studio = readFileSync(new URL('../src/concept/studio.js', import.meta.url), 'utf8');
+  assert.deepEqual(
+    [...studio.matchAll(/name: '([^']+)'/g)].map(([, name]) => name),
+    ['Avatar Fullscreen', 'Anchorless'],
+  );
+  assert.match(frames, /studioFormats\.map/);
+  assert.match(frames, /showWork\(project\.id, id\)/);
   const cases = readFileSync(new URL('../src/concept/Cases.jsx', import.meta.url), 'utf8');
-  assert.match(cases, /programs\.map/);
+  assert.match(cases, /studioFormats\.map/);
+  assert.match(cases, /history\.state\?\.sample/);
   assert.match(cases, /Inside the edit/);
-  for (const asset of ['news', 'studio-sports', 'studio-weather', 'studio-edit']) {
+  for (const asset of ['studio-avatar-fullscreen', 'studio-anchorless', 'studio-edit']) {
     const img = readFileSync(new URL('../src/concept/media/' + asset + '.webp', import.meta.url));
     assert.equal(img.toString('ascii', 8, 12), 'WEBP');
   }

@@ -299,10 +299,10 @@ export function App() {
       document.removeEventListener('visibilitychange', change);
     };
   }, []);
-  function open(id) {
+  function open(id, sample) {
     const contactOrigin = id === 'contact' ? work.find((p) => p.id === active)?.id : undefined;
-    if (active) history.replaceState({ ...history.state, contactOrigin }, '', '#' + id);
-    else history.pushState({ focusDetail: true, contactOrigin }, '', '#' + id);
+    if (active) history.replaceState({ ...history.state, contactOrigin, sample }, '', '#' + id);
+    else history.pushState({ focusDetail: true, contactOrigin, sample }, '', '#' + id);
     setOrigin(contactOrigin);
     setActive(id);
   }

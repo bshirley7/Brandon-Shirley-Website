@@ -1,4 +1,4 @@
-import news from './media/news.webp';
+import { studioFormats } from './studio';
 import editor from './media/newsletter2.webp';
 import issue from './media/newsletter1.webp';
 import sunset from './media/albatross35-sunset.webp';
@@ -41,18 +41,17 @@ export const more = [
     audience: 'Newsroom leaders and producers',
     title: 'Turn the reporting you already have into video your team can produce regularly.',
     callout: ['More video', 'Same newsroom'],
-    teaser: 'One producer can turn existing reporting into a newscast with a digital anchor.',
+    teaser: 'One producer can turn reporting into video with a digital anchor or narrated graphics.',
     icon: 'film-strip',
-    photo: news,
-    position: '50% 35%',
-    alt: 'A digital anchor presenting a sample story in AI Studio',
+    photo: studioFormats[0].photo,
+    alt: studioFormats[0].alt,
     role: 'AI video production and editorial tools',
     overview:
-      'A newsroom can have a full day of published stories and still come up short on video. Every segment needs a script, an anchor, graphics and an edit. When the studio is booked, good reporting stays on the page.',
+      'A newsroom can publish dozens of stories and still run short on video. When the crew is out on assignment and the studio is booked, even a timely update can stay on the page.',
     decision:
-      'I took the production process I knew from television and built it into AI Studio. A producer chooses a show format, checks the sources, shapes the script and directs a digital anchor. The first cut opens on an editable timeline.',
+      'I built the editorial decisions I made in television into AI Studio. A producer checks the source, approves the script and chooses what viewers see as each line plays. The first cut opens on an editable timeline.',
     result:
-      'One producer can assemble a news brief, weather update or sports recap without scheduling a separate shoot. The next edition starts with the same format and fresh reporting. The producer decides what goes out.',
+      'One producer can make a news brief, forecast or sports recap without booking a shoot. The producer can switch between a digital presenter and full-screen graphics after recording and keep the same narration.',
     action: 'Discuss your video output',
     prompt: 'What does your team already publish that you’d like to turn into video more often?',
   },

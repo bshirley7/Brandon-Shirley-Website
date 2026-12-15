@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Copy, Mail, Pause, Play, Plus, X } from 'luc
 import { organizations, groups, fields } from './collection';
 import { approach, work, creativeWork } from './work';
 import { findWork, useReduced } from './Scenes';
-import { Kitchen, radarRecords, programs } from './FeatureFrames';
+import { Kitchen, radarRecords } from './FeatureFrames';
+import { studioFormats } from './studio';
 import school from './media/cronkite-maroon-gold.svg';
 
 import timeline from './media/studio-edit.webp';
@@ -85,12 +86,20 @@ export function Work({ showWork }) {
             aria-label={'Explore ' + selected.name}
             onClick={() => showWork(selected.id)}
           >
-            <img
-              src={selected.photo}
-              alt={selected.alt || ''}
-              style={{ objectPosition: selected.position }}
-              loading="lazy"
-            />
+            {selected.id === 'ai' ? (
+              <span className="studio-pair">
+                {studioFormats.map(({ id, photo }) => (
+                  <img key={id} src={photo} alt="" loading="lazy" />
+                ))}
+              </span>
+            ) : (
+              <img
+                src={selected.photo}
+                alt={selected.alt || ''}
+                style={{ objectPosition: selected.position }}
+                loading="lazy"
+              />
+            )}
             <span>
               {selected.name}
               <Plus />
@@ -132,21 +141,23 @@ export function Work({ showWork }) {
   );
 }
 function DemoAI() {
-  const [format, select] = useState('News');
-  const program = programs.find((item) => item.name === format);
+  // The hero opens the selected frame. Directory and direct links start with the presenter.
+  const [format, select] = useState(
+    () => studioFormats.find(({ id }) => id === history.state?.sample) ?? studioFormats[0],
+  );
   return (
     <div className="demobox newsdemo">
-      <img className="evidence" src={program.photo} alt={program.alt} />
-      <div className="takes" role="group" aria-label="Sample show formats">
-        {programs.map(({ name, photo }) => (
-          <button aria-pressed={name === format} key={name} onClick={() => select(name)}>
-            <img src={photo} alt="" />
-            {name}
+      <div className="takes" role="group" aria-label="Choose a presentation format">
+        {studioFormats.map((option) => (
+          <button aria-pressed={option === format} key={option.id} onClick={() => select(option)}>
+            <img src={option.photo} alt="" />
+            {option.name}
           </button>
         ))}
       </div>
+      <img className="evidence" width="1920" height="1080" src={format.photo} alt={format.alt} />
       <p className="program-example" aria-live="polite">
-        {program.story}
+        {format.story}
       </p>
       <details className="studio-edit">
         <summary>
@@ -159,8 +170,7 @@ function DemoAI() {
           alt="AI Studio’s weather production with multiple takes, graphics and an editable video timeline"
         />
         <p className="note">
-          The producer controls the final cut. If a forecast changes, they can replace one anchor take
-          and keep the rest of the show.
+          If a forecast changes, the producer can replace one take and keep the rest of the show.
         </p>
       </details>
     </div>
