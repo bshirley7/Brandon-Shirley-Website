@@ -102,34 +102,56 @@ test('the Albatross35 film is a single streamable MP4 with a web poster', () => 
   assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
 });
 
-test('LaBelle XL receives project credit and Brandon keeps his personal credentials', () => {
+test('Brandon leads the story and LaBelle XL is the route to hire him', () => {
   const read = (file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8');
-  const app = [read('App.jsx'), read('Cases.jsx')].join('\n');
-  assert.match(app, /LaBelle XL’s role/);
-  assert.match(app, /My role at Heraklion/);
-  assert.match(app, /organizations\.Heraklion\.relationship/);
+  const app = read('App.jsx').replace(/\s+/g, ' ');
+  const cases = read('Cases.jsx');
   assert.match(app, /Principal, LaBelle XL/);
   assert.match(app, /Brandon Shirley, Regional Emmy winner/);
   assert.match(app, /Brandon Shirley, Ignite speaker/);
-  assert.match(app, /Hi Brandon,/);
-  assert.match(app, /Project discussion with LaBelle XL/);
-  const stories = [read('work.js'), read('more.js')].join('\n');
-  const roles = [...stories.matchAll(/\bid:\s*'([^']+)'[^}]*?decision:\s*'([^']+)'/g)];
-  assert.equal(roles.length, order.length);
-  for (const [, id, role] of roles) {
-    if (organizationFor(id) === 'Heraklion') {
-      assert.match(role, /partner/i);
-    } else {
-      assert.match(role, /\b(?:we|our|LaBelle XL)\b/i);
-    }
-    if (organizationFor(id) === 'ASU') {
-      assert.match(role, /ASU vendor/);
-      assert.match(role, /technical advisor/);
-    }
-    assert.match(role, /\bI\b/);
+  assert.match(app, /partner in Heraklion, a company LaBelle XL funds and incubates/);
+  assert.match(cases, /Hi Brandon,/);
+  assert.match(cases, /I lead client projects through LaBelle XL/);
+  assert.match(cases, /What I led/);
+  assert.match(cases, /What I supported/);
+  assert.doesNotMatch(cases, /LaBelle XL’s role/);
+  assert.match(cases, /item\.action/);
+  assert.match(cases, /origin\?\.prompt/);
+  assert.match(cases, /encodeURIComponent\(subject\)/);
+  assert.match(cases, /origin\.name/);
+  assert.match(app, /origin=\{findWork\(origin\)\}/);
+});
+
+test('each project names its buyer, individual contribution, outcome and a distinct inquiry', () => {
+  const stories = ['work.js', 'more.js']
+    .map((file) => readFileSync(new URL('../src/concept/' + file, import.meta.url), 'utf8'))
+    .join('\n');
+  for (const field of ['audience', 'decision', 'result', 'action', 'prompt']) {
+    const values = [...stories.matchAll(new RegExp('\\b' + field + ":\\s*'([^']+)'", 'g'))].map(
+      (match) => match[1],
+    );
+    assert.equal(values.length, order.length, field);
+    assert.equal(new Set(values).size, order.length, field);
+    if (field === 'decision')
+      for (const role of values) {
+        assert.match(role, /\bI\b/);
+        assert.doesNotMatch(role, /ASU vendor|technical advisor|LaBelle XL/);
+      }
+    if (field === 'prompt') assert.ok(values.every((q) => q.endsWith('?')));
   }
   assert.match(stories, /supported the Cronkite School’s launch/);
-  assert.match(stories, /continue to help maintain its OTT platform/);
+  assert.match(stories, /continue to help maintain its streaming platform/);
+});
+
+test('the Cronkite School story credits the advisory role and connects all three projects', () => {
+  const app = readFileSync(new URL('../src/concept/App.jsx', import.meta.url), 'utf8');
+  assert.match(app, /id="cronkite-school"/);
+  assert.match(organizations.ASU.contribution, /technical advisor/);
+  assert.match(app, /organizations\.ASU\.contribution/);
+  assert.match(app, /organizations\.ASU\.relationship/);
+  const newsroom = app.split('const newsroom =')[1].split('function Newsroom')[0];
+  for (const id of groups.ASU) assert.ok(newsroom.includes("'" + id + "'"));
+  assert.match(app, /newsroom\.map/);
 });
 
 test('ASU vendor work and the Heraklion venture remain separate', () => {
@@ -170,12 +192,20 @@ test('the masthead and introduction identify Brandon and the firm he leads', () 
   assert.match(app.replace(/\s+/g, ' '), /CEOs, COOs and CTOs/);
   assert.match(app.replace(/\s+/g, ' '), /I lead the team at LaBelle XL/);
   assert.match(app, /Forward Deployed Engineer/);
-  assert.match(app, /Work with LaBelle XL/);
+  assert.match(app, /Work with me through LaBelle XL/);
 });
 
 test('executive questions open distinct, featured software examples', () => {
   const copy = readFileSync(new URL('../src/concept/work.js', import.meta.url), 'utf8');
-  const links = [...copy.matchAll(/\bproject:\s*'([^']+)'/g)].map((match) => match[1]);
+  const cases = readFileSync(new URL('../src/concept/Cases.jsx', import.meta.url), 'utf8');
+  assert.match(cases, /approach\.map/);
+  assert.match(cases, /showWork\(project\)/);
+  const [questions, creative] = copy.split('export const creativeWork');
+  const examples = [...creative.matchAll(/\bproject:\s*'([^']+)'/g)].map((match) => match[1]);
+  assert.equal(examples.length, 3);
+  assert.ok(examples.every((id) => order.includes(id)));
+  assert.match(cases, /open\(item\.project\)/);
+  const links = [...questions.matchAll(/\bproject:\s*'([^']+)'/g)].map((match) => match[1]);
   assert.equal(new Set(links).size, 3);
   for (const id of links) assert.ok(groups.Featured.includes(id));
 });

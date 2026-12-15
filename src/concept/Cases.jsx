@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Check, ChevronLeft, ChevronRight, Copy, Mail, Pause, Play, Plus, X } from 'lucide-react';
 import { organizations, groups, fields } from './collection';
-import { work, creativeWork } from './work';
+import { approach, work, creativeWork } from './work';
 import { findWork, useReduced } from './Scenes';
 import { Kitchen, filings } from './FeatureFrames';
 import school from './media/cronkite-maroon-gold.svg';
@@ -25,7 +25,7 @@ function Credit({ project }) {
           alt="Arizona State University, Walter Cronkite School of Journalism and Mass Communication"
         />
       ) : (
-        <span className="credit">{project.organization || 'LaBelle XL'}</span>
+        <span className="credit">{project.organization || project.audience}</span>
       )}
     </>
   );
@@ -39,8 +39,19 @@ export function Work({ showWork }) {
   return (
     <section className="work frame" id="work">
       <div className="section-title">
-        <h2>Selected work</h2>
+        <h2>Explore the work</h2>
         <span>{current.length} projects</span>
+      </div>
+      <div className="buyer-questions">
+        {approach.map(({ question, example, project }) => (
+          <button key={project} onClick={() => showWork(project)}>
+            <strong>{question}</strong>
+            <span>{example}</span>
+            <span className="project-link">
+              {findWork(project).name} <Plus size={15} />
+            </span>
+          </button>
+        ))}
       </div>
       <div className="filters" role="group" aria-label="Filter the work">
         {categories.map((k) => (
@@ -58,7 +69,13 @@ export function Work({ showWork }) {
       </div>
       {organization && (
         <p className="organization">
-          {organization.relationship} {organization.contribution}
+          {filter === 'ASU' ? (
+            <a className="under" href="#cronkite-school">
+              How these projects serve one newsroom
+            </a>
+          ) : (
+            organization.contribution
+          )}
         </p>
       )}
       <div className="work-browser">
@@ -131,7 +148,9 @@ function DemoAI() {
       </div>
       <div className="demo-buttons">
         <span aria-live="polite">
-          {changed ? 'Only the anchor line changed.' : 'Correction requested. The minimum age is four.'}
+          {changed
+            ? 'The opening and closing stayed intact.'
+            : 'The producer confirmed that four-year-olds can attend.'}
         </span>
         <button
           className="small-btn"
@@ -143,7 +162,7 @@ function DemoAI() {
           {changed ? 'Restore line' : 'Correct anchor line'}
         </button>
       </div>
-      <p className="note">Illustrative edit with sample captions. No video is generated here.</p>
+      <p className="note">Try the correction with sample captions. This demo doesn’t generate video.</p>
     </div>
   );
 }
@@ -152,7 +171,7 @@ function Radar() {
   return (
     <div className="demobox file-demo">
       <div className="file-top">
-        <b>One potential opening</b>
+        <b>Possible clinic opening</b>
         <span>3 records</span>
       </div>
       <div className="file-grid">
@@ -164,12 +183,12 @@ function Radar() {
           ))}
         </div>
         <div aria-live="polite">
-          <small>Review note</small>
+          <small>What to verify</small>
           <h4>{filings[index][1]}</h4>
           <p>{filings[index][2]}</p>
         </div>
       </div>
-      <p className="note">Illustrative evidence file. Select a record to inspect what it establishes.</p>
+      <p className="note">Choose a sample record to see what a sales rep still needs to confirm.</p>
     </div>
   );
 }
@@ -204,7 +223,7 @@ function MapDemo() {
           {turn ? 'Pause' : 'Rotate'}
         </button>
       </div>
-      <p className="note">Illustrative globe. Drag to rotate. The markers and routes use sample data.</p>
+      <p className="note">Drag to rotate the globe. Routes and markers use sample data.</p>
     </div>
   );
 }
@@ -248,9 +267,7 @@ function ProjectDemo({ item }) {
             src={item.reel}
             aria-label="Albatross35 concept film"
           />
-          <p className="note">
-            Albatross35 concept visualization. The film illustrates a proposed design.
-          </p>
+          <p className="note">Albatross35 concept film. This is a rendering of the proposed aircraft.</p>
         </>
       );
     case 'ai':
@@ -259,9 +276,7 @@ function ProjectDemo({ item }) {
       return (
         <div className="demobox finishes">
           <Kitchen />
-          <p className="note">
-            Drag to compare green and walnut finishes. These illustrative renders show the same room.
-          </p>
+          <p className="note">Drag to compare green and walnut cabinets in the same kitchen.</p>
         </div>
       );
     case 'labyrinth':
@@ -286,15 +301,13 @@ function ProjectDemo({ item }) {
   }
 }
 function Project({ item, open }) {
-  const org = item.organization,
-    partner = org === 'Heraklion',
-    school = org === 'ASU';
   const index = work.indexOf(item),
     next = work[(index + 1) % work.length];
   return (
     <div className="project-inner">
       <div className="project-meta">
         <Credit project={item} />
+        {item.organization && <span>{item.audience}</span>}
         <span>{item.status}</span>
       </div>
       <h2 id="detail-title">{item.name}</h2>
@@ -302,18 +315,15 @@ function Project({ item, open }) {
       <ProjectDemo item={item} />
       <div className="case-lines">
         <section>
-          <h3>The challenge</h3>
+          <h3>The problem</h3>
           <p>{item.overview}</p>
         </section>
         <section>
-          <h3>{partner ? 'My role at Heraklion' : 'LaBelle XL’s role'}</h3>
-          <div>
-            {partner && <p>{organizations.Heraklion.relationship}</p>}
-            <p>{item.decision}</p>
-          </div>
+          <h3>{item.id === 'cronkite' ? 'What I supported' : 'What I led'}</h3>
+          <p>{item.decision}</p>
         </section>
         <section>
-          <h3>{item.status === 'Product concept' ? 'The demonstration' : 'What changes'}</h3>
+          <h3>{item.status === 'Product concept' ? 'What the demo shows' : 'In practice'}</h3>
           <p>{item.result}</p>
         </section>
       </div>
@@ -324,7 +334,7 @@ function Project({ item, open }) {
       ))}
       <div className="case-footer">
         <button className="black-btn" onClick={() => open('contact')}>
-          Discuss a similar project
+          {item.action}
         </button>
         <button className="quiet" onClick={() => open(next.id)}>
           Next · {next.name}
@@ -342,6 +352,12 @@ function Creative({ index, open }) {
       <h2 id="detail-title">{item.name}</h2>
       <p className="standfirst">{item.caption}</p>
       <img className="evidence" src={item.photo} alt={item.alt} />
+      <div className="creative-lesson">
+        <p>{item.lesson}</p>
+        <button className="project-link" onClick={() => open(item.project)}>
+          See {findWork(item.project).name} <Plus size={16} />
+        </button>
+      </div>
       <div className="case-footer">
         <button className="quiet" onClick={() => open('creative-' + ((index + 2) % 3))}>
           <ChevronLeft size={18} /> Previous
@@ -353,25 +369,38 @@ function Creative({ index, open }) {
     </div>
   );
 }
-export function Contact({ draft, setDraft }) {
+export function Contact({ origin, draft, setDraft }) {
   const [copy, set] = useState('');
-  const message =
-    'Hi Brandon,\n\n' +
-    (draft.trim() || 'I’d like to discuss a business challenge with your team at LaBelle XL.') +
-    '\n\nCould we schedule a conversation?\n';
+  const subject = origin
+    ? 'A project like ' + origin.name + ' · LaBelle XL'
+    : 'Project inquiry for Brandon Shirley · LaBelle XL';
+  const message = [
+    'Hi Brandon,',
+    origin && 'I saw your work on ' + origin.name + '.',
+    draft.trim() || 'I’d like to talk about a project with you.',
+    'Could we schedule a conversation?',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
   const url =
     'mailto:' +
     inbox +
     '?subject=' +
-    encodeURIComponent('Project discussion with LaBelle XL') +
+    encodeURIComponent(subject) +
     '&body=' +
     encodeURIComponent(message);
   return (
     <div className="project-inner contact">
-      <small className="credit">Brandon Shirley · LaBelle XL</small>
-      <h2 id="detail-title">Discuss a project</h2>
-      <p className="standfirst">What decision or process is getting in your way?</p>
-      <label htmlFor="challenge">Your challenge</label>
+      <small className="credit">Brandon Shirley · Principal, LaBelle XL</small>
+      <h2 id="detail-title">Work with me</h2>
+      <p className="standfirst">
+        {origin
+          ? 'I’ll use ' + origin.name + ' as a starting point. Tell me what’s different for your team.'
+          : 'I lead client projects through LaBelle XL. Start with the part of the job that’s harder than it should be.'}
+      </p>
+      <label htmlFor="challenge">
+        {origin?.prompt || 'What would you like to change, and who would benefit?'}
+      </label>
       <textarea
         id="challenge"
         value={draft}
@@ -418,7 +447,7 @@ export function Contact({ draft, setDraft }) {
     </div>
   );
 }
-export function Modal({ id, close, open, draft, setDraft }) {
+export function Modal({ origin, id, close, open, draft, setDraft }) {
   const dialog = useRef(null),
     dismiss = useRef(null);
   useEffect(() => {
@@ -456,7 +485,7 @@ export function Modal({ id, close, open, draft, setDraft }) {
           </button>
         </div>
         {id === 'contact' ? (
-          <Contact draft={draft} setDraft={setDraft} />
+          <Contact origin={origin} draft={draft} setDraft={setDraft} />
         ) : id.startsWith('creative-') ? (
           <Creative index={Number(id.slice(-1))} open={open} />
         ) : (

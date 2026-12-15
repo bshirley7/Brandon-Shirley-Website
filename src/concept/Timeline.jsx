@@ -52,7 +52,7 @@ export function Timeline({ engaged, showWork }) {
             <div className="story-scene" key={stage}>
               {index === 0 ? (
                 <div className="question">
-                  A new practice<span>or a new address?</span>
+                  A new clinic<span>or just a move?</span>
                 </div>
               ) : (
                 <>
@@ -66,15 +66,15 @@ export function Timeline({ engaged, showWork }) {
                     ))}
                   {index > 1 && (
                     <div className="packet">
-                      <span>Illustrative research file</span>
-                      <strong>{index === 4 ? 'Weekly review' : 'Potential opening'}</strong>
+                      <span>Sample research file</span>
+                      <strong>{index === 4 ? 'Sales brief' : 'Potential opening'}</strong>
                       {index === 3 ? (
                         <>
                           <p>
                             Practice address <b>Matched</b>
                           </p>
                           <p>
-                            Filing contact <b>Verify role</b>
+                            Named contact <b>Verify role</b>
                           </p>
                         </>
                       ) : (
@@ -111,7 +111,7 @@ export function Timeline({ engaged, showWork }) {
           <time>
             {stamp(t)} <span>/ {stamp(total)}</span>
           </time>
-          <span>Scrub the timeline</span>
+          <span>Play or choose a step</span>
         </div>
         <div className="tracks" style={{ '--time': (t / total) * 100 + '%' }}>
           <div className="ruler">
@@ -125,7 +125,7 @@ export function Timeline({ engaged, showWork }) {
             max={total}
             value={t}
             step=".05"
-            aria-label="Scrub the project timeline"
+            aria-label="Move through the five stages of Cardiology Radar"
             aria-valuetext={stage + ' at ' + Math.round(t) + ' seconds'}
             onChange={(e) => seek(+e.target.value)}
           />

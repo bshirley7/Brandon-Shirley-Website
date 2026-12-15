@@ -3,7 +3,7 @@ import phoenix from './media/phoenix.webp';
 import earth from './media/labyrinthos-earth.webp';
 import port from './media/labyrinthos-port.webp';
 import medical from './media/medical.webp';
-import { cronkiteSchoolName, order, organizations, organizationFor } from './collection.js';
+import { order, organizations, organizationFor } from './collection.js';
 import streaming from './media/library.webp';
 import player from './media/player.webp';
 
@@ -11,82 +11,95 @@ const original = [
   {
     id: 'cronkite',
     name: 'Cronkite+',
-    status: 'Live platform',
-    title: 'Streaming student journalism on the web, mobile devices and connected TVs',
-    callout: ['One newsroom', 'Many screens'],
-    teaser: 'We helped launch Cronkite+ and keep it streaming on web, mobile and TV.',
+    status: 'Live service',
+    audience: 'Newsroom leaders',
+    title: 'Give student reporting an audience beyond the evening broadcast.',
+    callout: ['After airtime', 'Watch on demand'],
+    teaser: 'Viewers can catch student reporting after airtime on phones, TVs and the web.',
     icon: 'broadcast',
     photo: phoenix,
+    alt: 'Phoenix at sunset, home of the Cronkite School',
     position: '50% 60%',
-    role: 'OTT launch and ongoing platform support',
+    role: 'Streaming launch and operations',
     overview:
-      'Cronkite+ streams student reporting from Arizona State University’s ' +
-      cronkiteSchoolName +
-      '. Viewers can watch news, sports and investigations on the web, mobile devices and connected TVs.',
+      'Students can spend months on an investigation. If the only chance to see it is the evening newscast, people who work that shift miss the story entirely.',
     decision:
-      'As an ASU vendor, we supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its OTT platform. I serve as a technical advisor to the school, helping producers publish and distribute programming through Lightcast.',
+      'I supported the Cronkite School’s launch of Cronkite+ and continue to help maintain its streaming platform. I help producers prepare video, check captions, schedule releases and resolve playback issues.',
     result:
-      'Producers have a repeatable process for preparing video, checking captions, scheduling releases and troubleshooting playback across devices.',
-    links: [['Visit Cronkite+', 'https://cronkiteplus.com/']],
+      'Viewers can watch student investigations, sports and local news on demand across the web, mobile devices and connected TVs.',
+    action: 'Discuss your streaming service',
+    prompt: 'Where does your team run into trouble getting programming to viewers?',
+    links: [['Watch Cronkite+', 'https://cronkiteplus.com/']],
   },
   {
     id: 'labyrinth',
     name: 'LabyrinthOS',
     status: 'In development',
-    title: 'Mapping weather alerts alongside vessel traffic and critical infrastructure',
-    callout: ['Ships + storms', 'One live map'],
-    teaser: 'Port operators can see which ships and facilities fall inside a weather warning.',
+    audience: 'Port operators',
+    title: 'See which vessels and terminals a weather warning could affect.',
+    callout: ['Storm path', 'Ships and ports'],
+    teaser: 'Port operators can check which ships and terminals lie in a storm’s path.',
     icon: 'globe-hemisphere-west',
     photo: earth,
     detail: port,
     position: '50% 46%',
     role: 'Data engineering and product architecture',
     overview:
-      'Heraklion’s LabyrinthOS helps operations teams see how events overlap. A port operator, for example, can compare a weather warning with vessel activity and nearby infrastructure in the same view.',
+      'A weather warning covers an area. A ship reports a position at a particular time. A port operator has to work out whether the two overlap and whether the position is still current.',
     decision:
-      'As a partner, I’m building the data layer that connects observations by location and time. Each record retains its source and timestamp so analysts can check how current the information is.',
+      'I’m building the part of LabyrinthOS that connects reports by place and time. Each observation keeps its source and timestamp so an analyst can check it against the original report.',
     result:
-      'Analysts can inspect several feeds together and trace an observation back to its source before deciding how to respond.',
+      'The prototype brings weather, vessel traffic and facilities into one view. An operator can decide which terminal to call first and which vessel positions need an update.',
+    action: 'Discuss your operations map',
+    prompt: 'Which reports does your team have to piece together before it can act?',
   },
   {
     id: 'radar',
     name: 'Cardiology Radar',
-    category: 'Healthcare software',
-    status: 'Internal product',
-    title: 'Weekly Salesforce leads on new and expanding cardiology practices',
-    callout: ['Public filings', 'to sales leads'],
-    teaser: 'Sales teams can trace each potential clinic opening back to the original filing.',
+    category: 'Healthcare sales',
+    status: 'In use internally',
+    audience: 'Healthcare sales teams',
+    title: 'Find cardiology practices that may be opening or expanding.',
+    callout: ['Weekly leads', 'Linked evidence'],
+    teaser: 'Sales teams get one research file per practice, with links to the original filings.',
     icon: 'file-magnifying-glass',
     photo: medical,
     position: '50% 42%',
-    role: 'Data pipelines and Salesforce integration',
+    role: 'Sales research and data engineering',
     overview:
-      'Cardiology Radar helps healthcare sales teams spot potential practice openings in public filings. Researchers need to know whether a filing represents a proposal, an operating facility or an administrative change.',
+      'A new filing can signal a clinic opening, a move or a change in paperwork. Calling every name on every form sends sales reps after duplicate leads and people who have no say in purchasing.',
     decision:
-      'We built a system that groups public filings by business and preserves the source links. I designed the checks that distinguish filing representatives from potential buyers and flag uncertain matches for review.',
+      'I led development of a weekly research brief that groups filings by practice and links each one to its source. I designed checks that flag registered agents and send uncertain matches to a researcher before sales follows up.',
     result:
-      'Each week the team gets a set of research packets and Salesforce-ready files. A reviewer checks the evidence and decides which leads to pursue.',
+      'Each week, the team gets a research packet for each prospect and a file ready for Salesforce. A rep can see why the practice made the list and what still needs confirmation.',
+    action: 'Discuss your sales research',
+    prompt:
+      'What tells your sales team a prospect is worth a call, and where do they look for that evidence?',
   },
   {
     id: 'tempest',
     name: 'Tempest',
     category: 'Interactive video',
     status: 'Hackathon prototype',
-    title: 'Interactive polls for on-demand video, built in 30 days for a hackathon',
-    callout: ['In-video polls', 'timed to scenes'],
-    teaser: 'Viewers vote as a scene plays in this prototype built in 30 days for a hackathon.',
+    audience: 'Video publishers',
+    title: 'Let on-demand viewers vote at the same moment in a story, even days apart.',
+    callout: ['In-video polls', 'Right on cue'],
+    teaser: 'Video producers can ask a question at the exact moment a viewer reaches a scene.',
     icon: 'monitor-play',
     photo: streaming,
     detail: player,
     position: '50% 52%',
-    role: 'Full-stack product development',
+    role: 'Interactive video development',
     overview:
-      'Tempest brings live-style audience participation to on-demand video. A producer can place a poll or quiz at a specific moment and every viewer sees it at that point in playback.',
+      'A live host can ask a question while everyone is watching. On demand, one viewer might be halfway through the program before the next viewer presses play.',
     decision:
-      'We worked with designer Nicholas Alexander on the in-player experience for a 30-day hackathon. I connected playback markers in Video.js to real-time audience responses in Convex.',
+      'Designer Nicholas Alexander and I built Tempest in 30 days for a hackathon. I tied each poll to a playback cue and collected responses inside the video player.',
     result:
-      'The working prototype lets viewers answer a question without leaving the video, even when everyone starts watching at a different time.',
-    links: [['Watch the demo', 'https://www.youtube.com/watch?v=DU5wovu2nJM']],
+      'In the working demo, a viewer can answer a question without leaving the show. The next viewer gets that same question at the same point in the story.',
+    action: 'Discuss interactive video',
+    prompt:
+      'Where in your video would you like viewers to take part, and what would you ask them to do?',
+    links: [['Watch the hackathon demo', 'https://www.youtube.com/watch?v=DU5wovu2nJM']],
   },
 ];
 const records = [...original, ...more];
@@ -99,47 +112,55 @@ export const work = order.map((id) => {
     credit: organizations[organization]?.label ?? project.category,
   };
 });
+
+// Each starting question points to a case a buyer can inspect.
 export const approach = [
   {
-    question: 'Will customers use it?',
-    example:
-      'A homebuilder can test a new sales experience before investing in a full rollout. Our HOM prototype lets buyers compare cabinets, counters and paint in the same virtual room.',
+    question: 'What’s holding up the sale?',
+    example: 'Let buyers try a finish in their own kitchen while the house is still on paper.',
     project: 'hom',
   },
   {
-    question: 'Where do we lose time?',
-    example:
-      'A single clinic can appear in multiple public filings. Cardiology Radar groups those records into one lead for review and links the evidence to a Salesforce-ready file.',
+    question: 'Why do we do this twice?',
+    example: 'Follow three public records as they become one sales lead.',
     project: 'radar',
   },
   {
-    question: 'Can we trust the AI?',
-    example:
-      'Before investing in model training, a team needs to agree on what a good answer looks like. At Heraklion, I designed a way for reviewers to score AI recommendations against business rules.',
+    question: 'When can we trust AI?',
+    example: 'See how managers test a recommendation against their own rules.',
     project: 'dsi',
   },
 ];
 
-// These are original portfolio stills, separate from the software directory.
 export const creativeWork = [
   {
     name: 'HUVI',
     photo: '/images/huvi/hero.jpg',
     alt: 'Product rendering of the HUVI robotic vacuum',
     caption:
-      'I led creative direction for the HUVI robotic vacuum launch, from brand strategy through post-production.',
+      'I led the launch campaign for HUVI’s robotic vacuum, from brand strategy through post-production. The creative challenge was to show what owning it would feel like in an ordinary home.',
+    lesson:
+      'I still start a product demo with the moment the customer gets something done. For a homebuyer using HOM, that’s seeing the whole kitchen change when they choose a cabinet finish.',
+    project: 'hom',
   },
   {
     name: 'Triton Digital',
     photo: '/images/triton/_0023_TRITON-KEYART.png',
-    alt: 'Triton Digital artwork with a pattern of white headphones on yellow',
+    alt: 'White headphones on yellow in Triton Digital’s office graphics',
     caption:
-      'I designed a bilingual culture presentation and graphics for Triton Digital’s Montréal office.',
+      'I designed a bilingual presentation and office graphics for Triton Digital’s Montréal team. The same story had to make sense in two languages, on a slide and across a room.',
+    lesson:
+      'That question of what stays consistent across formats came back in Newsletter Studio. An editor can review the same story in an email and on the web before it goes out.',
+    project: 'newsletter',
   },
   {
     name: 'Scripps Howard Awards',
     photo: '/images/scripps-howard/gallery-01.jpg',
     alt: 'The virtual stage for the Scripps Howard Awards',
-    caption: 'I led creative direction for the virtual production of the 68th Scripps Howard Awards.',
+    caption:
+      'I led creative direction for the 68th Scripps Howard Awards. With eight weeks to move the show to a remote production, I worked with WXYZ engineers to set up interviews with more than 50 judges.',
+    lesson:
+      'The director needs to know what’s ready before a shot goes live. In Mosaic, I designed the handoff from the artist building the scene to the operator who puts it on air.',
+    project: 'mosaic',
   },
 ];

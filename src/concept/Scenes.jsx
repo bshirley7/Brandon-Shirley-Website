@@ -76,7 +76,7 @@ function Chapter({ project, phase, reduced, engaged, showWork, onEnter, first })
         {first && (
           <a className="explore-next" href="#chapter-ai">
             <ArrowDown size={17} />
-            Scroll to explore
+            Next up · AI Studio
           </a>
         )}
       </div>

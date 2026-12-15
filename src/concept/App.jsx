@@ -5,7 +5,7 @@ import { Work, Modal, inbox } from './Cases';
 import { Timeline } from './Timeline';
 import { perspectives } from './focus';
 import { creativeWork, work } from './work';
-import { cronkiteSchoolName } from './collection';
+import { cronkiteSchoolName, organizations } from './collection';
 import photo from './media/portrait.webp';
 import schoolLogo from './media/cronkite-maroon-gold.svg';
 
@@ -63,7 +63,7 @@ function Header({ contact }) {
             }}
             className="talk"
           >
-            <span>Discuss a project</span>
+            <span>Work with me</span>
             <span>Contact</span>
           </button>
           <button
@@ -95,23 +95,29 @@ function Background({ showWork }) {
           />
         </div>
         <div className="bio">
-          <p className="eyebrow">Principal, LaBelle XL · Forward Deployed Engineer</p>
+          <p className="eyebrow">Emmy winner · Forward Deployed Engineer</p>
           <h2>
             Creative director
             <br />
             <span>turned engineer.</span>
           </h2>
           <p>
-            I’m Brandon Shirley, an Emmy-winning creative director and serial entrepreneur. I lead the
-            team at LaBelle XL. We help CEOs, COOs and CTOs decide where software or AI can save time,
-            cut costs or open a new market. I work alongside the people doing the job to build and test
-            the product, then put it into daily use.
+            Show me the spreadsheet your team keeps open next to the software you bought. I want to know
+            what they can do there that the software missed.
           </p>
           <p>
-            I’m also a partner in Heraklion, a venture LaBelle XL funds and incubates. That means I face
-            the same decision as my clients. What does the prototype need to prove before we invest more?
+            I’m Brandon Shirley. I lead the team at LaBelle XL. CEOs, COOs and CTOs bring me in to test a
+            new product, automate a manual process or decide where AI earns its keep. I work beside the
+            people who’ll use the software, from the first prototype through launch.
+          </p>
+          <p>
+            I’m a partner in Heraklion, a company LaBelle XL funds and incubates. Before we fund the next
+            stage of a product, I want to see a customer use it to solve a problem they have today.
           </p>
           <div className="bio-links">
+            <button className="under" onClick={() => showWork('contact')}>
+              Bring me a problem
+            </button>
             <a
               className="under"
               href={emmy}
@@ -120,15 +126,6 @@ function Background({ showWork }) {
               rel="noreferrer"
             >
               2019 Regional Emmy
-            </a>
-            <a
-              className="under"
-              href={accelerator}
-              aria-label="Brandon Shirley, Ignite speaker"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ignite speaker · ASU 2027
             </a>
             <a
               className="under"
@@ -143,7 +140,7 @@ function Background({ showWork }) {
       </div>
       <div className="frame experience">
         <div>
-          <h3>What I bring from each industry</h3>
+          <h3>What I bring to your business</h3>
           <div className="lenses" role="group" aria-label="Explore Brandon’s experience">
             {perspectives.map(([label], i) => (
               <button key={label} aria-pressed={i === field} onClick={() => pick(i)}>
@@ -157,7 +154,7 @@ function Background({ showWork }) {
             <h4>{question}</h4>
             <p>{insight}</p>
             <button className="project-link" onClick={() => showWork(id)}>
-              Related work · {findWork(id).name}
+              See the idea in {findWork(id).name}
               <Plus size={16} />
             </button>
           </div>
@@ -171,26 +168,23 @@ function CreativeSection({ showWork }) {
     <section className="roots frame" id="creative">
       <div className="origin">
         <div>
-          <p className="eyebrow">Creative leadership</p>
+          <p className="eyebrow">Creative direction</p>
           <h2>
-            Before the code,
+            I still start
             <br />
-            <span>the storyboard.</span>
+            <span>with a storyboard.</span>
           </h2>
         </div>
         <div>
           <p>
-            I came to engineering through marketing, computer animation and television. I led 360°
-            campaigns from pre-production through launch. For Verizon’s launch of the Samsung Galaxy 2, I
-            worked as production manager with a multinational team of 3D artists.
+            My first career was in marketing, computer animation and television. I led 360° campaigns
+            from pre-production through final delivery. For Verizon’s launch of the Samsung Galaxy 2, I
+            was the production manager for a multinational team of 3D artists.
           </p>
           <p>
-            For the Scripps Howard Awards, I had eight weeks to adapt the show for remote production. I
-            worked with WXYZ engineers to set up interviews with more than 50 judges.
-          </p>
-          <p>
-            That’s still how I approach an unfamiliar problem. A storyboard let us test an idea before a
-            shoot. A working prototype lets your team test it before a rollout.
+            A storyboard gives a client a chance to change an expensive shot while it’s still a sketch.
+            Today I put a working prototype in a customer’s hands while there’s still time to change the
+            product.
           </p>
         </div>
       </div>
@@ -207,16 +201,69 @@ function CreativeSection({ showWork }) {
           </button>
         ))}
       </div>
-      <div className="event">
-        <img src={schoolLogo} alt={'ASU · ' + cronkiteSchoolName} loading="lazy" />
+    </section>
+  );
+}
+
+const newsroom = [
+  [
+    'ai',
+    'Minutes before air',
+    'A source calls with a correction. The producer can replace one take and keep the rest of the show.',
+  ],
+  [
+    'cronkite',
+    'When the broadcast ends',
+    'A viewer who missed the newscast can watch the full investigation on a phone or TV.',
+  ],
+  [
+    'newsletter',
+    'Before the morning send',
+    'An editor fixes a name once and checks both the email and the web edition.',
+  ],
+];
+function Newsroom({ showWork }) {
+  return (
+    <section className="newsroom" id="cronkite-school" aria-labelledby="school-title">
+      <div className="frame newsroom-layout">
         <div>
-          <h3>National Journalism + AI Accelerator</h3>
+          <img
+            src={schoolLogo}
+            alt={'Arizona State University · ' + cronkiteSchoolName}
+            loading="lazy"
+          />
+          <h2 id="school-title">
+            One newsroom.
+            <br />
+            <span>Three deadlines.</span>
+          </h2>
           <p>
-            LaBelle XL is a vendor for Arizona State University. I serve as a technical advisor to the{' '}
-            {cronkiteSchoolName}.
+            {organizations.ASU.contribution} I support the school’s streaming service and lead work on
+            tools that let producers and editors make late changes without starting over.
           </p>
-          <a href={accelerator} target="_blank" rel="noreferrer" className="under">
-            Ignite speaker · January 2027
+          <p className="newsroom-credit">{organizations.ASU.relationship}</p>
+        </div>
+        <div className="newsroom-cases">
+          {newsroom.map(([id, when, benefit]) => {
+            const item = findWork(id);
+            return (
+              <button key={id} onClick={() => showWork(id)}>
+                <span className="eyebrow">
+                  {item.name} · {item.status}
+                </span>
+                <strong>{when}</strong>
+                <span>{benefit}</span>
+                <Plus size={19} aria-hidden="true" />
+              </button>
+            );
+          })}
+          <a
+            href={accelerator}
+            aria-label="Brandon Shirley, Ignite speaker at the National Journalism + AI Accelerator in January 2027"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ignite speaker · National Journalism + AI Accelerator · January 2027
           </a>
         </div>
       </div>
@@ -231,10 +278,16 @@ function activeID() {
 }
 export function App() {
   const [active, setActive] = useState(activeID);
-  const [draft, setDraft] = useState('');
+  const [origin, setOrigin] = useState(() => history.state?.contactOrigin);
+  const [drafts, setDrafts] = useState({});
+  const draftKey = origin || 'general';
+  const setDraft = (text) => setDrafts((previous) => ({ ...previous, [draftKey]: text }));
   const [hidden, setHidden] = useState(document.hidden);
   useEffect(() => {
-    const sync = () => setActive(activeID());
+    const sync = () => {
+      setActive(activeID());
+      setOrigin(history.state?.contactOrigin);
+    };
     const change = () => setHidden(document.hidden);
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
@@ -247,8 +300,10 @@ export function App() {
     };
   }, []);
   function open(id) {
-    if (active) history.replaceState(history.state, '', '#' + id);
-    else history.pushState({ focusDetail: true }, '', '#' + id);
+    const contactOrigin = id === 'contact' ? work.find((p) => p.id === active)?.id : undefined;
+    if (active) history.replaceState({ ...history.state, contactOrigin }, '', '#' + id);
+    else history.pushState({ focusDetail: true, contactOrigin }, '', '#' + id);
+    setOrigin(contactOrigin);
     setActive(id);
   }
   function close() {
@@ -269,25 +324,39 @@ export function App() {
         <Hero engaged={!!active || hidden} showWork={open} />
         <Background showWork={open} />
         <Timeline engaged={!!active || hidden} showWork={open} />
+        <Newsroom showWork={open} />
         <Work showWork={open} />
         <CreativeSection showWork={open} />
       </main>
       <footer>
         <div className="frame">
           <h2>
-            What’s worth <span>building?</span>
+            What’s slowing <span>your team down?</span>
           </h2>
+          <p className="footer-invite">
+            Tell me where work piles up, which product idea you’re weighing or why your AI pilot stalled.
+            I’ll help you decide what to test first.
+          </p>
           <button onClick={contact} className="white-btn">
-            Work with LaBelle XL
+            Work with me through LaBelle XL
           </button>
           <div className="foot">
-            <span>Brandon Shirley · Principal, LaBelle XL</span>
+            <span>Brandon Shirley</span>
             <a href={'mailto:' + inbox}>{inbox}</a>
             <a href="#top">Back to top</a>
           </div>
         </div>
       </footer>
-      {active && <Modal id={active} open={open} close={close} draft={draft} setDraft={setDraft} />}
+      {active && (
+        <Modal
+          origin={findWork(origin)}
+          id={active}
+          open={open}
+          close={close}
+          draft={drafts[draftKey] || ''}
+          setDraft={setDraft}
+        />
+      )}
     </>
   );
 }

@@ -26,14 +26,15 @@ export const organizations = {
     label: 'ASU · Cronkite School',
     projects: ['cronkite', 'ai', 'newsletter'],
     relationship: 'LaBelle XL is a technology vendor for Arizona State University.',
-    contribution: 'I serve as a technical advisor to ASU’s ' + cronkiteSchoolName + '.',
+    contribution:
+      'I serve as a technical advisor to Arizona State University’s ' + cronkiteSchoolName + '.',
   },
   Heraklion: {
     label: 'Heraklion',
     projects: ['kestrel', 'dsi', 'ariadne', 'labyrinth'],
     relationship: 'LaBelle XL funds and incubates Heraklion.',
     contribution:
-      'As a partner, I work on Kestrel’s 3D modeling tools, Ariadne’s timeline editor, the review process for Decision Super Intelligence and the data layer behind LabyrinthOS.',
+      'As a partner, I build tools for design and investigation with Kestrel and Ariadne. My work on Decision Super Intelligence and LabyrinthOS helps teams check the evidence behind a decision.',
   },
 };
 

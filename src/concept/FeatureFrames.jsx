@@ -75,17 +75,17 @@ export const filings = [
   [
     'Business registration',
     'New entity',
-    'A name on a filing may belong to a registered agent. Confirm who operates the practice before making contact.',
+    'The practice registered a business. Check whether the person on the form runs the clinic or handles its paperwork.',
   ],
   [
     'Building permit',
     'Site work',
-    'The project address matches the practice address. A permit shows proposed work. The opening date still needs verification.',
+    'The address matches. A permit tells you about planned work at the site. Check separately when the clinic expects to open.',
   ],
   [
     'Facility listing',
     'Address match',
-    'Check the practice name and suite against the filing. A reviewer decides whether this is a new location or an update.',
+    'The listing puts a cardiology office at this address. Compare the suite number and previous listings to see if the practice moved.',
   ],
 ];
 
@@ -300,7 +300,7 @@ function Atlas({ project, showWork, moving, pause }) {
               </button>
             ))}
           </div>
-          <p>Sample data · Drag to rotate</p>
+          <p>Drag to rotate · Sample data</p>
         </div>
       </div>
     </article>
@@ -316,7 +316,7 @@ const documentData = [
     value: 'Medical practice',
     proof: 'New entity',
     summary:
-      'A new business filing identifies a practice. A registered agent may be listed as the contact.',
+      'The registration names a practice. Is the person listed a buyer or the agent who filed the paperwork?',
   },
   {
     icon: FileCheck2,
@@ -325,7 +325,8 @@ const documentData = [
     attribute: 'Scope of work',
     value: 'Clinic interior',
     proof: 'Proposed work',
-    summary: 'The proposed work is at the same address. A permit alone can’t establish an opening date.',
+    summary:
+      'The permit shows plans for a clinic at the same address. When does the practice expect to open?',
   },
   {
     icon: MapPin,
@@ -335,7 +336,7 @@ const documentData = [
     value: 'Cardiology office',
     proof: 'Address match',
     summary:
-      'The facility listing ties the practice to the address. The team can now check whether it’s a new office.',
+      'The listing confirms a cardiology office at this address. A rep still needs to check whether the practice is moving or expanding.',
   },
 ];
 function Research({ project, showWork, pause }) {
@@ -378,7 +379,7 @@ function Research({ project, showWork, pause }) {
               <span>Cardiology Radar</span>
             </div>
             <div className="folder-id">
-              1 lead for review
+              Review pending
               <i />
             </div>
           </div>
