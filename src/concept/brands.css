@@ -1,0 +1,211 @@
+/* Keep the product marks at a consistent optical size in the different layouts. */
+.brand-mark {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--mark-size, 2rem);
+  object-fit: contain;
+  object-position: left center;
+  flex: none;
+}
+.brand-mark.brand-kestrel,
+.brand-mark.brand-ariadne,
+.brand-mark.brand-heraklion {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: calc(var(--mark-size, 2rem) * 0.64);
+  color: #13161b;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  line-height: 1;
+  gap: 0.45em;
+}
+.brand-kestrel svg {
+  width: 1.5em;
+  height: 1.5em;
+  color: #f2a33a;
+}
+.brand-mark.brand-ariadne {
+  font-family: Oswald, 'Arial Narrow', Inter, sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--mark-size, 2rem) * 0.76);
+  letter-spacing: 0.18em;
+}
+.brand-mark.brand-heraklion {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.47em;
+  height: auto;
+}
+.brand-hom {
+  color: #22251f;
+  height: calc(var(--mark-size, 2rem) * 1.08);
+}
+.brand-hom.inverse {
+  color: #fff;
+  filter: drop-shadow(0 1px 5px #0005);
+}
+.brand-hom.inverse > path {
+  stroke: #c7d9ba;
+}
+.brand-dsi {
+  background: #101113;
+  height: calc(var(--mark-size, 2rem) * 1.75);
+  padding: 0.26em 0.52em;
+  border-radius: 4px;
+}
+.brand-cronkite {
+  height: calc(var(--mark-size, 2rem) * 1.62);
+}
+.brand-labyrinth.inverse {
+  filter: brightness(0) invert(1);
+}
+.brand-mark.brand-tempest {
+  height: calc(var(--mark-size, 2rem) * 0.92);
+}
+.work-row strong {
+  --mark-size: clamp(1.7rem, 2.18vw, 2.5rem);
+}
+.project-inner .case-logo {
+  --mark-size: clamp(2.5rem, 4.4vw, 3.7rem);
+  font-size: 1rem;
+}
+.project-inner .case-logo .brand-dsi {
+  padding: 0.6rem 1rem;
+}
+.project-label {
+  --mark-size: clamp(1.65rem, 2.1vw, 2.35rem);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.on-air .project-label {
+  justify-content: center;
+}
+.project-label .brand-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.brand-context:before {
+  content: '';
+  width: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  height: 1em;
+}
+.research-copy .project-label {
+  --mark-size: clamp(1.9rem, 2.7vw, 3.2rem);
+}
+.research-copy .brand-context {
+  display: none;
+}
+.newsroom-cases .newsroom-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  --mark-size: clamp(1.45rem, 1.85vw, 2.05rem);
+  margin-bottom: 0.35rem;
+}
+.timeline-top .brand-radar {
+  --mark-size: clamp(1.8rem, 2.9vw, 3rem);
+}
+.contact-credit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  --mark-size: 1.18rem;
+}
+@media (max-width: 930px) {
+  .project-label {
+    gap: 0.58rem;
+  }
+  .project-label .brand-context {
+    gap: 0.58rem;
+  }
+  .atlas-copy .project-label {
+    --mark-size: 1.4rem;
+  }
+}
+@media (max-width: 760px) {
+  .work-row strong {
+    --mark-size: clamp(1.3rem, 5.8vw, 1.65rem);
+  }
+  .work-row > span {
+    min-width: 0;
+  }
+  .project-label {
+    --mark-size: 1.45rem;
+  }
+  .research-copy .project-label {
+    --mark-size: 1.65rem;
+  }
+  .timeline-top .brand-radar {
+    --mark-size: 1.44rem;
+  }
+  .project-inner .case-logo {
+    --mark-size: clamp(2.15rem, 9vw, 2.65rem);
+  }
+  .newsroom-cases .newsroom-brand {
+    --mark-size: 1.32rem;
+  }
+  .newsroom-brand .brand-cronkite {
+    height: 2.35rem;
+  }
+}
+@media (max-width: 390px) {
+  .newsroom-cases .newsroom-brand {
+    gap: 0.5rem;
+  }
+  .work-row strong {
+    --mark-size: 1.22rem;
+  }
+}
+
+.work-row[data-project='dsi'] strong,
+.project-inner[data-project='dsi'] .case-logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.3vw, 1.3rem);
+}
+.full-name {
+  font-size: clamp(0.96rem, 1.24vw, 1.3rem);
+  max-width: 14ch;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
+.project-inner .full-name {
+  font-size: clamp(1rem, 2.2vw, 1.65rem);
+}
+.campaign-frame {
+  position: relative;
+  display: block;
+}
+.reel .campaign-image {
+  object-position: right center;
+}
+.campaign-frame .brand-triton {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 51%;
+  border-radius: 3px;
+  background: white;
+  padding: 2%;
+  box-shadow: 0 6px 16px #43260626;
+}
+@media (max-width: 420px) {
+  .project-inner[data-project='dsi'] .case-logo {
+    flex-wrap: wrap;
+  }
+  .project-inner .case-logo .brand-dsi {
+    padding: 0.4rem 0.55rem;
+  }
+}
