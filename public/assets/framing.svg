@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+<pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V7" stroke="#454542" stroke-width="2"/></pattern>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#a39984" opacity=".35"/></pattern>
+</defs>
+<path fill="#f6f3eb" d="M0 0H960V540H0Z"/><path fill="url(#grid)" d="M0 0H960V540H0Z"/>
+<g fill="none" stroke="#303232" stroke-width="3" stroke-linejoin="round">
+<path d="M235 202l-58 42m61-95-36-13m76-29-14-44" stroke-width="8"/>
+<path d="M305 74C112 210 250 541 503 521Q606 518 666 421" fill="url(#lines)"/>
+<g transform="rotate(-14 480 260)">
+<ellipse cx="472" cy="258" rx="242" ry="254" fill="#f6f3eb"/>
+<ellipse cx="472" cy="258" rx="236" ry="248" stroke-width="1"/>
+<ellipse cx="478" cy="249" rx="219" ry="222" fill="url(#lines)"/>
+<ellipse cx="480" cy="245" rx="208" ry="207" fill="#f6f3eb"/>
+<rect x="403" y="66" width="162" height="367" rx="81"/><rect x="408" y="71" width="152" height="357" rx="76" stroke-width="1"/>
+<rect x="472" y="87" width="22" height="52" rx="11" fill="url(#lines)"/>
+<circle cx="483" cy="101" r="6"/><circle cx="483" cy="125" r="6"/>
+<path d="M192 245H750M481 -20V547M227 0V540M715 0V540" stroke-dasharray="12 8" opacity=".35" stroke-width="1.5"/>
+<text x="484" y="355" font-family="sans-serif" font-size="36" letter-spacing="6" text-anchor="middle" fill="#303232" stroke="none">HUVI</text>
+</g>
+<path stroke-width="2" d="M34 75V32H80M880 32H926V75M34 465V508H80M880 508H926V465"/>
+<g stroke="#ba4329"><path d="M779 128Q715 88 478 108l20-11m-20 11 20 8M144 378Q183 365 224 306l-17 7m17-7-2 18"/>
+<g font-size="23" font-family="monospace" font-style="italic" stroke="none" fill="#ae3922"><text x="762" y="156">Controls</text><text x="59" y="410">Side brush</text></g></g></g></svg>
