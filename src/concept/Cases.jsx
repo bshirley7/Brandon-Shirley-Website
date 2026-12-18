@@ -41,7 +41,7 @@ export function Work({ showWork }) {
     <section className="work frame" id="work">
       <div className="section-title">
         <h2>Explore the work</h2>
-        <span>{current.length} projects</span>
+        <span>{current.length} {current.length === 1 ? 'project' : 'projects'}</span>
       </div>
       <div className="buyer-questions">
         {approach.map(({ question, example, project }) => (
@@ -82,7 +82,7 @@ export function Work({ showWork }) {
       <div className="work-browser">
         <div className="stage">
           <button
-            className="preview"
+            className="preview" data-project={selected.id}
             key={selected.id}
             aria-label={'Explore ' + selected.name}
             onClick={() => showWork(selected.id)}
@@ -263,6 +263,20 @@ function ImageCompare({ item }) {
 }
 function ProjectDemo({ item }) {
   switch (item.id) {
+    case 'dead-quiet':
+      return (
+        <div className="game-poster">
+          <img src={item.photo} alt={item.alt} />
+          <div>
+            <a href={item.playUrl} target="_blank" rel="noopener noreferrer">
+              <Play size={18} fill="currentColor" aria-hidden="true" /> Play Dead Quiet
+            </a>
+            <a href={item.playUrl + '?learn=1'} target="_blank" rel="noopener noreferrer">
+              Learn to play
+            </a>
+          </div>
+        </div>
+      );
     case 'kestrel':
       return (
         <>
@@ -332,7 +346,7 @@ function Project({ item, open }) {
       <ProjectDemo item={item} />
       <div className="case-lines">
         <section>
-          <h3>The problem</h3>
+          <h3>{item.playUrl ? 'The idea' : 'The problem'}</h3>
           <p>{item.overview}</p>
         </section>
         <section>

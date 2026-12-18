@@ -29,6 +29,7 @@ const marks = {
 export function Brand({ id, inverse = false }) {
   const style = 'brand-mark brand-' + id + (inverse ? ' inverse' : '');
   // These applications render their own identity in the interface.
+  if (id === 'dead-quiet') return <span className={style}>Dead Quiet</span>;
   if (id === 'kestrel')
     return (
       <span className={style} role="img" aria-label="Kestrel">
