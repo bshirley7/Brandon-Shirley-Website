@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <pattern id="stars" width="280" height="210" patternUnits="userSpaceOnUse" fill="#fff2cd">
+ <path d="M42 32l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM193 126l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+ <circle cx="118" cy="102" r="2"/><circle cx="238" cy="20" r="1.3"/><circle cx="25" cy="165" r="1.4"/><circle cx="91" cy="198" r="1"/><circle cx="251" cy="95" r="2"/>
+ </pattern>
+ <pattern id="town" width="550" height="340" patternUnits="userSpaceOnUse" y="460">
+ <path d="M0 140h30V67h14V48h48v19h12v133h22V90h50v38h38V45h18V23h13V0h3v23h15v22h19v110h50v-40h51v88h31V70h20V53h42v17h20v70h54v200H0" fill="#27214c"/>
+ <path stroke="#ffac78" stroke-width="9" stroke-dasharray="10 10 10 30 10 10 10 50" d="M44 86h52M44 111h51M142 125h27M224 66h45M244 90h30M423 90h65M453 120h30M342 134h35"/>
+ </pattern>
+</defs>
+<path fill="url(#stars)" opacity=".68" d="M0 0h1200v580H0z"/>
+<path fill="url(#town)" opacity=".32" d="M0 460h1200v340H0z"/>
+<path fill="url(#town)" transform="translate(-120 112)" d="M120 460h1200v340H120z"/>
+<path fill="#171735" d="M0 725l118-26 85 24 78-10 54 36 177-19 83 23 242-43 180 32 85-27 98 10v75H0"/>
+</svg>

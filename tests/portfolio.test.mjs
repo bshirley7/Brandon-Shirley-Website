@@ -33,6 +33,7 @@ const verified = [
   'dsi',
   'labyrinth',
   'tempest',
+  'dead-quiet',
 ];
 test('the deck and case studies include only owner-reviewed project IDs', () => {
   const sources = ['work.js', 'more.js']
@@ -237,7 +238,7 @@ test('each field of experience answers a question with a link to the work', () =
   assert.deepEqual(
     perspectives.map(([label]) => label),
     [
-      'Green energy',
+      'Renewables',
       'Private equity',
       'Marketing',
       'News',
@@ -252,6 +253,15 @@ test('each field of experience answers a question with a link to the work', () =
     assert.ok(question.endsWith('?') && insight.length > 0 && verified.includes(project));
   }
 });
+test('Video games opens the playable project in the Games filter', () => {
+  assert.deepEqual(groups.Games, ['dead-quiet']);
+  assert.equal(perspectives.find(([label]) => label === 'Video games')[3], groups.Games[0]);
+  const work = readFileSync(new URL('../src/concept/work.js', import.meta.url), 'utf8');
+  assert.ok(work.includes("playUrl: 'https://dead-quiet.vercel.app/'"));
+  const art = readFileSync(new URL('../src/concept/media/dead-quiet.webp', import.meta.url));
+  assert.equal(art.toString('ascii', 8, 12), 'WEBP');
+});
+
 test('the process takes the same sales decision through human review and rollout', () => {
   assert.deepEqual(
     phases.map(([phase]) => phase),
