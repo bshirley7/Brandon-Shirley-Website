@@ -11,11 +11,13 @@ export const order = [
   'labyrinth',
   'mosaic',
   'tempest',
+  'dead-quiet',
 ];
 export const fields = {
   'AI & data': ['ai', 'radar', 'dsi', 'labyrinth'],
   'Spatial computing': ['kestrel', 'hom', 'mosaic', 'ariadne'],
   'Media & publishing': ['cronkite', 'newsletter', 'tempest'],
+  Games: ['dead-quiet'],
 };
 
 export const cronkiteSchoolName = 'Walter Cronkite School of Journalism and Mass Communication';

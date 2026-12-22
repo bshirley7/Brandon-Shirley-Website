@@ -58,7 +58,7 @@ export function chapterAt(tops, line) {
 // These examples show how Brandon would apply his experience to a buyer's decision.
 export const perspectives = [
   [
-    'Green energy',
+    'Renewables',
     'Why did solar output drop?',
     'I’d compare the timing of a production drop with satellite imagery, wildfire reports and wind patterns. If smoke reached several sites at once, that gives the team a place to start before dispatching a technician.',
     'labyrinth',
@@ -102,8 +102,8 @@ export const perspectives = [
   [
     'Video games',
     'Can a new user learn by trying?',
-    'A player learns when a choice has an immediate, visible effect. I’d let a first-time buyer try a change, see the result and undo it without losing the design they liked.',
-    'hom',
+    'In Dead Quiet, make a noise and a zombie turns toward it. Now you know how to lure one away. When I design software, I look for a first action that teaches the next one just as clearly.',
+    'dead-quiet',
   ],
   [
     'Interactive media',

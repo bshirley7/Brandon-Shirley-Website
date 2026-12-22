@@ -1,3 +1,4 @@
+import deadQuiet from './media/dead-quiet.webp';
 import { more } from './more';
 import phoenix from './media/phoenix.webp';
 import earth from './media/labyrinthos-earth.webp';
@@ -102,6 +103,29 @@ const original = [
     prompt:
       'Where in your video would you like viewers to take part, and what would you ask them to do?',
     links: [['Watch the hackathon demo', 'https://www.youtube.com/watch?v=DU5wovu2nJM']],
+  },
+  {
+    id: 'dead-quiet',
+    name: 'Dead Quiet',
+    category: 'Game development',
+    status: 'Playable prototype',
+    audience: 'Just for fun',
+    title: 'You’re trapped in a grocery store with zombies. How quietly can you get out?',
+    callout: ['3D stealth game', 'Bumble Bay'],
+    teaser: 'Sneak through Bite Mart, distract the zombies and get out with your groceries.',
+    icon: 'cube-focus',
+    photo: deadQuiet,
+    alt: 'A kid in a yellow raincoat shushes a purple zombie above the Dead Quiet logo.',
+    role: 'Game design and development',
+    overview:
+      'I wanted players to stop halfway through a getaway and think, “Wait. Can I use that noise to my advantage?”',
+    decision:
+      'I built a touch-first 3D game in PlayCanvas. Zombies turn toward sounds, investigate and look around when they lose you. Watch one do it and you’ve learned how to set a trap.',
+    result:
+      'Take a locked service gate. Line up three pins and the click carries one meter. Shove it open and zombies five meters away can hear you. Either way, the patrol keeps moving.',
+    action: 'Discuss a game idea',
+    prompt: 'What would you like players to discover for themselves?',
+    playUrl: 'https://dead-quiet.vercel.app/',
   },
 ];
 const records = [...original, ...more];
