@@ -13,7 +13,6 @@ import photo from './media/portrait.webp';
 import schoolLogo from './media/cronkite-maroon-gold.svg';
 
 const accelerator = 'https://na.eventscloud.com/website/96100/';
-const emmy = 'https://suncoastchapter.org/files/2019/12/2019_SuncoastWinners.pdf#page=7';
 const links = [
   ['work', 'Work'],
   ['approach', 'How I work'],
@@ -124,15 +123,7 @@ function Background({ showWork }) {
             <button className="under" onClick={() => showWork('contact')}>
               Bring me a problem
             </button>
-            <a
-              className="under"
-              href={emmy}
-              aria-label="Brandon Shirley, Regional Emmy winner"
-              target="_blank"
-              rel="noreferrer"
-            >
-              2019 Regional Emmy
-            </a>
+            <span>2019 Regional Emmy</span>
             <a
               className="under"
               href="https://www.linkedin.com/in/brandonshirley/"
